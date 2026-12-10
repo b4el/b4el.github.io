@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Sprite } from './Sprite';
 import { desbloquearConquista } from '@/scripts/conquistas';
-import { somLigado, tocarConquista } from '@/scripts/som';
+import { somLigado, tocarConquista, webAudioDisponivel } from '@/scripts/som';
 
 const SEQUENCIA = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
 
@@ -76,9 +76,10 @@ export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Pro
     if (!dialog || dialog.open) return;
     focoAnterior.current = document.activeElement as HTMLElement | null;
     desbloquearConquista();
-    // Som ligado: toca já (o 5º toque / a última tecla é o gesto que libera o áudio). Desligado: oferece o botão.
+    // Som ligado: toca já, de forma síncrona dentro do handler (o 5º toque / a última tecla é o gesto que libera o
+    // áudio). Desligado: oferece o botão "Ouvir", que só aparece se o navegador tiver Web Audio.
     const ligado = somLigado();
-    setMostrarOuvir(!ligado);
+    setMostrarOuvir(!ligado && webAudioDisponivel());
     if (ligado) tocarConquista();
     dialog.showModal();
   }
