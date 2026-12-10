@@ -8,7 +8,7 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 ## Stack
 
 - [Astro](https://astro.build) — static output, zero JS for content
-- React 19 islands — only for the interactive bits (theme, sound, mobile menu, Konami easter egg)
+- React 19 islands — only for the interactive bits (theme, sound, mobile menu, secret achievement: Konami code or 5 taps on the character)
 - TypeScript (strict) · Tailwind CSS v4
 - Self-hosted fonts: Pixelify Sans (headings, labels, buttons) + Inter (body text)
 - Original pixel-art icons drawn as character grids (`src/icons/sprites.ts`) and rendered to SVG at build time
@@ -48,6 +48,7 @@ First time: `npm ci && npx playwright install chromium`.
 
 Layout, keyboard, a11y, typography and SEO tests run on both `/` and `/en/`.
 
+- **secret** — 5 taps on the character unlock the same achievement as the Konami code (4 taps or a slow 5th tap don't); the footer tip matches the primary input (touch vs keyboard) already in the HTML; achievement sound only plays with site sound on, otherwise a keyboard-accessible "play sound" button appears; axe with the dialog open
 - **i18n** — `lang`, canonical and hreflang per page; PT | EN switcher marks the current language with `aria-current` (not color only), works by keyboard, on mobile (inside the menu) and without JS, and keeps the section anchor; no untranslated text left on `/en/`
 - **layout** — no clipped text and no horizontal scroll at 1440 / 960 / 390 px in both themes (plus a control test proving the detector catches a clipped element)
 - **keyboard** — skip link, full Tab order with visible focus, mobile menu (Enter / Esc returns focus), theme and sound toggles, Konami dialog

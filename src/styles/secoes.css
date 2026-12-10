@@ -279,6 +279,15 @@
     box-shadow: 4px 4px 0 0 var(--sombra);
     color: var(--sombra);
   }
+  /* Alvo do segredo por toque: sem zoom no toque duplo e sem realce azul do toque */
+  .hero-avatar[data-segredo] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .hero-avatar.pulando {
+    animation: pulinho 180ms steps(2);
+  }
   .hero-avatar .sprite {
     display: block;
     width: 64px;
@@ -747,6 +756,18 @@
   .rodape-dica {
     font-style: italic;
   }
+  /* Dica por dispositivo de entrada principal: toque (sem hover, ponteiro grosso) ou teclado/mouse */
+  .dica-toque {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .dica-teclado {
+      display: none;
+    }
+    .dica-toque {
+      display: block;
+    }
+  }
 
   /* ---------------- Konami ---------------- */
   .konami {
@@ -763,6 +784,18 @@
   .konami-trofeu {
     flex: none;
     color: var(--contorno);
+  }
+  .konami-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}
+
+@keyframes pulinho {
+  50% {
+    transform: translateY(-4px);
   }
 }
 

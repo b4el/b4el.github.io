@@ -1,20 +1,31 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sprite } from './Sprite';
 import { desbloquearConquista } from '@/scripts/conquistas';
-import { tocarFanfarra } from '@/scripts/som';
+import { somLigado, tocarConquista } from '@/scripts/som';
 
 const SEQUENCIA = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+
+/** Segredo por toque/clique: 5 ativações no personagem do hero ([data-segredo]) dentro desta janela. */
+export const TOQUES_SEGREDO = 5;
+export const JANELA_SEGREDO_MS = 3000;
 
 interface Props {
   titulo: string;
   texto: string;
   rotuloFechar: string;
+  rotuloOuvir: string;
 }
 
-/** Easter egg: ↑↑↓↓←→←→BA abre uma caixa de diálogo com a conquista secreta. */
-export default function Konami({ titulo, texto, rotuloFechar }: Props) {
+/**
+ * Conquista secreta. Duas formas de desbloquear, com o mesmo resultado (caixa, medalha e som):
+ * - teclado: ↑↑↓↓←→←→BA, em qualquer aparelho;
+ * - toque ou clique: 5 vezes no personagem do hero em até 3 s.
+ * O personagem continua sendo só uma imagem para leitores de tela (sem role de botão): quem usa teclado tem o Konami.
+ */
+export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const focoAnterior = useRef<HTMLElement | null>(null);
+  const [mostrarOuvir, setMostrarOuvir] = useState(false);
 
   useEffect(() => {
     let posicao = 0;
@@ -30,16 +41,45 @@ export default function Konami({ titulo, texto, rotuloFechar }: Props) {
         posicao = tecla === SEQUENCIA[0] ? 1 : 0;
       }
     };
+
+    // "click" cobre mouse, toque e a ativação pelo leitor de tela (VoiceOver/TalkBack).
+    let toques: number[] = [];
+    const aoClicar = (e: MouseEvent) => {
+      const alvo = (e.target as Element | null)?.closest<HTMLElement>('[data-segredo]');
+      if (!alvo) return;
+      pular(alvo);
+      const agora = performance.now();
+      toques = [...toques.filter((t) => agora - t < JANELA_SEGREDO_MS), agora];
+      if (toques.length >= TOQUES_SEGREDO) {
+        toques = [];
+        abrir();
+      }
+    };
+
     document.addEventListener('keydown', aoTeclar);
-    return () => document.removeEventListener('keydown', aoTeclar);
+    document.addEventListener('click', aoClicar);
+    return () => {
+      document.removeEventListener('keydown', aoTeclar);
+      document.removeEventListener('click', aoClicar);
+    };
   }, []);
+
+  /** Pulinho de 4 px a cada toque (a animação some com prefers-reduced-motion, pela regra global). */
+  function pular(el: HTMLElement) {
+    el.classList.remove('pulando');
+    void el.offsetWidth; // reinicia a animação mesmo em toques seguidos
+    el.classList.add('pulando');
+  }
 
   function abrir() {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     focoAnterior.current = document.activeElement as HTMLElement | null;
     desbloquearConquista();
-    tocarFanfarra();
+    // Som ligado: toca já (o 5º toque / a última tecla é o gesto que libera o áudio). Desligado: oferece o botão.
+    const ligado = somLigado();
+    setMostrarOuvir(!ligado);
+    if (ligado) tocarConquista();
     dialog.showModal();
   }
 
@@ -58,11 +98,19 @@ export default function Konami({ titulo, texto, rotuloFechar }: Props) {
           <p className="mt-3">{texto}</p>
         </div>
       </div>
-      <form method="dialog" className="mt-6 flex justify-end">
-        <button className="botao botao-primario" autoFocus>
-          {rotuloFechar}
-        </button>
-      </form>
+      <div className="konami-acoes mt-6">
+        {mostrarOuvir && (
+          <button type="button" className="botao konami-ouvir" onClick={() => tocarConquista(true)}>
+            <Sprite nome="somLigado" tamanho={24} />
+            {rotuloOuvir}
+          </button>
+        )}
+        <form method="dialog">
+          <button className="botao botao-primario" autoFocus>
+            {rotuloFechar}
+          </button>
+        </form>
+      </div>
     </dialog>
   );
 }

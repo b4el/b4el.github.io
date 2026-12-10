@@ -45,11 +45,15 @@ export const en: Conteudo = {
     linkExterno: '(opens in a new tab)',
     rodape: 'Built with Astro, React, TypeScript and Tailwind.',
     rodapeCodigo: 'View this site’s source code',
-    dica: 'Tip: this page hides a secret. Type a classic video game code on your keyboard to find it.',
+    dica: {
+      teclado: 'Tip: this page hides a secret. Type a classic video game code on your keyboard to find it.',
+      toque: 'Tip: this page hides a secret. Tap the character 5 times to find it.',
+    },
     konamiTitulo: 'Secret achievement unlocked!',
     konamiTexto:
       'Easter egg hunter: you found the secret on this page. Same spirit as Wanted Eggs, my app for cataloging video game secrets.',
     konamiFechar: 'Back to the game',
+    konamiOuvir: 'Play achievement sound',
     secretaBloqueada: '???',
     secretaDica: 'Secret achievement still locked.',
     faseAtual: 'Current stage',

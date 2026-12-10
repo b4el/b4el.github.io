@@ -45,11 +45,15 @@ export const pt: Conteudo = {
     linkExterno: '(abre em nova aba)',
     rodape: 'Feito com Astro, React, TypeScript e Tailwind.',
     rodapeCodigo: 'Ver o código do site',
-    dica: 'Dica: esta página guarda um segredo. Digite no teclado um código clássico dos videogames para descobri-lo.',
+    dica: {
+      teclado: 'Dica: esta página guarda um segredo. Digite no teclado um código clássico dos videogames para descobri-lo.',
+      toque: 'Dica: esta página guarda um segredo. Toque 5 vezes no personagem para descobri-lo.',
+    },
     konamiTitulo: 'Conquista secreta desbloqueada!',
     konamiTexto:
       'Caçador de easter eggs: você achou o segredo desta página. É o mesmo espírito do Wanted Eggs, meu app para catalogar segredos de jogos.',
     konamiFechar: 'Voltar ao jogo',
+    konamiOuvir: 'Ouvir o som da conquista',
     secretaBloqueada: '???',
     secretaDica: 'Conquista secreta ainda bloqueada.',
     faseAtual: 'Fase atual',
