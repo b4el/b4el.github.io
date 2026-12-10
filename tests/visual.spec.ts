@@ -81,51 +81,109 @@ test('ícones de interface seguem a cor do texto em volta', async ({ page }) => 
   expect(diferentes).toEqual([]);
 });
 
-test('mapa do hero: arquivo leve e só no layout de duas colunas', async ({ page, request }) => {
-  const r = await request.get('/mapa-hero.png');
-  expect(r.status()).toBe(200);
-  expect((await r.body()).length).toBeLessThan(10 * 1024);
-  const antes = (p: typeof page) => p.evaluate(() => getComputedStyle(document.querySelector('.hero')!, '::before'));
+// Rodada 9: o mapa é um só, do hero até o fim das Missões, em dois arquivos cortados na linha 23 da grade.
+const MAPAS = { hero: '/mapa-hero.png', missoes: '/mapa-missoes.png' } as const;
+
+test('mapa: arquivos leves, cada parte só a partir da sua largura e parando antes da Ficha', async ({ page, request }) => {
+  for (const url of Object.values(MAPAS)) {
+    const r = await request.get(url);
+    expect(r.status()).toBe(200);
+    expect((await r.body()).length).toBeLessThan(10 * 1024);
+  }
+  const antes = (p: typeof page) =>
+    p.evaluate(() =>
+      ['.hero', '.mundo'].map((s) => {
+        const e = getComputedStyle(document.querySelector(s)!, '::before');
+        return { display: e.display, mascara: e.maskImage };
+      }),
+    );
   await abrir(page, 1440, 'escuro');
-  const desktop = await antes(page);
-  expect(desktop.display).toBe('block');
-  expect(desktop.maskImage).toContain('mapa-hero.png');
-  await page.setViewportSize({ width: 390, height: 844 });
-  expect((await antes(page)).display).toBe('none');
+  const [hero, mundo] = await antes(page);
+  expect(hero).toEqual({ display: 'block', mascara: expect.stringContaining('mapa-hero.png') });
+  expect(mundo).toEqual({ display: 'block', mascara: expect.stringContaining('mapa-missoes.png') });
+  // O .mundo envolve só o hero e as Missões.
+  expect(await page.evaluate(() => [...document.querySelectorAll('.mundo > section')].map((s) => s.id || s.getAttribute('aria-labelledby')))).toEqual(['inicio', 'missoes']);
+  await page.setViewportSize({ width: 1279, height: 900 });
+  expect((await antes(page)).map((e) => e.display)).toEqual(['block', 'none']);
+  await page.setViewportSize({ width: 1023, height: 900 });
+  expect((await antes(page)).map((e) => e.display)).toEqual(['none', 'none']);
 });
 
-for (const largura of [1024, 1280, 1440, 1920]) {
+// Abaixo do ponto de corte o navegador não baixa a máscara (o ::before fica display: none).
+for (const [largura, esperado] of [
+  [390, []],
+  [1023, []],
+  [1024, ['mapa-hero.png']],
+  [1279, ['mapa-hero.png']],
+  [1280, ['mapa-hero.png', 'mapa-missoes.png']],
+] as const) {
+  const titulo = esperado.length ? `baixa só ${esperado.join(' + ')}` : 'não baixa nenhuma parte';
+  test(`mapa: em ${largura}px ${titulo}`, async ({ page }) => {
+    const baixados = new Set<string>();
+    page.on('request', (r) => {
+      const nome = new URL(r.url()).pathname.slice(1);
+      if (nome.startsWith('mapa')) baixados.add(nome);
+    });
+    await abrir(page, largura, 'escuro');
+    await page.waitForLoadState('networkidle');
+    expect([...baixados].sort()).toEqual([...esperado]);
+  });
+}
+
+// Folga de uma célula (32 px) entre qualquer peça visível e qualquer caixa (com a sombra de 8 px) ou título.
+// 1024, 1152 e 1279: layout fluido, só o mapa do hero. 1280+: o mapa inteiro.
+for (const largura of [1024, 1152, 1279, 1280, 1440, 1920]) {
   for (const { codigo, caminho } of IDIOMAS_TESTE) {
-    test(`mapa do hero: nenhuma peça embaixo das caixas (${largura}px, ${codigo})`, async ({ page }) => {
+    test(`mapa: folga de 32 px entre as peças e as caixas/títulos (${largura}px, ${codigo})`, async ({ page }) => {
       await abrir(page, largura, 'escuro', caminho);
-      const resultado = await page.evaluate(async () => {
-        const img = new Image();
-        img.src = '/mapa-hero.png';
-        await img.decode();
-        const cv = document.createElement('canvas');
-        cv.width = img.width;
-        cv.height = img.height;
-        const ctx = cv.getContext('2d')!;
-        ctx.drawImage(img, 0, 0);
-        const { data } = ctx.getImageData(0, 0, img.width, img.height);
-        const ESCALA = 2; // o CSS amplia o PNG 2×
-        const hero = document.querySelector('.hero')!.getBoundingClientRect();
-        const esquerda = hero.left + (hero.width - img.width * ESCALA) / 2;
-        const opaco = (x: number, y: number) => {
-          const mx = Math.floor((x - esquerda) / ESCALA);
-          const my = Math.floor((y - hero.top) / ESCALA);
-          if (mx < 0 || my < 0 || mx >= img.width || my >= img.height) return false;
-          return data[(my * img.width + mx) * 4 + 3]! > 0;
-        };
-        let pixels = 0;
-        for (const caixa of document.querySelectorAll('.hero .caixa')) {
-          const r = caixa.getBoundingClientRect();
-          // Caixa + sombra (até 8 px para baixo e para a direita).
-          for (let y = r.top; y < r.bottom + 8; y += 1) for (let x = r.left; x < r.right + 8; x += 1) if (opaco(x, y)) pixels++;
-        }
-        return { pixels, cabe: img.height * ESCALA <= hero.height };
-      });
-      expect(resultado).toEqual({ pixels: 0, cabe: true });
+      const resultado = await page.evaluate(
+        async ({ MAPAS, completo }) => {
+          const ESCALA = 2; // o CSS amplia o PNG 2×
+          const FOLGA = 32;
+          const SOMBRA = 8;
+          const ler = async (url: string) => {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            const cv = document.createElement('canvas');
+            cv.width = img.width;
+            cv.height = img.height;
+            const ctx = cv.getContext('2d')!;
+            ctx.drawImage(img, 0, 0);
+            return { img, data: ctx.getImageData(0, 0, img.width, img.height).data };
+          };
+          const mundo = document.querySelector('.mundo')!.getBoundingClientRect();
+          const hero = document.querySelector('.hero')!.getBoundingClientRect();
+          const obstaculos = [
+            ...document.querySelectorAll('.mundo .caixa, .mundo h1, .mundo h2, .mundo h3, .mundo h4, .mundo p, .mundo .titulo-icone'),
+          ].map((e) => {
+            const r = e.getBoundingClientRect();
+            return [r.left - FOLGA, r.top - FOLGA, r.right + SOMBRA + FOLGA, r.bottom + SOMBRA + FOLGA];
+          });
+          const partes = [{ ...(await ler(MAPAS.hero)), topo: hero.top }];
+          if (completo) partes.push({ ...(await ler(MAPAS.missoes)), topo: mundo.top + 736 });
+          let perto = 0;
+          let opacos = 0;
+          for (const { img, data, topo } of partes) {
+            const esquerda = mundo.left + (mundo.width - img.width * ESCALA) / 2;
+            for (let my = 0; my < img.height; my++) {
+              for (let mx = 0; mx < img.width; mx++) {
+                if (!data[(my * img.width + mx) * 4 + 3]) continue;
+                const x0 = esquerda + mx * ESCALA;
+                const y0 = topo + my * ESCALA;
+                if (x0 + ESCALA <= 0 || x0 >= innerWidth) continue; // fora da tela
+                opacos++;
+                if (obstaculos.some(([a, b, c, d]) => x0 < c && x0 + ESCALA > a && y0 < d && y0 + ESCALA > b)) perto++;
+              }
+            }
+          }
+          const h = partes[0]!.img.height * ESCALA;
+          const cabe = h <= hero.height && (!completo || 736 + partes[1]!.img.height * ESCALA <= mundo.height);
+          return { perto, cabe, temPecas: opacos > 0 };
+        },
+        { MAPAS, completo: largura >= 1280 },
+      );
+      expect(resultado).toEqual({ perto: 0, cabe: true, temPecas: true });
     });
   }
 }

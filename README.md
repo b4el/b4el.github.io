@@ -42,7 +42,7 @@ To swap the placeholder avatar, edit the `avatar` grid in `src/icons/sprites.ts`
 | `npm run contrast` | WCAG contrast check of every color pair in both themes |
 | `npm run lighthouse` | Lighthouse (mobile + desktop) on `/` and `/en/` of the local build; reports in `lighthouse/` |
 | `npm run og` | Regenerate `public/og-image.png`, `public/og-image-en.png` and favicons from the sprites |
-| `node scripts/mapa-hero.mjs <tilesheet>` | Rebuild the hero background map (`public/mapa-hero.png`) from the Kenney 1-Bit Pack tilesheet (`colored-transparent_packed.png`, downloaded separately) |
+| `node scripts/mapa.mjs <tilesheet>` | Rebuild the background map behind the hero and Quests sections (`public/mapa-hero.png` + `public/mapa-missoes.png`) from the Kenney 1-Bit Pack tilesheet (`colored-transparent_packed.png`, downloaded separately) |
 
 First time: `npm ci && npx playwright install chromium`.
 
