@@ -63,7 +63,7 @@ export const en: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (public domain)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-          uso: 'Sword, helmet and flag in the section titles (recolored) and the map tiles on the home section.',
+          uso: 'Sword, helmet and flag in the section titles (recolored) and the map tiles behind the home and Quests sections.',
         },
       ],
       observacao: 'The other icons and the character were drawn for this site. GitHub and LinkedIn are trademarks of their owners.',

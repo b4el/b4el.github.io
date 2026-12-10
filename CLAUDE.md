@@ -148,6 +148,27 @@ Decisões de implementação:
 - Verificação: build 0/0; `tsc` limpo; Playwright 102/102; contraste AA; Lighthouse PT mobile 97–99 (variação entre
   execuções)/100/100/100, desktop 100/100/100/100; EN mobile 99–100/100/100/100, desktop 100/100/100/100.
 
+## Rodada 9 — 2026-12-10 (mapa contínuo até o fim das Missões)
+- O mapa do hero continua para baixo até o fim da seção Missões: um mapa só (64 × 90 células de 32 px), atrás de um
+  `<div class="mundo">` que envolve Hero + Missões (Ficha, Inventário, Jornada e Taverna ficam fora). Cortado em dois
+  arquivos na linha 23: `public/mapa-hero.png` (3,1 KB, `.hero::before`, a partir de 64rem) e `public/mapa-missoes.png`
+  (8,1 KB, `.mundo::before` com `top: 736px`, só a partir de 80rem). Mesma grade → sem emenda. Em 1024–1279 as margens
+  somem e sobrariam tufos soltos, por isso só o hero. Com `display: none` o navegador não baixa a máscara (teste de rede).
+- Gerador renomeado: `scripts/mapa.mjs` (antes `mapa-hero.mjs`). Estrada sai do castelo, contorna a "Press Start",
+  cruza a faixa entre hero e Missões e se divide: esquerda (casa → fortaleza do Omnichat → ponte sobre o riacho →
+  acampamento da Missão secundária) e direita (masmorra com arco, muros, tochas e caveira; ruína no fim).
+- Folga mínima de 1 célula (32 px) entre qualquer peça visível e qualquer caixa (+8 px de sombra) ou título, medida
+  numa varredura de larguras (1024–1279 de 8 em 8, 1280–1920), PT e EN. Por causa dela a estrada de cima do hero
+  desceu da linha 1 para a 0 (estava a ~16 px das caixas) e a bandeira dela foi para o canto do castelo.
+- Ponte: guarda-corpo do Kenney (4,4) em três células, mais comprido que o riacho (a peça numa célula só não lia como ponte).
+- Grade quadriculada continua só na Ficha e na Jornada; a Missões nunca teve (decisão do Gabriel: manter).
+- Testes (`tests/visual.spec.ts`): folga pixel a pixel em 1024/1152/1279 (só hero) e 1280/1440/1920 (mapa inteiro),
+  PT e EN; downloads por largura (390/1023 nada, 1024/1279 só hero, 1280 os dois); `.mundo` contém só hero + Missões.
+  Conferido que falham: com o mapa antigo do hero (12/12), com uma peça encostada num card (6/6 em 1280+) e com a
+  continuação ligada a partir de 64rem (3 testes).
+- Verificação: build 0/0; `tsc` limpo; Playwright 111/111; contraste AA; Lighthouse PT mobile 100/100/100/100,
+  desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.

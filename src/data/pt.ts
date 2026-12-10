@@ -63,7 +63,7 @@ export const pt: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (domínio público)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR',
-          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) e as peças do mapa do início.',
+          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) e as peças do mapa do início e das Missões.',
         },
       ],
       observacao: 'Os outros ícones e o personagem foram desenhados para este site. GitHub e LinkedIn são marcas dos seus donos.',

@@ -20,8 +20,11 @@ const { ui } = conteudoPara(Astro.currentLocale);
   <a class="pular-conteudo" href="#conteudo">{ui.pularConteudo}</a>
   <Cabecalho />
   <main id="conteudo" tabindex="-1">
-    <Hero />
-    <Missoes />
+    <!-- O mapa-múndi de fundo começa no hero e continua até o fim das Missões (src/styles/secoes.css). -->
+    <div class="mundo">
+      <Hero />
+      <Missoes />
+    </div>
     <Ficha />
     <Inventario />
     <Jornada />

@@ -811,14 +811,18 @@
     animation: piscar 5s steps(1, end) infinite;
   }
 
-  /* Mapa-múndi atrás do hero (peças do Kenney 1-Bit, CC0): máscara de 1 bit pintada com o token --mapa.
-     Estático. O PNG vem em 1× e é ampliado 2× sem suavizar (pixelated). Só com o layout de duas colunas
-     (a partir de 64rem): abaixo disso as caixas ocupam a largura toda e cortariam as peças. */
-  .hero {
+  /* Mapa-múndi de fundo (peças do Kenney 1-Bit, CC0): máscaras de 1 bit pintadas com o token --mapa.
+     Estático. Os PNGs vêm em 1× e são ampliados 2× sem suavizar (pixelated). É um mapa só, cortado em dois
+     arquivos na linha 23 da grade (736 px): o do hero aparece com o layout de duas colunas (a partir de
+     64rem); a continuação, que desce até o fim das Missões, só a partir de 80rem (antes disso as margens
+     somem e sobrariam peças soltas). Com display: none o navegador não baixa a máscara. */
+  .hero,
+  .mundo {
     position: relative;
     isolation: isolate;
   }
-  .hero::before {
+  .hero::before,
+  .mundo::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -829,8 +833,17 @@
     mask: url('/mapa-hero.png') center top / 2048px auto no-repeat;
     image-rendering: pixelated;
   }
+  .mundo::before {
+    top: 736px; /* logo abaixo da última linha do mapa do hero: a grade continua sem emenda */
+    mask-image: url('/mapa-missoes.png');
+  }
   @media (min-width: 64rem) {
     .hero::before {
+      display: block;
+    }
+  }
+  @media (min-width: 80rem) {
+    .mundo::before {
       display: block;
     }
   }

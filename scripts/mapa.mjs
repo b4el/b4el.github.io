@@ -1,34 +1,43 @@
-// Gera public/mapa-hero.png: o mapa-múndi atrás do hero, montado com peças do Kenney 1-Bit Pack (CC0).
-// O PNG é uma máscara (peças opacas, resto transparente) em 1× (ladrilho de 16 px); o CSS amplia 2× com
+// Gera o mapa-múndi de fundo, montado com peças do Kenney 1-Bit Pack (CC0): um mapa só, que começa no hero
+// e desce até o fim da seção Missões. Sai em dois arquivos, cortados na linha 23 da grade:
+//   public/mapa-hero.png    linhas 0–22  (atrás do hero, a partir de 1024 px)
+//   public/mapa-missoes.png linhas 23–89 (continuação, a partir de 1280 px; o CSS a posiciona em top: 736px)
+// Assim, abaixo de 1280 px o navegador só baixa o arquivo do hero.
+//
+// Os PNGs são máscaras (peças opacas, resto transparente) em 1× (ladrilho de 16 px); o CSS amplia 2× com
 // image-rendering: pixelated, então cada pixel vira um bloco nítido de 2 px (e o arquivo fica 4× menor).
 // A cor vem do CSS (token --mapa), então o mesmo arquivo serve aos dois temas.
 //
-// Uso: node scripts/mapa-hero.mjs <caminho do colored-transparent_packed.png do 1-Bit Pack>
+// Uso: node scripts/mapa.mjs <caminho do colored-transparent_packed.png do 1-Bit Pack>
 // (o pacote é baixado de https://kenney.nl/assets/1-bit-pack; não fica no repositório).
 //
-// O mapa tem 64 × 23 células (32 px na tela), centralizado no topo do hero. As caixas do hero ocupam o meio;
-// toda peça precisa cair numa REGIÃO LIVRE (medida em 1024, 1280, 1440 e 1920 px, PT e EN), senão o script
-// para. O teste tests/visual.spec.ts confere no navegador que nenhuma peça fica embaixo de uma caixa.
+// O mapa tem 64 × 90 células (32 px na tela), centralizado no topo do .mundo (hero + Missões). Toda peça
+// precisa cair numa REGIÃO LIVRE: células a pelo menos 32 px (uma célula) de qualquer caixa ou título, com a
+// sombra de 8 px, medidas numa varredura de larguras (1024–1279 de 8 em 8 px para o hero; 1280, 1360, 1440,
+// 1600 e 1920 para tudo), PT e EN, considerando só a parte visível na tela. Senão o script para.
+// O teste tests/visual.spec.ts confere no navegador essa mesma folga, pixel a pixel.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 
 const folha = process.argv[2];
 if (!folha) {
-  console.error('Informe o caminho do tilesheet: node scripts/mapa-hero.mjs <colored-transparent_packed.png>');
+  console.error('Informe o caminho do tilesheet: node scripts/mapa.mjs <colored-transparent_packed.png>');
   process.exit(1);
 }
 
 const COLUNAS = 64;
-const LINHAS = 23;
+const LINHAS = 90;
+const LINHAS_HERO = 23; // corte entre os dois arquivos (23 × 32 px = 736 px, o top do .mundo::before)
 const LADO = 16;
 
-/** Regiões sem caixa em nenhuma largura medida: [coluna inicial, coluna final, linha inicial, linha final]. */
+/** Regiões livres em todas as larguras medidas: [coluna inicial, coluna final, linha inicial, linha final]. */
 const REGIOES_LIVRES = [
-  [0, 63, 0, 1], // faixa de cima
-  [0, 13, 0, 22], // margem esquerda
-  [50, 63, 0, 22], // margem direita
-  [37, 49, 2, 7], // canto acima da caixa "Press Start"
+  [0, 63, 0, 0], // faixa de cima do hero
+  [0, 13, 0, 89], // margem esquerda
+  [51, 63, 0, 89], // margem direita
+  [38, 50, 1, 7], // canto acima da caixa "Press Start"
+  [0, 63, 23, 25], // faixa entre o hero e o título das Missões (só aparece a partir de 1280 px)
 ];
 const livre = (c, l) => REGIOES_LIVRES.some(([c0, c1, l0, l1]) => c >= c0 && c <= c1 && l >= l0 && l <= l1);
 
@@ -36,12 +45,26 @@ const livre = (c, l) => REGIOES_LIVRES.some(([c0, c1, l0, l1]) => c >= c0 && c <
 const P = {
   grama: [[5, 0], [6, 0], [7, 0]],
   arvore: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1]],
+  arvoreSeca: [19, 6],
   lagoa: [12, 4],
+  riacho: [12, 5],
   reta: [14, 4],
   curva: [15, 4],
+  te: [17, 4], // liga norte, sul e leste
+  guardaCorpo: [4, 4],
   castelo: [5, 19],
+  fortaleza: [4, 19],
+  torre: [3, 20],
   casa: [1, 20],
+  tenda: [2, 20],
+  fogueira: [14, 10],
   bandeira: [17, 8],
+  arco: [5, 17],
+  muro: [0, 13],
+  tocha: [3, 15],
+  caveira: [34, 12],
+  pedras: [1, 11],
+  lapide: [0, 14],
 };
 
 // Gerador pseudoaleatório com semente fixa: o mapa sai sempre igual.
@@ -55,7 +78,7 @@ const rnd = () => {
 
 const grade = Array.from({ length: LINHAS }, () => Array(COLUNAS).fill(null));
 const colocar = (c, l, peca, rot = 0) => {
-  if (!livre(c, l)) throw new Error(`Peça em (${c}, ${l}) cairia embaixo de uma caixa do hero.`);
+  if (!livre(c, l)) throw new Error(`Peça em (${c}, ${l}) ficaria a menos de uma célula de uma caixa ou título.`);
   grade[l][c] = { peca, rot };
 };
 
@@ -80,9 +103,13 @@ function estrada(pontos) {
   }
 }
 // Estrada principal: entra pela esquerda na faixa de cima e desce até o castelo.
-estrada([[0, 1], [44, 1], [44, 4]]);
-// Ramal: desce pela margem esquerda até uma casa.
-estrada([[12, 1], [12, 15]]);
+estrada([[0, 0], [44, 0], [44, 4]]);
+// Do castelo, contorna a caixa "Press Start" pela direita e cruza a faixa entre o hero e as Missões.
+estrada([[44, 4], [44, 7], [51, 7], [51, 24], [12, 24]]);
+// Margem esquerda: sai da estrada de cima, passa pela casa, pela fortaleza e pela ponte e acaba no acampamento.
+estrada([[12, 0], [12, 85]]);
+// Margem direita: desce até a masmorra e entra nela pelo sul.
+estrada([[51, 24], [51, 63], [54, 63], [54, 70], [52, 70], [52, 69]]);
 
 for (let l = 0; l < LINHAS; l++) {
   for (let c = 0; c < COLUNAS; c++) {
@@ -91,7 +118,11 @@ for (let l = 0; l < LINHAS; l++) {
     const tem = (k) => d.has(k);
     const vertical = tem('N') || tem('S');
     const horizontal = tem('L') || tem('O');
-    if (vertical && horizontal && d.size === 2) {
+    if (d.size === 3) {
+      // Bifurcação: a peça original liga norte, sul e leste; gira conforme o lado que falta.
+      const falta = ['N', 'L', 'S', 'O'].find((k) => !tem(k));
+      colocar(c, l, P.te, { O: 0, N: 90, L: 180, S: 270 }[falta]);
+    } else if (vertical && horizontal) {
       // Curva: a peça original liga leste e sul; gira para os outros casos.
       const rot = tem('L') && tem('S') ? 0 : tem('S') && tem('O') ? 90 : tem('O') && tem('N') ? 180 : 270;
       colocar(c, l, P.curva, rot);
@@ -100,27 +131,63 @@ for (let l = 0; l < LINHAS; l++) {
     }
   }
 }
-// Cruzamento do ramal com a estrada principal: fica reta horizontal (o ramal "sai" de baixo dela).
-grade[1][12] = { peca: P.reta, rot: 90 };
 
+// Hero: castelo, casa, bandeiras e lagoas.
 colocar(44, 4, P.castelo);
 colocar(12, 16, P.casa);
 colocar(40, 3, P.bandeira);
-colocar(22, 0, P.bandeira);
+colocar(47, 2, P.bandeira);
 colocar(53, 10, P.lagoa);
 colocar(55, 11, P.lagoa);
 
+// Missão principal (Omnichat): fortaleza com torres e bandeira, à beira da estrada da esquerda.
+colocar(13, 38, P.bandeira);
+colocar(13, 39, P.torre);
+colocar(13, 40, P.fortaleza);
+colocar(11, 40, P.torre);
+colocar(56, 45, P.lagoa);
+colocar(57, 46, P.lagoa);
+colocar(55, 46, P.lagoa);
+
+// Outras missões: riacho cruzado por uma ponte (guarda-corpo em três células, mais longa que o riacho)...
+const RIACHO = 64;
+for (let c = 0; c <= 13; c++) if (c !== 12) colocar(c, RIACHO, P.riacho, 90);
+for (let l = RIACHO - 1; l <= RIACHO + 1; l++) colocar(12, l, P.guardaCorpo);
+// ...e, do outro lado, a entrada da masmorra: arco entre muros, duas tochas, caveira, árvore seca e pedras.
+colocar(51, 68, P.muro);
+colocar(52, 68, P.arco);
+colocar(53, 68, P.muro);
+colocar(51, 69, P.tocha);
+colocar(53, 69, P.tocha);
+colocar(53, 66, P.caveira);
+colocar(56, 66, P.arvoreSeca);
+colocar(56, 71, P.pedras);
+
+// Missão secundária: a estrada da esquerda termina num acampamento; uma ruína pequena fecha a direita.
+colocar(12, 86, P.tenda);
+colocar(13, 86, P.fogueira);
+colocar(10, 85, P.pedras);
+colocar(13, 88, P.lapide);
+colocar(52, 84, P.pedras);
+colocar(53, 84, P.muro);
+colocar(52, 85, P.lapide);
+
 // Bosques nas margens (mais denso perto do centro de cada bosque) e grama espalhada.
-const bosques = [[4, 6], [8, 20], [59, 5], [56, 18], [48, 6]];
+const bosques = [
+  [4, 6], [8, 20], [59, 5], [56, 18], [48, 6],
+  [5, 32], [59, 36], [4, 50], [58, 56], [6, 74], [59, 78], [3, 88], [60, 88],
+];
 for (let l = 0; l < LINHAS; l++) {
   for (let c = 0; c < COLUNAS; c++) {
     if (grade[l][c] || !livre(c, l)) continue;
     if (ligacoes[l][c].size) continue;
     const perto = Math.min(...bosques.map(([bc, bl]) => Math.hypot(c - bc, l - bl)));
-    const vizinhoEstrada = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(
-      ([dc, dl]) => ligacoes[l + dl]?.[c + dc]?.size,
-    );
-    if (!vizinhoEstrada && rnd() < Math.max(0, 0.8 - perto * 0.2)) {
+    // Árvore não encosta em estrada nem em construção (a grama pode).
+    const vizinhoOcupado = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dc, dl]) => {
+      const v = grade[l + dl]?.[c + dc];
+      return ligacoes[l + dl]?.[c + dc]?.size || (v && !P.grama.includes(v.peca) && !P.arvore.includes(v.peca));
+    });
+    if (!vizinhoOcupado && rnd() < Math.max(0, 0.8 - perto * 0.2)) {
       colocar(c, l, P.arvore[Math.floor(rnd() * P.arvore.length)]);
     } else if (rnd() < 0.08) {
       colocar(c, l, P.grama[Math.floor(rnd() * P.grama.length)]);
@@ -163,9 +230,16 @@ const png = await pagina.evaluate(
 );
 await navegador.close();
 
-const bytes = pngIndexado1Bit(png.largura, png.altura, png.bits);
-writeFileSync(new URL('../public/mapa-hero.png', import.meta.url), bytes);
-console.log(`public/mapa-hero.png: ${png.largura}×${png.altura} px, ${(bytes.length / 1024).toFixed(1)} KB`);
+// Corta o mapa em dois arquivos na linha LINHAS_HERO.
+const corte = LINHAS_HERO * LADO * png.largura;
+for (const [nome, bits, altura] of [
+  ['mapa-hero.png', png.bits.slice(0, corte), LINHAS_HERO * LADO],
+  ['mapa-missoes.png', png.bits.slice(corte), png.altura - LINHAS_HERO * LADO],
+]) {
+  const bytes = pngIndexado1Bit(png.largura, altura, bits);
+  writeFileSync(new URL(`../public/${nome}`, import.meta.url), bytes);
+  console.log(`public/${nome}: ${png.largura}×${altura} px, ${(bytes.length / 1024).toFixed(1)} KB`);
+}
 
 /**
  * PNG indexado de 1 bit (2 cores: 0 transparente, 1 branco opaco). O canvas só exporta RGBA de 32 bits;
