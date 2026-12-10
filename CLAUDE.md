@@ -4,7 +4,8 @@ Portfólio estático do Gabriel (b4el). Tema 8-bit/RPG na estética e nos nomes,
 Briefing original: `prompt-portfolio.txt` (local, fora do git). Fonte dos fatos: `conteudo.md`.
 
 ## Regras do projeto
-- **Nada inventado.** Todo fato vem do `conteudo.md`. Faltou informação → `TODO:` visível no site + avisar.
+- **Nada inventado.** Todo fato vem do `conteudo.md`. Faltou informação → item em `todos` no `src/data/pt.ts` + avisar.
+  O `TODO:` aparece só no `npm run dev`; no build de produção o bloco pendente inteiro some (teste `producao.spec.ts`).
 - Plano antes de código. Quando o Gabriel disser "só o plano", não implementar.
 - Commits no nome do Gabriel (`git config` local: gleandro764@gmail.com), **sem coautoria**.
 - README em inglês; código, comentários e este diário em português.
@@ -45,12 +46,20 @@ Decisões de implementação:
 - Lighthouse local: mobile 99/100/100/100, desktop 100/100/100/100.
 - `npm audit`: 4 moderadas em `svgo`/`css-what`, dependência de build do Astro (não vai pro site). Reavaliar quando o Astro atualizar.
 
-## TODOs de conteúdo (visíveis no site)
+## TODOs de conteúdo (visíveis só no `npm run dev`)
 - Omnichat: número de usuários e de PRs.
 - Omnichat: prints (só com OK da Cashmiles, sem dados de cliente).
 - Wanted Eggs: link da demo quando sair do teste fechado.
 - Assistente pessoal com IA: link do repositório.
 - Avatar 8-bit definitivo (hoje é placeholder original).
+
+## Rodada 2 — 2026-12-10
+- TODOs só em desenvolvimento (`mostrarTodos = import.meta.env.DEV`); teste falha se "TODO" chegar ao `dist/`.
+- `public/curriculo.pdf` atualizado (corrigido "C-pack" no texto copiável).
+- Ícones "quebrados": causa era escala fracionária (grade 12 desenhada a 16/20/32 px). Agora `validarEscala` quebra o
+  build se o tamanho não for múltiplo da grade; ícones pequenos (pino, check, ampulheta, estrela) ganharam versões 8×8 para 16 px.
+- Pino de localização redesenhado (furo vazado, âmbar). Hero voltou à proporção 7:4 (em 3:2 o nome quebrava em 3 linhas a 1440).
+- Verificação: build 0 erros/0 warnings; Playwright 29/29; Lighthouse mobile 99/100/100/100, desktop 100/100/100/100.
 
 ## Próximos passos
 - Gabriel cria o repo `b4el/b4el.github.io`, faz push e abre o PR (comandos no fim da rodada 1).
