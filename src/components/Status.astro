@@ -1,0 +1,15 @@
+---
+import Sprite from './Sprite.astro';
+import type { Status } from '@/data';
+
+interface Props {
+  status: Status;
+  texto: string;
+}
+const { status, texto } = Astro.props;
+---
+
+<span class:list={['status', `status-${status}`]}>
+  <Sprite nome={status === 'concluida' ? 'check' : 'ampulheta'} tamanho={16} />
+  {texto}
+</span>

@@ -1,0 +1,46 @@
+---
+import Sprite from './Sprite.astro';
+import TituloSecao from './TituloSecao.astro';
+import { conteudo } from '@/data';
+
+const { perfil, taverna, secoes, hero, ui } = conteudo;
+const linkedinCurto = perfil.linkedin.replace(/^https?:\/\//, '');
+const githubCurto = perfil.github.replace(/^https?:\/\//, '');
+---
+
+<section class="secao" aria-labelledby="taverna">
+  <div class="container-site">
+    <TituloSecao id="taverna" secao={secoes.taverna} icone="caneca" />
+    <div class="caixa taverna">
+      <p class="taverna-texto">{taverna.texto}</p>
+      <ul class="taverna-contatos">
+        <li>
+          <a class="contato com-cursor" href={`mailto:${perfil.email}`}>
+            <Sprite nome="envelope" tamanho={32} />
+            <span><span class="contato-rotulo">E-mail</span><span class="contato-valor">{perfil.email}</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="contato com-cursor" href={perfil.linkedin} target="_blank" rel="noopener noreferrer">
+            <Sprite nome="cartao" tamanho={32} />
+            <span><span class="contato-rotulo">LinkedIn</span><span class="contato-valor">{linkedinCurto}</span></span>
+            <span class="sr-only">{ui.linkExterno}</span>
+          </a>
+        </li>
+        <li>
+          <a class="contato com-cursor" href={perfil.github} target="_blank" rel="noopener noreferrer">
+            <Sprite nome="cartucho" tamanho={32} />
+            <span><span class="contato-rotulo">GitHub</span><span class="contato-valor">{githubCurto}</span></span>
+            <span class="sr-only">{ui.linkExterno}</span>
+          </a>
+        </li>
+        <li>
+          <a class="contato contato-primario com-cursor" href={perfil.curriculo} download="Gabriel-Leandro-da-Rosa-curriculo.pdf">
+            <Sprite nome="curriculo" tamanho={32} />
+            <span><span class="contato-rotulo">{hero.baixarCurriculo}</span><span class="contato-valor">PDF</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

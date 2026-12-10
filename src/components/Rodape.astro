@@ -1,0 +1,17 @@
+---
+import { conteudo } from '@/data';
+const { ui, perfil } = conteudo;
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container-site rodape-linha">
+    <p>© {ano} {perfil.nome}. {ui.rodape}</p>
+    <p>
+      <a href="https://github.com/b4el/b4el.github.io" target="_blank" rel="noopener noreferrer">
+        {ui.rodapeCodigo}<span class="sr-only"> {ui.linkExterno}</span>
+      </a>
+    </p>
+    <p class="rodape-dica">{ui.dica}</p>
+  </div>
+</footer>

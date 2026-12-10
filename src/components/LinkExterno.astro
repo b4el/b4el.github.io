@@ -1,0 +1,15 @@
+---
+// Link que abre em nova aba, avisando leitores de tela.
+import { conteudo } from '@/data';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: classe } = Astro.props;
+---
+
+<a href={href} class={classe} target="_blank" rel="noopener noreferrer">
+  <slot />
+  <span class="sr-only">{conteudo.ui.linkExterno}</span>
+</a>

@@ -1,0 +1,428 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/pixelify-sans/wght.css';
+@import './secoes.css';
+
+/* ==========================================================================
+   Tokens de cor — paleta original, limitada, inspirada em consoles 8/16-bit.
+   Os blocos marcados com "tokens:" são lidos por scripts/contrast.mjs.
+   ========================================================================== */
+
+/* tokens:escuro */
+:root {
+  --fundo: #14172a;
+  --painel: #1e2340;
+  --painel-2: #282e54;
+  --moldura: #4b5389;
+  --texto: #f3ead3;
+  --texto-suave: #bdb8d0;
+  --borda: #f3ead3;
+  --sombra: #05060d;
+  --contorno: #05060d;
+  --ambar: #ffb547;
+  --ambar-texto: #ffc46b;
+  --sobre-ambar: #1a1204;
+  --verde: #8ce29c;
+  --link: #8adcff;
+  --foco: #ffb547;
+  --todo-fundo: #3a2a10;
+  --todo-texto: #ffd89a;
+  --sprite-ambar: #ffb547;
+  --sprite-claro: #f3ead3;
+  --sprite-ciano: #6cc9f0;
+  --sprite-verde: #7bd88f;
+  color-scheme: dark;
+}
+/* fim:tokens:escuro */
+
+/* tokens:claro */
+:root[data-tema='claro'] {
+  --fundo: #ede2c6;
+  --painel: #fbf5e3;
+  --painel-2: #f2e6c6;
+  --moldura: #c9b78b;
+  --texto: #1b1f3d;
+  --texto-suave: #464a66;
+  --borda: #1b1f3d;
+  --sombra: #1b1f3d;
+  --contorno: #1b1f3d;
+  --ambar: #f2a93b;
+  --ambar-texto: #8a4500;
+  --sobre-ambar: #1a1204;
+  --verde: #1d6a31;
+  --link: #0a5584;
+  --foco: #0a5584;
+  --todo-fundo: #ffe2ae;
+  --todo-texto: #5c2e00;
+  --sprite-ambar: #e8962a;
+  --sprite-claro: #fffaf0;
+  --sprite-ciano: #3aa7d6;
+  --sprite-verde: #3fae5a;
+  color-scheme: light;
+}
+/* fim:tokens:claro */
+
+/* Sem JS (ou antes da escolha), segue a preferência do sistema. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema]) {
+    --fundo: #ede2c6;
+    --painel: #fbf5e3;
+    --painel-2: #f2e6c6;
+    --moldura: #c9b78b;
+    --texto: #1b1f3d;
+    --texto-suave: #464a66;
+    --borda: #1b1f3d;
+    --sombra: #1b1f3d;
+    --contorno: #1b1f3d;
+    --ambar: #f2a93b;
+    --ambar-texto: #8a4500;
+    --sobre-ambar: #1a1204;
+    --verde: #1d6a31;
+    --link: #0a5584;
+    --foco: #0a5584;
+    --todo-fundo: #ffe2ae;
+    --todo-texto: #5c2e00;
+    --sprite-ambar: #e8962a;
+    --sprite-claro: #fffaf0;
+    --sprite-ciano: #3aa7d6;
+    --sprite-verde: #3fae5a;
+    color-scheme: light;
+  }
+}
+
+@theme {
+  --font-pixel: 'Pixelify Sans Variable', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-fundo: var(--fundo);
+  --color-painel: var(--painel);
+  --color-texto: var(--texto);
+  --color-suave: var(--texto-suave);
+  --color-ambar: var(--ambar-texto);
+  --color-verde: var(--verde);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-pixel);
+    line-height: 1.15;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+  }
+}
+
+/* ==========================================================================
+   Componentes
+   ========================================================================== */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .pular-conteudo {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    z-index: 60;
+    padding: 0.75rem 1rem;
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+    font-family: var(--font-pixel);
+    font-weight: 600;
+    border: 3px solid var(--sombra);
+  }
+  .pular-conteudo:focus {
+    top: 1rem;
+  }
+
+  /* Caixa de diálogo de RPG: borda grossa, filete interno e sombra dura em degrau. */
+  .caixa {
+    position: relative;
+    background: var(--painel);
+    border: 4px solid var(--borda);
+    box-shadow:
+      inset 0 0 0 3px var(--painel),
+      inset 0 0 0 5px var(--moldura),
+      6px 6px 0 0 var(--sombra);
+    padding: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .caixa {
+      padding: 2rem;
+    }
+  }
+  .caixa-simples {
+    background: var(--painel);
+    border: 3px solid var(--borda);
+    box-shadow: 4px 4px 0 0 var(--sombra);
+  }
+
+  /* Botões estilo comando de RPG */
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.875rem;
+    padding: 0.55rem 1.1rem;
+    font-family: var(--font-pixel);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    color: var(--texto);
+    background: var(--painel-2);
+    border: 3px solid var(--borda);
+    box-shadow: 4px 4px 0 0 var(--sombra);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 120ms steps(2),
+      box-shadow 120ms steps(2);
+  }
+  .botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 6px 0 0 var(--sombra);
+  }
+  .botao:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 var(--sombra);
+  }
+  .botao-primario {
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+  }
+  .botao-icone {
+    min-width: 2.875rem;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  /* Cursor "▶" que pisca no item com hover/foco (menus) */
+  .com-cursor {
+    position: relative;
+  }
+  .com-cursor::before {
+    content: '▶' / '';
+    display: inline-block;
+    width: 1em;
+    margin-right: 0.25em;
+    color: var(--ambar-texto);
+    opacity: 0;
+  }
+  .com-cursor:hover::before,
+  .com-cursor:focus-visible::before,
+  .com-cursor[aria-current='true']::before {
+    opacity: 1;
+    animation: piscar 0.9s steps(1) infinite;
+  }
+
+  /* Títulos de seção: nome RPG + nome comum */
+  .titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.25rem;
+  }
+  .titulo-secao h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.625rem);
+  }
+  .titulo-secao .nome-comum {
+    display: block;
+    margin-top: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--texto-suave);
+  }
+
+  /* Status: sempre ícone + texto, nunca só cor */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 2px solid currentColor;
+    line-height: 1.3;
+  }
+  .status-concluida {
+    color: var(--verde);
+  }
+  .status-andamento {
+    color: var(--ambar-texto);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--texto);
+    background: var(--painel-2);
+    border: 2px solid var(--moldura);
+  }
+
+  /* Marcador de pendência — visível de propósito */
+  .todo {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+    background: var(--todo-fundo);
+    color: var(--todo-texto);
+    border: 2px dashed currentColor;
+  }
+  .todo strong {
+    font-family: var(--font-pixel);
+    letter-spacing: 0.02em;
+  }
+
+  /* Slot de inventário */
+  .slot {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--painel-2);
+    border: 3px solid var(--moldura);
+    box-shadow: inset 2px 2px 0 0 var(--sombra);
+    transition: transform 120ms steps(2);
+  }
+  .slot:hover {
+    transform: translateY(-2px);
+    border-color: var(--borda);
+  }
+  .slot .sprite {
+    flex: none;
+    color: var(--contorno);
+  }
+
+  .link-seta {
+    font-weight: 600;
+  }
+
+  /* Texto digitando (hero) */
+  .digitando .letra {
+    opacity: 0;
+    animation: aparecer 1ms forwards;
+    animation-delay: calc(var(--i) * 38ms + 250ms);
+  }
+  .digitando .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: -0.12em;
+    background: var(--ambar-texto);
+    animation: piscar 1s steps(1) infinite;
+  }
+
+  /* Barra de XP = progresso de leitura da página */
+  .xp {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .xp {
+      display: flex;
+    }
+    .xp-preenchimento {
+      transform-origin: left;
+      animation: encher linear both;
+      animation-timeline: scroll(root block);
+      animation-timing-function: steps(32);
+    }
+  }
+
+  .sr-only-foco:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes encher {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Movimento reduzido: tudo parado e visível. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .digitando .letra {
+    opacity: 1;
+  }
+  .digitando .caret {
+    display: none;
+  }
+  .xp {
+    display: none !important;
+  }
+  .botao:hover,
+  .slot:hover {
+    transform: none;
+  }
+}

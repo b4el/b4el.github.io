@@ -1,0 +1,9 @@
+---
+// Pendência visível no site. Remova o item em src/data quando a informação existir.
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+<span class="todo"><strong>TODO:</strong> {texto}</span>

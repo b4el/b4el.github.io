@@ -1,0 +1,20 @@
+---
+import Sprite from './Sprite.astro';
+import type { NomeSprite } from '@/icons/sprites';
+import type { SecaoTitulo } from '@/data';
+
+interface Props {
+  id: string;
+  secao: SecaoTitulo;
+  icone: NomeSprite;
+}
+const { id, secao, icone } = Astro.props;
+---
+
+<div class="titulo-secao">
+  <span class="titulo-icone" aria-hidden="true"><Sprite nome={icone} tamanho={36} /></span>
+  <h2 id={id}>
+    {secao.rpg}
+    <span class="nome-comum">{secao.comum}</span>
+  </h2>
+</div>

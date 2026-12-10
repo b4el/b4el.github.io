@@ -1,0 +1,38 @@
+---
+import Sprite from './Sprite.astro';
+import TituloSecao from './TituloSecao.astro';
+import { conteudo } from '@/data';
+
+const { jornada, secoes, ui } = conteudo;
+---
+
+<section class="secao secao-alternada" aria-labelledby="jornada">
+  <div class="container-site">
+    <TituloSecao id="jornada" secao={secoes.jornada} icone="mapa" />
+    <ol class="mapa-fases">
+      {
+        jornada.map((f) => (
+          <li class:list={['fase', { 'fase-atual': f.atual }]}>
+            <span class="fase-marcador" aria-hidden="true">
+              <Sprite nome={f.tipo === 'estudo' ? 'pergaminho' : 'espada'} tamanho={24} />
+            </span>
+            <div class="caixa-simples fase-conteudo">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p class="fase-periodo">{f.periodo}</p>
+                {f.atual && (
+                  <span class="status status-andamento">
+                    <Sprite nome="estrela" tamanho={14} />
+                    {ui.faseAtual}
+                  </span>
+                )}
+              </div>
+              <h3 class="fase-titulo">{f.titulo}</h3>
+              <p class="fase-local">{f.local}</p>
+              {f.descricao && <p class="mt-2">{f.descricao}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
