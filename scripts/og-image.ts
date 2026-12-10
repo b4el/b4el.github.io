@@ -33,7 +33,7 @@ const inter = fonte('@fontsource-variable/inter/files/inter-latin-wght-normal.wo
 const og = `<!doctype html><html><head><style>
 @font-face{font-family:Pixelify;src:url(${pixelify}) format('woff2');font-weight:400 700}
 @font-face{font-family:Inter;src:url(${inter}) format('woff2');font-weight:100 900}
-*{margin:0;box-sizing:border-box}
+*{margin:0;box-sizing:border-box;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
 body{width:1200px;height:630px;background:#14172a;color:#f3ead3;font-family:Inter;
   background-image:linear-gradient(#1e2340 2px,transparent 2px),linear-gradient(90deg,#1e2340 2px,transparent 2px);background-size:40px 40px;
   display:grid;place-items:center}

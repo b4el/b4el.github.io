@@ -1,6 +1,7 @@
 ---
 import Sprite from './Sprite.astro';
 import TituloSecao from './TituloSecao.astro';
+import TextoPixel from './TextoPixel.astro';
 import ConquistaSecreta from './ConquistaSecreta';
 import { conteudo } from '@/data';
 
@@ -38,7 +39,7 @@ const { ficha, secoes, ui } = conteudo;
           <li class="conquista">
             <Sprite nome="trofeu" tamanho={36} class="conquista-icone" />
             <div>
-              <h4 class="conquista-titulo">{c.titulo}</h4>
+              <h4 class="conquista-titulo"><TextoPixel texto={c.titulo} /></h4>
               <p class="conquista-descricao">{c.descricao}</p>
             </div>
           </li>

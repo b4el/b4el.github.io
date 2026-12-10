@@ -111,6 +111,12 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    /* Sem ligaduras: na Pixelify Sans "fi" vira um glifo só ("fiz" parecia "Az").
+       Herdado por tudo, inclusive textos em fonte pixel dentro das islands. */
+    font-variant-ligatures: none;
+    font-feature-settings:
+      'liga' 0,
+      'calt' 0;
     background: var(--fundo);
     color: var(--texto);
     font-family: var(--font-sans);
@@ -370,6 +376,13 @@
       animation-timeline: scroll(root block);
       animation-timing-function: steps(32);
     }
+  }
+
+  /* Termo técnico em Inter dentro de título pixel (ver TextoPixel.astro) */
+  .texto-sans {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .sr-only-foco:not(:focus):not(:focus-within) {
