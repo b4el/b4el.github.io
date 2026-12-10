@@ -372,9 +372,15 @@
     }
     .xp-preenchimento {
       transform-origin: left;
-      animation: encher linear both;
-      animation-timeline: scroll(root block);
+      animation-name: encher;
+      animation-fill-mode: both;
       animation-timing-function: steps(32);
+    }
+    /* Em regra separada (seletor diferente) de propósito: se ficar junto, o minificador funde tudo
+       num "animation:" abreviado com a timeline dentro, que o Chrome descarta — a barra ficava sempre cheia. */
+    .xp .xp-preenchimento {
+      animation-duration: auto;
+      animation-timeline: scroll(root block);
     }
   }
 

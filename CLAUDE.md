@@ -72,6 +72,13 @@ Decisões de implementação:
   "B" de "Back-end" ≈ "8", "C" de "Conquistas".
 - Verificação: build 0/0; Playwright 32/32; Lighthouse mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 4 — 2026-12-10 (pós-publicação)
+- Site no ar em https://b4el.github.io (PR #1). Pages no modo "GitHub Actions" (o GitHub tinha ligado sozinho no modo legacy).
+- Bug encontrado no ar: barra de XP sempre cheia. O minificador fundia `animation` + `animation-timeline` num shorthand
+  que o Chrome descarta. Correção: timeline em regra separada (`.xp .xp-preenchimento`). Teste `tests/xp.spec.ts`
+  (topo < 5%, meio ≈ 50%, fim > 95%) falha sem a correção.
+- Aviso do Actions: `actions/deploy-pages@v4` roda em Node 20 (deprecado); atualizar quando houver versão nova.
+
 ## Próximos passos
 - Gabriel cria o repo `b4el/b4el.github.io`, faz push e abre o PR (comandos no fim da rodada 1).
 - Pages → Source: GitHub Actions.
