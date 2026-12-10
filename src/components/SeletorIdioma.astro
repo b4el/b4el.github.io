@@ -1,0 +1,28 @@
+---
+// Seletor PT | EN do topo (desktop). No celular ele aparece dentro do painel do menu (MenuPrincipal).
+// O idioma atual é marcado com aria-current="page" e com destaque visual que não depende só de cor.
+import { conteudoPara, IDIOMAS, idiomaDe } from '@/data';
+
+const atual = idiomaDe(Astro.currentLocale);
+const { ui } = conteudoPara(Astro.currentLocale);
+---
+
+<nav class="idiomas seletor-topo" aria-label={ui.idiomaRotulo}>
+  {
+    IDIOMAS.map((i, indice) => (
+      <>
+        {indice > 0 && <span class="idiomas-separador" aria-hidden="true">|</span>}
+        <a
+          class="idioma-link"
+          href={i.href}
+          hreflang={i.lang}
+          lang={i.lang}
+          data-idioma={i.codigo}
+          aria-current={i.codigo === atual ? 'page' : undefined}
+        >
+          {i.sigla}<span class="sr-only"> ({i.nome})</span>
+        </a>
+      </>
+    ))
+  }
+</nav>

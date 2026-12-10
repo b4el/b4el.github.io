@@ -2,10 +2,15 @@
 import '@/styles/global.css';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import pixelifyLatin from '@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2?url';
-import { conteudo } from '@/data';
+import { conteudoPara, IDIOMAS } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 
 const { meta, perfil } = conteudo;
-const ogImagem = new URL('/og-image.png', Astro.site).href;
+const ogImagem = new URL(meta.ogImagem, Astro.site).href;
+// Versões alternativas (hreflang): cada idioma aponta para todos, inclusive ele mesmo.
+const alternativas = IDIOMAS.map((i) => ({ lang: i.lang, href: new URL(i.href, Astro.site).href }));
+const outrosLocales = IDIOMAS.map((i) => conteudoPara(i.codigo).meta.ogLocale).filter((l) => l !== meta.ogLocale);
 
 // Dados estruturados (Person) para buscadores.
 const jsonLd = {
@@ -27,7 +32,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={meta.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,6 +40,8 @@ const jsonLd = {
     <meta name="description" content={meta.descricao} />
     <meta name="author" content={perfil.nome} />
     <link rel="canonical" href={meta.url} />
+    {alternativas.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternativas[0]!.href} />
 
     <!-- Tema: aplica antes da pintura para não piscar. Escolha salva > preferência do sistema > escuro. -->
     <script is:inline>
@@ -60,7 +67,8 @@ const jsonLd = {
 
     <!-- Open Graph / compartilhamento -->
     <meta property="og:type" content="profile" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {outrosLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:site_name" content={`${perfil.nome} (${perfil.apelido})`} />
     <meta property="og:title" content={meta.titulo} />
     <meta property="og:description" content={meta.descricao} />

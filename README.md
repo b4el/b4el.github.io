@@ -3,7 +3,7 @@
 Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer · Applied AI.
 8-bit / RPG look, modern usability: static HTML first, keyboard-friendly, WCAG AA in both themes.
 
-**Live:** https://b4el.github.io
+**Live:** https://b4el.github.io (Portuguese) · https://b4el.github.io/en/ (English)
 
 ## Stack
 
@@ -17,8 +17,11 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 
 ## Editing content
 
-All text lives in **`src/data/pt.ts`** (typed by `src/data/tipos.ts`). Components only read from it.
-An English version can be added later as `src/data/en.ts` with the same shape.
+All text lives in **`src/data/pt.ts`** (Portuguese, served at `/`) and **`src/data/en.ts`** (English, served at `/en/`),
+both typed by the same `Conteudo` interface in `src/data/tipos.ts`, so the build fails if a text is missing in either
+language. Components never hard-code visible or accessible text; they read the current page's language with
+`conteudoPara(Astro.currentLocale)`. Section ids (`#missoes`, `#ficha`…) are the same in both languages, so the
+PT | EN switcher keeps you on the same section.
 
 Items still missing are listed in the data file (`todos`). They show up as visible `TODO:` markers **only in
 `npm run dev`**; the production build hides the whole pending block, and a test fails if `TODO` ever reaches `dist/`.
@@ -36,13 +39,16 @@ To swap the placeholder avatar, edit the `avatar` grid in `src/icons/sprites.ts`
 | `npm test` | All Playwright tests (needs a build first) |
 | `npm run test:prints` | Full-page screenshots at 1440 / 960 / 390 px, dark and light, into `prints/` |
 | `npm run contrast` | WCAG contrast check of every color pair in both themes |
-| `npm run lighthouse` | Lighthouse (mobile + desktop) against the local build; reports in `lighthouse/` |
-| `npm run og` | Regenerate `public/og-image.png` and favicons from the sprites |
+| `npm run lighthouse` | Lighthouse (mobile + desktop) on `/` and `/en/` of the local build; reports in `lighthouse/` |
+| `npm run og` | Regenerate `public/og-image.png`, `public/og-image-en.png` and favicons from the sprites |
 
 First time: `npm ci && npx playwright install chromium`.
 
 ## Tests
 
+Layout, keyboard, a11y, typography and SEO tests run on both `/` and `/en/`.
+
+- **i18n** — `lang`, canonical and hreflang per page; PT | EN switcher marks the current language with `aria-current` (not color only), works by keyboard, on mobile (inside the menu) and without JS, and keeps the section anchor; no untranslated text left on `/en/`
 - **layout** — no clipped text and no horizontal scroll at 1440 / 960 / 390 px in both themes (plus a control test proving the detector catches a clipped element)
 - **keyboard** — skip link, full Tab order with visible focus, mobile menu (Enter / Esc returns focus), theme and sound toggles, Konami dialog
 - **a11y** — axe-core (WCAG 2.x A/AA + best practices) in both themes

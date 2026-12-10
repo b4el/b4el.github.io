@@ -109,6 +109,59 @@
     }
   }
 
+  /* Seletor de idioma (PT | EN) */
+  .idiomas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .idiomas-separador {
+    color: var(--texto-suave);
+    font-family: var(--font-pixel);
+  }
+  .idioma-link {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.4rem;
+    font-family: var(--font-pixel);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--texto);
+    text-decoration: none;
+    border: 3px solid var(--borda);
+    background: var(--painel-2);
+    box-shadow: 3px 3px 0 0 var(--sombra);
+  }
+  .idioma-link:hover {
+    transform: translateY(-2px);
+  }
+  /* Idioma atual: fundo âmbar E sublinhado grosso (não depende só de cor) */
+  .idioma-link[aria-current='page'] {
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+  .idioma-link[aria-current='page']:hover {
+    transform: none;
+  }
+  /* Topo: só no desktop. Painel do menu: só no celular. */
+  .menu-idiomas {
+    display: none;
+  }
+  @media (max-width: 55.99rem) {
+    .seletor-topo {
+      display: none;
+    }
+    .menu-idiomas {
+      display: block;
+      padding-top: 0.75rem;
+    }
+  }
+
   /* Barra de XP (progresso de leitura) */
   .xp {
     position: absolute;
@@ -328,7 +381,10 @@
   .comando-primario::before {
     color: var(--sobre-ambar);
   }
+  /* "(PDF, in Portuguese)" quebra como um bloco só, nunca no meio */
   .comando-meta {
+    display: inline-block;
+    white-space: nowrap;
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 500;

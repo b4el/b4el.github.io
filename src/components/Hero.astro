@@ -1,6 +1,9 @@
 ---
 import Sprite from './Sprite.astro';
-import { conteudo } from '@/data';
+import Todo from './Todo.astro';
+import { conteudoPara, mostrarTodos } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 
 const { perfil, hero, secoes, ui } = conteudo;
 const letras = [...perfil.classe];
@@ -54,6 +57,7 @@ const letras = [...perfil.classe];
           </a>
         </li>
       </ul>
+      {mostrarTodos && hero.curriculoTodos.map((t) => <div class="mt-3"><Todo texto={t} /></div>)}
     </nav>
   </div>
 </section>

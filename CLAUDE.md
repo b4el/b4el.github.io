@@ -89,8 +89,20 @@ Decisões de implementação:
   no topo (desktop) e no painel do menu (celular), sem sugestão automática de idioma, "Jovem Aprendiz" → "Young
   Apprentice", "Top seller on the CS team in renewals and referrals". Dois PRs: português primeiro, inglês depois.
 
+## Rodada 6 — 2026-12-10 (versão em inglês)
+- i18n nativo do Astro: `pt` em `/` (sem prefixo), `en` em `/en/`. As duas rotas renderizam `Pagina.astro`;
+  componentes pegam o texto com `conteudoPara(Astro.currentLocale)`. `en.ts` tem o tipo `Conteudo` (falta texto = build quebra).
+- `<head>` por idioma: `lang`, canonical, hreflang (pt-BR, en, x-default → `/`), og:locale (+ alternate), OG image
+  própria (`og-image-en.png`, gerada pelo `npm run og`). `public/sitemap.xml` lista as duas URLs com alternates.
+- Seletor PT | EN: `SeletorIdioma.astro` no topo (desktop) e dentro do painel do `MenuPrincipal` (celular). Idioma atual
+  com `aria-current="page"` + fundo âmbar + sublinhado (não só cor). Rótulos "Português"/"English" com `lang`.
+- Manter a seção: script em `Pagina.astro` + `src/scripts/idioma.ts` usa o hash ou a seção visível. Sem JS, vai ao topo.
+  Atenção nos testes: `locator.click()` do Playwright rola a página antes de clicar no topo sticky; usar `page.mouse.click`.
+- Currículo na versão EN: mesmo PDF em português, rótulo "(PDF, in Portuguese)", TODO (só dev) para currículo em inglês.
+- Testes parametrizados por idioma (`IDIOMAS_TESTE` em `tests/util.ts`, textos vindos do `pt.ts`/`en.ts`) + `tests/i18n.spec.ts`.
+- Verificação: build 0/0; Playwright 68/68; Lighthouse PT e EN: mobile 99/100/100/100, desktop 100/100/100/100.
+
 ## Próximos passos
-- Gabriel cria o repo `b4el/b4el.github.io`, faz push e abre o PR (comandos no fim da rodada 1).
-- Pages → Source: GitHub Actions.
-- Depois do merge: conferir https://b4el.github.io e https://b4el.github.io/ray-tracer/.
-- Versão em inglês (`src/data/en.ts` + seletor PT/EN).
+- PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
+- Gabriel revisa o `en.ts`; depois PR da versão em inglês.
+- Currículo em inglês (TODO só no dev).

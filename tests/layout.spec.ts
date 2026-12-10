@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { abrir, congelarAnimacoes, LARGURAS, TEMAS } from './util';
+import { abrir, congelarAnimacoes, IDIOMAS_TESTE, LARGURAS, TEMAS } from './util';
 
 // Roda dentro do navegador: lista textos cortados, com reticências, fora da tela ou estourando o pai.
 export function detectarCortes(): string[] {
@@ -42,10 +42,11 @@ export function detectarCortes(): string[] {
 
 
 // Mede, em cada largura e tema, se algum texto está cortado ou se a página rola na horizontal.
+for (const { codigo, caminho } of IDIOMAS_TESTE) {
 for (const largura of LARGURAS) {
   for (const tema of TEMAS) {
-    test(`sem texto cortado em ${largura}px (${tema})`, async ({ page }) => {
-      await abrir(page, largura, tema);
+    test(`[${codigo}] sem texto cortado em ${largura}px (${tema})`, async ({ page }) => {
+      await abrir(page, largura, tema, caminho);
       await congelarAnimacoes(page);
 
       const rolagemHorizontal = await page.evaluate(
@@ -57,6 +58,8 @@ for (const largura of LARGURAS) {
       expect(cortados, cortados.join('\n')).toEqual([]);
     });
   }
+}
+
 }
 
 test('controle: o detector acusa um texto cortado de propósito', async ({ page }) => {

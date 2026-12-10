@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { abrir, esperarIslands } from './util';
+import { abrir, esperarIslands, IDIOMAS_TESTE } from './util';
 
 // Regras de legibilidade da fonte pixel (Pixelify Sans).
-test('fonte pixel sem ligaduras em todos os elementos que a usam', async ({ page }) => {
-  await abrir(page, 1440, 'escuro');
+for (const { codigo, caminho } of IDIOMAS_TESTE) {
+test(`[${codigo}] fonte pixel sem ligaduras em todos os elementos que a usam`, async ({ page }) => {
+  await abrir(page, 1440, 'escuro', caminho);
   await esperarIslands(page, ['AlternarSom', 'AlternarTema', 'ConquistaSecreta', 'Konami']);
   const problemas = await page.evaluate(() => {
     const ruins: string[] = [];
@@ -20,6 +21,7 @@ test('fonte pixel sem ligaduras em todos os elementos que a usam', async ({ page
   expect(problemas.total).toBeGreaterThan(20);
   expect(problemas.ruins, problemas.ruins.join('\n')).toEqual([]);
 });
+}
 
 test('"fi" não vira ligadura: a largura de "fi" é a soma de "f" + "i"', async ({ page }) => {
   await abrir(page, 1440, 'escuro');
@@ -39,23 +41,24 @@ test('"fi" não vira ligadura: a largura de "fi" é a soma de "f" + "i"', async 
   expect(Math.abs(larguras.fi - (larguras.f + larguras.i))).toBeLessThan(1);
 });
 
-test('siglas "C++" e "CS" nunca aparecem em fonte pixel (o "C" da Pixelify parece "0")', async ({ page }) => {
-  await abrir(page, 1440, 'escuro');
-  const emPixel = await page.evaluate(() => {
-    const achados: string[] = [];
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const n = walker.currentNode;
-      if (!/C\+\+|\bCS\b/.test(n.textContent ?? '')) continue;
-      const el = n.parentElement!;
-      if (el.closest('.sr-only')) continue;
-      if (getComputedStyle(el).fontFamily.includes('Pixelify')) achados.push(el.closest('h1,h2,h3,h4,p,li,span')!.textContent!.trim());
-    }
-    return achados;
+for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
+  test(`[${codigo}] siglas "C++" e "CS" nunca aparecem em fonte pixel (o "C" da Pixelify parece "0")`, async ({ page }) => {
+    await abrir(page, 1440, 'escuro', caminho);
+    const emPixel = await page.evaluate(() => {
+      const achados: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (!/C\+\+|\bCS\b/.test(n.textContent ?? '')) continue;
+        const el = n.parentElement!;
+        if (el.closest('.sr-only')) continue;
+        if (getComputedStyle(el).fontFamily.includes('Pixelify')) achados.push(el.closest('h1,h2,h3,h4,p,li,span')!.textContent!.trim());
+      }
+      return achados;
+    });
+    expect(emPixel, emPixel.join('\n')).toEqual([]);
+    // E os títulos continuam com o texto completo para leitores de tela/SEO
+    const titulos = [c.missoes.outras[0]!.titulo, c.missoes.secundarias[0]!.titulo, c.ficha.conquistas[2]!.titulo];
+    for (const t of titulos) await expect(page.getByRole('heading', { name: t })).toBeVisible();
   });
-  expect(emPixel, emPixel.join('\n')).toEqual([]);
-  // E os títulos continuam com o texto completo para leitores de tela/SEO
-  await expect(page.getByRole('heading', { name: 'Ray tracer em C++' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Jogo da forca em C++' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Top vendas do time de CS' })).toBeVisible();
-});
+}

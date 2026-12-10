@@ -72,9 +72,16 @@ export interface Fase {
 
 export interface Conteudo {
   meta: {
+    /** Atributo lang do <html> (pt-BR, en). */
+    lang: string;
+    /** Locale do Open Graph (pt_BR, en_US). */
+    ogLocale: string;
     titulo: string;
     descricao: string;
+    /** URL canônica desta versão. */
     url: string;
+    /** Caminho da imagem de prévia (Open Graph) desta versão. */
+    ogImagem: string;
     ogAlt: string;
   };
   perfil: {
@@ -100,6 +107,8 @@ export interface Conteudo {
     /** Formato do currículo, exibido ao lado de "Baixar currículo". */
     curriculoFormato: string;
     rotuloEmail: string;
+    /** Rótulo do grupo de links de idioma (PT | EN). */
+    idiomaRotulo: string;
     menuAbrir: string;
     menuFechar: string;
     menuRotulo: string;
@@ -130,6 +139,8 @@ export interface Conteudo {
     menuTitulo: string;
     verMissoes: string;
     baixarCurriculo: string;
+    /** Pendências do currículo nesta língua (só aparecem no npm run dev). */
+    curriculoTodos: string[];
   };
   ficha: {
     resumo: string;

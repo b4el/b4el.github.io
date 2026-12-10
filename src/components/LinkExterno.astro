@@ -1,6 +1,8 @@
 ---
 // Link que abre em nova aba, avisando leitores de tela.
-import { conteudo } from '@/data';
+import { conteudoPara } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 
 interface Props {
   href: string;
