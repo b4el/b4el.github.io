@@ -1,0 +1,22 @@
+# build
+dist/
+.astro/
+node_modules/
+
+# testes e relatórios locais
+prints/
+test-results/
+playwright-report/
+lighthouse/
+
+# arquivos de trabalho locais (NÃO publicar: o curriculo.pdf da raiz tem telefone)
+/curriculo.pdf
+/curriculo-site.pdf
+/prompt-portfolio.txt
+.claude/
+
+# ambiente
+.env
+.env.*
+.DS_Store
+Thumbs.db

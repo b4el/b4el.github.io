@@ -1,0 +1,37 @@
+{
+  "name": "b4el.github.io",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de Gabriel Leandro da Rosa (b4el) — tema 8-bit/RPG",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview --port 4321",
+    "typecheck": "astro check",
+    "test": "playwright test",
+    "test:prints": "playwright test tests/prints.spec.ts",
+    "contrast": "node scripts/contrast.mjs",
+    "og": "node scripts/og-image.ts",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/pixelify-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "lighthouse": "^13.8.0",
+    "typescript": "^6.0.0"
+  }
+}
