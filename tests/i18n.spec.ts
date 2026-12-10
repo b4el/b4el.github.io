@@ -98,6 +98,8 @@ const IGUAIS_NAS_DUAS = new Set([
   'Gabriel Leandro da Rosa', 'b4el', 'Press Start', 'Omnichat', 'Wanted Eggs', 'Stack', 'PT', 'EN', '|', 'XP',
   'LinkedIn', 'GitHub', 'gleandro764@gmail.com', '???', 'Estácio', 'Unixbank', 'Connect Art', '2019 – 2024',
   'Web Designer', '▶',
+  // Nome do pacote de ícones nos créditos
+  '1-Bit Pack',
   // Itens do inventário são nomes de tecnologia (iguais nas duas línguas)
   ...pt.inventario.flatMap((g) => g.itens),
 ]);

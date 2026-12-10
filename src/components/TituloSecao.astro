@@ -1,18 +1,19 @@
 ---
 import Sprite from './Sprite.astro';
-import type { NomeSprite } from '@/icons/sprites';
+import { ladoGrade, type NomeIcone } from '@/icons/icones';
 import type { SecaoTitulo } from '@/data';
 
 interface Props {
   id: string;
   secao: SecaoTitulo;
-  icone: NomeSprite;
+  icone: NomeIcone;
 }
 const { id, secao, icone } = Astro.props;
+// Pixel de 3 px em todos os títulos (grade 12 → 36 px; Kenney, grade 16 → 48 px).
 ---
 
 <div class="titulo-secao">
-  <span class="titulo-icone" aria-hidden="true"><Sprite nome={icone} tamanho={36} /></span>
+  <span class="titulo-icone" aria-hidden="true"><Sprite nome={icone} tamanho={ladoGrade(icone) * 3} /></span>
   <h2 id={id}>
     {secao.rpg}
     <span class="nome-comum">{secao.comum}</span>

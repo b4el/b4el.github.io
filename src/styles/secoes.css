@@ -756,6 +756,23 @@
   .rodape-dica {
     font-style: italic;
   }
+  .creditos summary {
+    width: fit-content;
+    cursor: pointer;
+    /* Inter, não a fonte pixel: o "C" maiúsculo da Pixelify parece "0" ("0réditos"). */
+    font-weight: 700;
+    color: var(--texto);
+  }
+  .creditos ul {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    padding-left: 1.1rem;
+    list-style: square;
+  }
+  .creditos p {
+    margin-top: 0.6rem;
+  }
   /* Dica por dispositivo de entrada principal: toque (sem hover, ponteiro grosso) ou teclado/mouse */
   .dica-toque {
     display: none;
@@ -776,7 +793,46 @@
     color: var(--texto);
   }
   .konami::backdrop {
-    background: rgb(5 6 13 / 0.75);
+    background: var(--veu);
+  }
+
+  /* Ícones de interface (pixelarticons) seguem a cor do texto em volta: no botão âmbar ficam escuros,
+     nos outros ficam na cor do texto. Vem depois das regras de contexto para valer sobre elas. */
+  .sprite.sprite-ui {
+    color: inherit;
+  }
+  .hero-local .sprite.sprite-ui {
+    color: var(--ambar-texto);
+  }
+
+  /* Avatar piscando: as pálpebras aparecem por ~150 ms a cada 5 s. Some com movimento reduzido (regra global). */
+  .palpebra {
+    opacity: 0;
+    animation: piscar 5s steps(1, end) infinite;
+  }
+
+  /* Mapa-múndi atrás do hero (peças do Kenney 1-Bit, CC0): máscara de 1 bit pintada com o token --mapa.
+     Estático. O PNG vem em 1× e é ampliado 2× sem suavizar (pixelated). Só com o layout de duas colunas
+     (a partir de 64rem): abaixo disso as caixas ocupam a largura toda e cortariam as peças. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    background: var(--mapa);
+    mask: url('/mapa-hero.png') center top / 2048px auto no-repeat;
+    image-rendering: pixelated;
+  }
+  @media (min-width: 64rem) {
+    .hero::before {
+      display: block;
+    }
   }
   .konami[open] {
     animation: aparecer-dialogo 200ms steps(4);
@@ -803,5 +859,14 @@
   from {
     transform: scale(0.9);
     opacity: 0;
+  }
+}
+
+@keyframes piscar {
+  0% {
+    opacity: 0;
+  }
+  97% {
+    opacity: 1;
   }
 }

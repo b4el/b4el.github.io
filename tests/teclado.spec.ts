@@ -37,7 +37,8 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
       () =>
         [...document.querySelectorAll('a[href], button:not([disabled])')].filter((el) => {
           const r = el.getBoundingClientRect();
-          return r.width > 0 && r.height > 0 && !el.closest('dialog');
+          // Conteúdo de <details> fechado (créditos) não recebe foco até abrir.
+          return r.width > 0 && r.height > 0 && !el.closest('dialog') && !el.closest('details:not([open])');
         }).length,
     );
     const visitados: string[] = [];

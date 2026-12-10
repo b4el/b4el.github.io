@@ -15,7 +15,7 @@ const p = missoes.principal;
 
 <section class="secao" aria-labelledby="missoes">
   <div class="container-site">
-    <TituloSecao id="missoes" secao={secoes.missoes} icone="espada" />
+    <TituloSecao id="missoes" secao={secoes.missoes} icone="espadaKenney" />
 
     <!-- Missão principal: estudo de caso -->
     <article class="caixa missao-principal" aria-labelledby="missao-omnichat">
@@ -81,7 +81,7 @@ const p = missoes.principal;
                 <div class="cartao-links">
                   {m.links.map((l) => (
                     <LinkExterno href={l.href} class="botao">
-                      <Sprite nome={l.tipo === 'repo' ? 'cartucho' : 'play'} tamanho={24} />
+                      <Sprite nome={l.tipo === 'repo' ? 'github' : 'play'} tamanho={24} />
                       {l.rotulo}
                     </LinkExterno>
                   ))}
@@ -110,7 +110,7 @@ const p = missoes.principal;
               </ul>
               {m.links.map((l) => (
                 <LinkExterno href={l.href} class="botao ml-auto">
-                  <Sprite nome={l.tipo === 'repo' ? 'cartucho' : 'play'} tamanho={24} />
+                  <Sprite nome={l.tipo === 'repo' ? 'github' : 'play'} tamanho={24} />
                   {l.rotulo}
                 </LinkExterno>
               ))}

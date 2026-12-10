@@ -45,6 +45,29 @@ export const pt: Conteudo = {
     linkExterno: '(abre em nova aba)',
     rodape: 'Feito com Astro, React, TypeScript e Tailwind.',
     rodapeCodigo: 'Ver o código do site',
+    creditos: {
+      titulo: 'Créditos dos ícones',
+      por: 'por',
+      itens: [
+        {
+          nome: 'pixelarticons',
+          url: 'https://github.com/halfmage/pixelarticons',
+          autor: 'Gerrit Halfmann',
+          licenca: 'Licença MIT',
+          licencaUrl: '/licencas/pixelarticons.txt',
+          uso: 'Ícones de interface: menu, som, tema, e-mail, GitHub, LinkedIn, demo e local.',
+        },
+        {
+          nome: '1-Bit Pack',
+          url: 'https://kenney.nl/assets/1-bit-pack',
+          autor: 'Kenney',
+          licenca: 'CC0 (domínio público)',
+          licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR',
+          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) e as peças do mapa do início.',
+        },
+      ],
+      observacao: 'Os outros ícones e o personagem foram desenhados para este site. GitHub e LinkedIn são marcas dos seus donos.',
+    },
     dica: {
       teclado: 'Dica: esta página guarda um segredo. Digite no teclado um código clássico dos videogames para descobri-lo.',
       toque: 'Dica: esta página guarda um segredo. Toque 5 vezes no personagem para descobri-lo.',

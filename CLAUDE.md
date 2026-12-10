@@ -125,6 +125,29 @@ Decisões de implementação:
 - Verificação: build 0/0; Playwright 87/87; Lighthouse PT mobile 100/100/100/100, desktop 100/100/100/100;
   EN mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 8 — 2026-12-10 (ícones, cores, piscada e mapa)
+- Ícones híbridos (decisão do Gabriel): títulos de Missões, Ficha e Jornada com espada, elmo e bandeira do Kenney
+  1-Bit (CC0), recoloridos em âmbar + creme com contorno e recortados (grade 16, pixel de 3 px = 48 px). Baú, caneca,
+  itens do inventário, status, troféu, cadeado, currículo e avatar continuam próprios. Interface (menu, fechar, som,
+  tema, e-mail, GitHub, LinkedIn, demo, local) com pixelarticons (MIT) a 24 px; seguem a cor do texto (`.sprite-ui`).
+  "Em andamento" mantém a ampulheta própria (a do pixelarticons parece um 8).
+- `src/icons/icones.ts` é o ponto único (`NomeIcone`, `desenharIcone`, `ladoGrade`); o título usa `ladoGrade × 3`.
+- Créditos: `<details>` no rodapé (PT/EN, textos em `ui.creditos`) + `public/licencas/pixelarticons.txt`. O título do
+  bloco está em Inter: na Pixelify "Créditos" vira "0réditos".
+- Cores: um âmbar só no escuro (`--ambar-texto` = `#ffb547`), foco âmbar `#8a4500` no claro, `--sprite-ambar` claro =
+  `--ambar`, `--sprite-verde` escuro = `--verde`, tokens novos `--mapa` e `--veu` (fundo do diálogo). A OG image e o
+  `theme-color` leem os tokens (`src/styles/tokens.ts`). Única cor fora dos tokens: `CORES_AVATAR` (personagem).
+  Teste `visual.spec.ts` falha se aparecer hex ou rgb() solto em `src/` ou `scripts/`.
+- Animação única nova: avatar do hero pisca (~150 ms a cada 5 s), camada `.palpebra`; some com movimento reduzido.
+- Mapa atrás do hero: `public/mapa-hero.png` (PNG indexado de 1 bit, 3,3 KB, 1×) pintado com `mask` + `--mapa`,
+  ampliado 2× com `image-rendering: pixelated`, só a partir de 64rem (abaixo, as caixas cortariam as peças).
+  Gerado por `scripts/mapa-hero.mjs` a partir do tilesheet do 1-Bit Pack (não fica no repo); o script recusa peça
+  fora das regiões livres, e o teste confere em 1024/1280/1440/1920, PT e EN, que nenhum pixel do mapa fica embaixo
+  das caixas (conferido: com uma peça fora do lugar, o teste falha).
+- Testes ajustados: Tab ignora conteúdo de `<details>` fechado; "1-Bit Pack" é nome igual nas duas línguas.
+- Verificação: build 0/0; `tsc` limpo; Playwright 102/102; contraste AA; Lighthouse PT mobile 97–99 (variação entre
+  execuções)/100/100/100, desktop 100/100/100/100; EN mobile 99–100/100/100/100, desktop 100/100/100/100.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.
