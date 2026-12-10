@@ -44,7 +44,7 @@ export const en: Conteudo = {
     status: { concluida: 'Completed', andamento: 'In progress' },
     linkExterno: '(opens in a new tab)',
     rodape: 'Built with Astro, React, TypeScript and Tailwind.',
-    rodapeCodigo: 'View the source code of this site',
+    rodapeCodigo: 'View this site’s source code',
     dica: 'Tip: this page hides a secret. Type a classic video game code on your keyboard to find it.',
     konamiTitulo: 'Secret achievement unlocked!',
     konamiTexto:
@@ -71,7 +71,7 @@ export const en: Conteudo = {
   ficha: {
     atributosTitulo: 'Attributes',
     resumo:
-      'Full stack developer with software in production: I co-developed Omnichat, the CRM and customer service system that now runs operations at Cashmiles. I work with AI-assisted development (Claude Code), following an engineering process: plan before code, branches and pull requests, code review and automated tests. I come from Customer Success, so I know firsthand the problems software needs to solve. Software Engineering student, focused on automation and applied AI.',
+      'Full stack developer with software in production: I co-developed Omnichat, the CRM and customer service system that now runs Cashmiles’ day-to-day operations. I work with AI-assisted development (Claude Code), following an engineering process: plan before code, branches and pull requests, code review and automated tests. I come from Customer Success, so I know firsthand the problems software needs to solve. Software Engineering student, focused on automation and applied AI.',
     atributos: [
       { nome: 'Class', valor: 'Full Stack Developer' },
       { nome: 'Origin', valor: 'Customer Success and web design' },
@@ -88,7 +88,7 @@ export const en: Conteudo = {
       { titulo: 'First production deploy', descricao: 'Omnichat is live, running operations at Cashmiles.' },
       { titulo: 'Replaced 2 tools', descricao: 'Omnichat replaced ChatSac and ClickUp.' },
       { titulo: 'Top seller on the CS team', descricao: 'In renewals and referrals, at Cashmiles.' },
-      { titulo: '42 tests passing', descricao: 'Automated test suite of the C++ ray tracer.' },
+      { titulo: '42 tests passing', descricao: 'Automated test suite for the C++ ray tracer.' },
     ],
     conquistaSecreta: {
       titulo: 'Easter egg hunter',
@@ -106,12 +106,12 @@ export const en: Conteudo = {
       problema:
         'Customer service at the company was scattered across ChatSac, ClickUp and several WhatsApp accounts.',
       feitos: [
-        'Co-developed, with another developer, the system that replaced ChatSac and ClickUp and became the company’s CRM: WhatsApp (Meta Cloud API and Evolution API), customers, tasks, sales and team gamification.',
+        'Together with another developer, I built the system that replaced ChatSac and ClickUp and became the company’s CRM: WhatsApp (Meta Cloud API and Evolution API), customers, tasks, sales and team gamification.',
         'I’m responsible for the Tasks, Sales, Integrations and Campaigns modules, the menu and the gamification (Cashmiles Quest, with a leaderboard and an 8-bit avatar).',
-        'Sales admin dashboard with automatic imports from the Guru platform (Hotmart in progress).',
-        'I maintain the production VM on AWS (Docker Compose with the app, MySQL, Caddy and Evolution) and the continuous deployment.',
-        'Customer service chatbot and automated NPS survey delivery.',
-        'Engineering workflow: branch + pull request with code review, unit tests, a disposable MySQL for migrations, Playwright across 3 screen widths and 2 themes.',
+        'Built the sales admin dashboard with automatic imports from Guru (Hotmart integration in progress).',
+        'I maintain the production VM on AWS (Docker Compose with the app, MySQL, Caddy and Evolution) and the continuous deployment pipeline.',
+        'Built a customer service chatbot and automated NPS surveys.',
+        'Engineering workflow: branch + pull request with code review, unit tests, a disposable MySQL database for testing migrations, Playwright across 3 screen widths and 2 themes.',
       ],
       stack: [
         'TypeScript', 'React 19', 'Node/Express', 'tRPC', 'MySQL + Drizzle', 'Tailwind',
@@ -229,6 +229,6 @@ export const en: Conteudo = {
   ],
   taverna: {
     texto:
-      'I’m looking for junior full stack developer roles and applied AI and automation roles. Reach me by email or on LinkedIn, or download my résumé.',
+      'I’m looking for junior roles in full stack development and in applied AI and automation. Reach me by email or on LinkedIn, or download my résumé.',
   },
 };
