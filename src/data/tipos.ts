@@ -6,6 +6,8 @@ export type Status = 'concluida' | 'andamento';
 export interface Link {
   rotulo: string;
   href: string;
+  /** Define o ícone: cartucho (repositório) ou play (demo). */
+  tipo: 'repo' | 'demo';
 }
 
 export interface SecaoTitulo {
@@ -85,10 +87,19 @@ export interface Conteudo {
     linkedin: string;
     github: string;
     curriculo: string;
+    /** Nome do arquivo ao baixar o currículo. */
+    curriculoArquivo: string;
     avatarAlt: string;
+    /** Endereço para os dados estruturados (schema.org). */
+    endereco: { cidade: string; estado: string; pais: string };
   };
   ui: {
     pularConteudo: string;
+    /** Rótulo acessível do logo "b4el" no topo. */
+    marcaRotulo: string;
+    /** Formato do currículo, exibido ao lado de "Baixar currículo". */
+    curriculoFormato: string;
+    rotuloEmail: string;
     menuAbrir: string;
     menuFechar: string;
     menuRotulo: string;
@@ -122,12 +133,15 @@ export interface Conteudo {
   };
   ficha: {
     resumo: string;
+    atributosTitulo: string;
     atributos: Atributo[];
     conquistasTitulo: string;
     conquistas: Conquista[];
     conquistaSecreta: Conquista;
   };
   missoes: {
+    /** Títulos dos blocos do estudo de caso. */
+    rotulosCaso: { problema: string; feitos: string; stack: string; resultado: string };
     principal: MissaoPrincipal;
     outrasTitulo: string;
     outras: Missao[];

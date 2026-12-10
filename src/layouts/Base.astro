@@ -16,7 +16,12 @@ const jsonLd = {
   jobTitle: perfil.classe,
   url: meta.url,
   email: `mailto:${perfil.email}`,
-  address: { '@type': 'PostalAddress', addressLocality: 'São José', addressRegion: 'SC', addressCountry: 'BR' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: perfil.endereco.cidade,
+    addressRegion: perfil.endereco.estado,
+    addressCountry: perfil.endereco.pais,
+  },
   sameAs: [perfil.github, perfil.linkedin],
 };
 ---

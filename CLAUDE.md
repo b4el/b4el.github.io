@@ -79,6 +79,16 @@ Decisões de implementação:
   (topo < 5%, meio ≈ 50%, fim > 95%) falha sem a correção.
 - Aviso do Actions: `actions/deploy-pages@v4` roda em Node 20 (deprecado); atualizar quando houver versão nova.
 
+## Rodada 5 — 2026-12-10 (revisão do português)
+- 11 correções de texto do Gabriel no `pt.ts` (ex.: "Missões" no lugar de "Missões concluídas", "Codesenvolvi").
+- Textos fixos que estavam nos componentes foram para o `pt.ts` (rótulos do estudo de caso, "Atributos", "PDF",
+  "E-mail", nome do arquivo do currículo, rótulo do logo, endereço do JSON-LD). Links ganharam `tipo: 'repo' | 'demo'`
+  (antes o ícone dependia do texto "Repositório").
+- Regra: nenhum texto visível ou acessível fixo em componente; tudo em `src/data/*.ts`.
+- Decisões da versão em inglês (rodada 6): rotas `/` e `/en/`, ids das seções em português nas duas, seletor PT | EN
+  no topo (desktop) e no painel do menu (celular), sem sugestão automática de idioma, "Jovem Aprendiz" → "Young
+  Apprentice", "Top seller on the CS team in renewals and referrals". Dois PRs: português primeiro, inglês depois.
+
 ## Próximos passos
 - Gabriel cria o repo `b4el/b4el.github.io`, faz push e abre o PR (comandos no fim da rodada 1).
 - Pages → Source: GitHub Actions.

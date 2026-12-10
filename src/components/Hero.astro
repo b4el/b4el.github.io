@@ -36,9 +36,9 @@ const letras = [...perfil.classe];
           </a>
         </li>
         <li>
-          <a href={perfil.curriculo} class="comando com-cursor" download="Gabriel-Leandro-da-Rosa-curriculo.pdf">
+          <a href={perfil.curriculo} class="comando com-cursor" download={perfil.curriculoArquivo}>
             <Sprite nome="curriculo" tamanho={24} />
-            <span>{hero.baixarCurriculo} <span class="comando-meta">(PDF)</span></span>
+            <span>{hero.baixarCurriculo} <span class="comando-meta">({ui.curriculoFormato})</span></span>
           </a>
         </li>
         <li>
