@@ -29,6 +29,28 @@
     display: flex;
     gap: 0.75rem;
   }
+  /* Botão de som: sem Web Audio fica desativado (aria-disabled, continua focável) e o toque mostra um aviso curto. */
+  .alternar-som {
+    position: relative;
+    display: inline-flex;
+  }
+  .alternar-som .botao[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .alternar-som-aviso:not(:empty) {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 50;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--texto);
+    background: var(--painel);
+    border: 2px solid var(--borda);
+  }
   .cabecalho-acoes .botao,
   .menu-botao {
     min-height: 2.75rem;

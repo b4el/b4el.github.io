@@ -115,6 +115,8 @@ export interface Conteudo {
     temaParaClaro: string;
     temaParaEscuro: string;
     som: string;
+    /** Aviso do botão de som quando o navegador não tem Web Audio (botão fica desativado). */
+    somIndisponivel: string;
     status: Record<Status, string>;
     linkExterno: string;
     rodape: string;

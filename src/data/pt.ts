@@ -41,6 +41,7 @@ export const pt: Conteudo = {
     temaParaClaro: 'Mudar para o tema claro',
     temaParaEscuro: 'Mudar para o tema escuro',
     som: 'Som de blip',
+    somIndisponivel: 'Som indisponível neste navegador',
     status: { concluida: 'Concluída', andamento: 'Em andamento' },
     linkExterno: '(abre em nova aba)',
     rodape: 'Feito com Astro, React, TypeScript e Tailwind.',

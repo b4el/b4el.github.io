@@ -41,6 +41,7 @@ export const en: Conteudo = {
     temaParaClaro: 'Switch to light theme',
     temaParaEscuro: 'Switch to dark theme',
     som: 'Blip sound',
+    somIndisponivel: 'Sound not available in this browser',
     status: { concluida: 'Completed', andamento: 'In progress' },
     linkExterno: '(opens in a new tab)',
     rodape: 'Built with Astro, React, TypeScript and Tailwind.',

@@ -169,6 +169,32 @@ Decisões de implementação:
 - Verificação: build 0/0; `tsc` limpo; Playwright 111/111; contraste AA; Lighthouse PT mobile 100/100/100/100,
   desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 10 — 2026-12-10 (som no celular, branch fix/som-mobile)
+- Bug real (iPhone + Safari): aparelho 1 sem som com a chave de silencioso ligada; aparelho 2 sem som nenhum.
+  Os testes passavam porque o Playwright não toca áudio de verdade.
+- Correções em `src/scripts/som.ts` (vale para blip, conquista pelo Konami/5 toques e botão "Ouvir"):
+  - `destravar(paraTocar)` síncrono: cria o contexto e chama `resume()` dentro do handler do gesto;
+  - `instalarDestrave()` (script de `Pagina.astro`, não island) registra `click`/`keydown` em captura no carregamento:
+    destrava no 1º gesto sem esperar a hidratação (só com o som do site ligado);
+  - só `click`/`keydown`: pointerdown/touchstart não contam como gesto de ativação no Chrome Android;
+  - `resume()` antes de cada som se o estado não for "running" (antes só retomava "suspended"; o iOS usa "interrupted");
+  - `window.AudioContext || window.webkitAudioContext` (iOS ≤ 14.4). Sem nenhum: botão de som com `aria-disabled`
+    (continua focável) e aviso `ui.somIndisponivel` no toque; botão "Ouvir" some;
+  - `navigator.audioSession.type = 'playback'` (Safari 16.4+) só quando a pessoa liga o som ou aperta "Ouvir"/"Tocar
+    teste": essa categoria ignora a chave de silencioso, mas pausa a música de outros apps.
+- Painel `?debug-som=1` (`src/scripts/debug-som.ts`, textos em `src/data/debug-som.ts`): estado do contexto, API, audioSession,
+  último evento que destravou, erro ao criar, erro do `resume()`, som do site, userAgent e botão "Tocar teste"
+  (blip forçado). Carregado com `import()` só com o parâmetro: sem ele, nem o chunk é baixado (teste de rede).
+- `tests/som.spec.ts` (16): APIs instrumentadas (osciladores, `window.event` em cada `resume()`, estado forçado,
+  webkit, sem Web Audio, audioSession simulada). Atenção: o Playwright injeta ouvintes pointerdown/touchstart próprios
+  (hit target interceptor) e não clica em `aria-disabled` (usar foco + Enter).
+  Conferido contra o código antigo (stash de `src/` + tirar `tests/som.spec.ts` do caminho, senão o `astro check`
+  quebra o build e o teste roda no build novo): 12/16 falham; os 4 que passam já valiam antes (blip no desktop,
+  painel ausente sem parâmetro, ouvintes em click).
+- Teste no aparelho: `npm run preview -- --host` na rede local. Não verificado se `navigator.audioSession` exige HTTPS;
+  se exigir, o item da chave de silencioso só é confirmado no ar, depois do merge.
+- Verificação: build 0/0; `tsc` limpo; Playwright 127/127; contraste AA; Lighthouse PT e EN mobile/desktop 100/100/100/100.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.
