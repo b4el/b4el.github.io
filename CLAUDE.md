@@ -61,6 +61,17 @@ Decisões de implementação:
 - Pino de localização redesenhado (furo vazado, âmbar). Hero voltou à proporção 7:4 (em 3:2 o nome quebrava em 3 linhas a 1440).
 - Verificação: build 0 erros/0 warnings; Playwright 29/29; Lighthouse mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 3 — 2026-12-10 (legibilidade da fonte pixel)
+- Ligaduras desligadas no `body` (`font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0`),
+  herdado por tudo: "fiz" aparecia como "Az". Também na OG image.
+- O "C" maiúsculo da Pixelify parece "0" em qualquer peso (testado 400–700). Siglas "C++" e "CS" em títulos pixel
+  passam por `TextoPixel.astro` e saem em Inter. Ao criar título novo vindo de `src/data`, usar `<TextoPixel>`.
+- `tests/tipografia.spec.ts`: sem ligaduras em todo elemento pixel, "fi" com largura de f+i, nenhuma sigla C++/CS em pixel.
+  Os 3 testes falham sem a correção (conferido).
+- Ainda ambíguos na Pixelify, mas legíveis pelo contexto (decisão pendente do Gabriel): "O" de "O que eu fiz" ≈ "0",
+  "B" de "Back-end" ≈ "8", "C" de "Conquistas".
+- Verificação: build 0/0; Playwright 32/32; Lighthouse mobile 99/100/100/100, desktop 100/100/100/100.
+
 ## Próximos passos
 - Gabriel cria o repo `b4el/b4el.github.io`, faz push e abre o PR (comandos no fim da rodada 1).
 - Pages → Source: GitHub Actions.
