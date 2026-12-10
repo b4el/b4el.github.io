@@ -26,24 +26,24 @@ const p = missoes.principal;
 
       <div class="caso">
         <div class="caso-bloco caso-problema">
-          <h4 class="caso-rotulo">Problema</h4>
+          <h4 class="caso-rotulo">{missoes.rotulosCaso.problema}</h4>
           <p class="caso-problema-texto">{p.problema}</p>
         </div>
         <div class="caso-bloco caso-feitos">
-          <h4 class="caso-rotulo">O que eu fiz</h4>
+          <h4 class="caso-rotulo">{missoes.rotulosCaso.feitos}</h4>
           <ul class="lista-pixel">
             {p.feitos.map((f) => <li>{f}</li>)}
           </ul>
         </div>
         <div class="caso-lateral">
           <div class="caso-bloco">
-            <h4 class="caso-rotulo">Stack</h4>
+            <h4 class="caso-rotulo">{missoes.rotulosCaso.stack}</h4>
             <ul class="tags">
               {p.stack.map((s) => <li class="tag">{s}</li>)}
             </ul>
           </div>
           <div class="caso-bloco">
-            <h4 class="caso-rotulo">Resultado</h4>
+            <h4 class="caso-rotulo">{missoes.rotulosCaso.resultado}</h4>
             <p class="caso-resultado">{p.resultado}</p>
             {
               mostrarTodos && p.todos.length > 0 && (
@@ -79,7 +79,7 @@ const p = missoes.principal;
                 <div class="cartao-links">
                   {m.links.map((l) => (
                     <LinkExterno href={l.href} class="botao">
-                      <Sprite nome={l.rotulo === 'Repositório' ? 'cartucho' : 'play'} tamanho={24} />
+                      <Sprite nome={l.tipo === 'repo' ? 'cartucho' : 'play'} tamanho={24} />
                       {l.rotulo}
                     </LinkExterno>
                   ))}
@@ -108,7 +108,7 @@ const p = missoes.principal;
               </ul>
               {m.links.map((l) => (
                 <LinkExterno href={l.href} class="botao ml-auto">
-                  <Sprite nome="cartucho" tamanho={24} />
+                  <Sprite nome={l.tipo === 'repo' ? 'cartucho' : 'play'} tamanho={24} />
                   {l.rotulo}
                 </LinkExterno>
               ))}

@@ -119,4 +119,5 @@ test('código Konami abre a conquista secreta; Esc fecha e devolve o foco', asyn
   await expect(dialogo).toBeHidden();
   await expect(link).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Caçador de easter eggs' })).toBeVisible();
+  await expect(page.getByText('Você achou o código secreto desta página.')).toBeVisible();
 });

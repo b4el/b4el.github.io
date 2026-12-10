@@ -22,10 +22,15 @@ export const pt: Conteudo = {
     linkedin: 'https://linkedin.com/in/bielleandro2',
     github: 'https://github.com/b4el',
     curriculo: '/curriculo.pdf',
+    curriculoArquivo: 'Gabriel-Leandro-da-Rosa-curriculo.pdf',
     avatarAlt: 'Avatar 8-bit de Gabriel (provisório)',
+    endereco: { cidade: 'São José', estado: 'SC', pais: 'BR' },
   },
   ui: {
     pularConteudo: 'Pular para o conteúdo',
+    marcaRotulo: 'b4el — início',
+    curriculoFormato: 'PDF',
+    rotuloEmail: 'E-mail',
     menuAbrir: 'Abrir menu',
     menuFechar: 'Fechar menu',
     menuRotulo: 'Seções do site',
@@ -36,7 +41,7 @@ export const pt: Conteudo = {
     linkExterno: '(abre em nova aba)',
     rodape: 'Feito com Astro, React, TypeScript e Tailwind.',
     rodapeCodigo: 'Ver o código do site',
-    dica: 'Dica: esta página guarda um segredo. Um código antigo, digitado no teclado, revela.',
+    dica: 'Dica: esta página guarda um segredo. Digite no teclado um código clássico dos videogames para descobri-lo.',
     konamiTitulo: 'Conquista secreta desbloqueada!',
     konamiTexto:
       'Caçador de easter eggs: você achou o segredo desta página. É o mesmo espírito do Wanted Eggs, meu app para catalogar segredos de jogos.',
@@ -47,7 +52,7 @@ export const pt: Conteudo = {
   },
   secoes: {
     inicio: { rpg: 'Press Start', comum: 'Início', menu: 'Início' },
-    missoes: { rpg: 'Missões concluídas', comum: 'Projetos', menu: 'Missões' },
+    missoes: { rpg: 'Missões', comum: 'Projetos', menu: 'Missões' },
     ficha: { rpg: 'Ficha do personagem', comum: 'Sobre mim', menu: 'Ficha' },
     inventario: { rpg: 'Inventário', comum: 'Stack e competências', menu: 'Inventário' },
     jornada: { rpg: 'Jornada', comum: 'Experiência e formação', menu: 'Jornada' },
@@ -59,8 +64,9 @@ export const pt: Conteudo = {
     baixarCurriculo: 'Baixar currículo',
   },
   ficha: {
+    atributosTitulo: 'Atributos',
     resumo:
-      'Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o sistema de CRM e atendimento que hoje roda a operação da Cashmiles. Trabalho com desenvolvimento assistido por IA (Claude Code) com processo de engenharia: plano antes do código, branch e pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudante de Engenharia de Software, com foco em automação e IA aplicada.',
+      'Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o sistema de CRM e atendimento que hoje roda a operação da Cashmiles. Trabalho com desenvolvimento assistido por IA (Claude Code), seguindo um processo de engenharia: plano antes do código, branch e pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudante de Engenharia de Software, com foco em automação e IA aplicada.',
     atributos: [
       { nome: 'Classe', valor: 'Desenvolvedor Full Stack' },
       { nome: 'Origem', valor: 'Customer Success e web design' },
@@ -81,10 +87,11 @@ export const pt: Conteudo = {
     ],
     conquistaSecreta: {
       titulo: 'Caçador de easter eggs',
-      descricao: 'Achou o código secreto desta página.',
+      descricao: 'Você achou o código secreto desta página.',
     },
   },
   missoes: {
+    rotulosCaso: { problema: 'Problema', feitos: 'O que eu fiz', stack: 'Stack', resultado: 'Resultado' },
     principal: {
       titulo: 'Omnichat',
       subtitulo: 'CRM e atendimento da Cashmiles',
@@ -94,8 +101,8 @@ export const pt: Conteudo = {
       problema:
         'O atendimento da empresa estava espalhado entre ChatSac, ClickUp e vários WhatsApps.',
       feitos: [
-        'Co-desenvolvi com outro desenvolvedor o sistema que substituiu o ChatSac e o ClickUp e virou o CRM da empresa: WhatsApp (Meta Cloud API e Evolution API), clientes, tarefas, vendas e gamificação do time.',
-        'Sou responsável pelos módulos de Tarefas, Vendas, Integrações, Campanhas, menu e pela gamificação (Cashmiles Quest, com ranking e avatar 8-bit).',
+        'Codesenvolvi com outro desenvolvedor o sistema que substituiu o ChatSac e o ClickUp e virou o CRM da empresa: WhatsApp (Meta Cloud API e Evolution API), clientes, tarefas, vendas e gamificação do time.',
+        'Sou responsável pelos módulos de Tarefas, Vendas, Integrações e Campanhas, pelo menu e pela gamificação (Cashmiles Quest, com ranking e avatar 8-bit).',
         'Painel administrativo de vendas com importação automática da plataforma Guru (Hotmart em andamento).',
         'Cuido da VM de produção na AWS (Docker Compose com app, MySQL, Caddy e Evolution) e do deploy contínuo.',
         'Chatbot de atendimento e envio automático de pesquisa de NPS.',
@@ -110,7 +117,7 @@ export const pt: Conteudo = {
         'número de usuários e de PRs do Omnichat',
         'prints de tela (só depois do OK da Cashmiles, sem nenhum dado de cliente)',
       ],
-      observacao: 'Código privado (da empresa) — sem link de repositório.',
+      observacao: 'O código é privado (pertence à empresa), por isso não há link do repositório.',
     },
     outrasTitulo: 'Outras missões',
     outras: [
@@ -124,14 +131,14 @@ export const pt: Conteudo = {
         ],
         stack: ['C++17', 'CMake', 'Lua 5.4', 'GoogleTest', 'GitHub Actions', 'GitHub Pages'],
         links: [
-          { rotulo: 'Ver demo', href: 'https://b4el.github.io/ray-tracer/' },
-          { rotulo: 'Repositório', href: 'https://github.com/b4el/ray-tracer' },
+          { rotulo: 'Ver demo', href: 'https://b4el.github.io/ray-tracer/', tipo: 'demo' },
+          { rotulo: 'Repositório', href: 'https://github.com/b4el/ray-tracer', tipo: 'repo' },
         ],
       },
       {
         titulo: 'Wanted Eggs',
         status: 'andamento',
-        statusTexto: 'Em andamento — teste fechado',
+        statusTexto: 'Em andamento (teste fechado)',
         descricao: [
           'App para descobrir, catalogar e votar em segredos (easter eggs), glitches e builds de jogos, com busca de squad, em português.',
           'Back-end em Supabase com Row Level Security e Edge Functions; login com código por e-mail, Google e captcha (Cloudflare Turnstile).',
@@ -163,7 +170,7 @@ export const pt: Conteudo = {
           'Suporte a acentos com UTF-8 ("A" revela Á/Â/Ã), 20 testes, clang-format/clang-tidy, sanitizers e CI.',
         ],
         stack: ['C++', 'UTF-8', 'clang-tidy', 'Sanitizers', 'CI'],
-        links: [{ rotulo: 'Repositório', href: 'https://github.com/b4el/jogo-da-forca' }],
+        links: [{ rotulo: 'Repositório', href: 'https://github.com/b4el/jogo-da-forca', tipo: 'repo' }],
       },
     ],
   },
@@ -197,14 +204,14 @@ export const pt: Conteudo = {
       periodo: 'mar 2025 – ago 2025',
       titulo: 'Analista de Marketing Digital e Geração de Leads',
       local: 'Unixbank',
-      descricao: 'Meta Ads, CRM e omnichannel, relatórios.',
+      descricao: 'Campanhas no Meta Ads, gestão do CRM e do omnichannel e relatórios para o comercial.',
       tipo: 'trabalho',
     },
     {
       periodo: 'jul 2024 – mar 2025',
       titulo: 'Web Designer',
       local: 'Connect Art',
-      descricao: 'Sites com WordPress, Elementor e Figma; SEO e usabilidade.',
+      descricao: 'Sites com WordPress, Elementor e Figma, com foco em SEO e usabilidade.',
       tipo: 'trabalho',
     },
     {
@@ -217,6 +224,6 @@ export const pt: Conteudo = {
   ],
   taverna: {
     texto:
-      'Estou buscando vagas de desenvolvedor full stack júnior e de IA aplicada / automação. Fale comigo por e-mail ou LinkedIn, ou baixe o currículo.',
+      'Busco vagas de desenvolvedor full stack júnior e de IA aplicada e automação. Fale comigo por e-mail ou pelo LinkedIn, ou baixe meu currículo.',
   },
 };
