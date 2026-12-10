@@ -1,0 +1,88 @@
+# Conteúdo do portfólio — Gabriel Leandro da Rosa (b4el)
+
+> Fonte única dos textos e fatos do site. Não inventar nada além daqui.
+> Marcado com TODO = falta informação; deixar visível no site e me avisar.
+
+## Identidade
+- Nome: Gabriel Leandro da Rosa
+- Apelido/usuário: b4el
+- Classe: Desenvolvedor Full Stack · IA aplicada
+- Local: São José, SC, Brasil
+- E-mail: gleandro764@gmail.com
+- LinkedIn: https://linkedin.com/in/bielleandro2
+- GitHub: https://github.com/b4el
+- Currículo: curriculo.pdf (nesta pasta)
+
+## Frase de entrada (hero)
+Desenvolvo software que resolve problemas reais de atendimento e negócio — e já tenho um sistema em produção usado pela empresa inteira.
+
+## Sobre (ficha do personagem)
+Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o sistema de CRM e atendimento que hoje roda a operação da Cashmiles. Trabalho com desenvolvimento assistido por IA (Claude Code) com processo de engenharia: plano antes do código, branch e pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudante de Engenharia de Software, com foco em automação e IA aplicada.
+
+- Classe: Desenvolvedor Full Stack
+- Origem: Customer Success e web design
+- Guilda atual: Cashmiles (antiga Reino Educação)
+- Especialização: IA aplicada e automação
+- Habilidade passiva: penso como o cliente
+- Formação: Engenharia de Software — Estácio (out 2025 – em andamento)
+- Idiomas: Português (nativo), Inglês (básico), Alemão (básico)
+- Fora do código: games (CoD, Fortnite, Elden Ring, The Witcher 3...), guitarra
+
+## Missões (projetos)
+
+### MISSÃO PRINCIPAL — Omnichat (Cashmiles) — Concluída / em produção, evoluindo
+- Problema: o atendimento da empresa estava espalhado entre ChatSac, ClickUp e vários WhatsApps.
+- O que eu fiz:
+  - Co-desenvolvi com outro desenvolvedor o sistema que substituiu o ChatSac e o ClickUp e virou o CRM da empresa: WhatsApp (Meta Cloud API e Evolution API), clientes, tarefas, vendas e gamificação do time.
+  - Sou responsável pelos módulos de Tarefas, Vendas, Integrações, Campanhas, menu e pela gamificação (Cashmiles Quest, com ranking e avatar 8-bit).
+  - Painel administrativo de vendas com importação automática da plataforma Guru (Hotmart em andamento).
+  - Cuido da VM de produção na AWS (Docker Compose com app, MySQL, Caddy e Evolution) e do deploy contínuo.
+  - Chatbot de atendimento e envio automático de pesquisa de NPS.
+  - Fluxo de engenharia: branch + pull request com code review, testes unitários, MySQL descartável para migrations, Playwright em 3 larguras de tela e 2 temas.
+- Stack: TypeScript, React 19, Node/Express, tRPC, MySQL + Drizzle, Tailwind, shadcn/Radix, Docker, AWS, Playwright, Vitest.
+- Resultado: virou o CRM oficial da empresa. TODO: número de usuários e de PRs.
+- Código: privado (da empresa). Sem link de repositório.
+- Prints: TODO — só depois do OK da Cashmiles, sem nenhum dado de cliente.
+
+### Ray tracer em C++ — Concluída
+- Renderizador com BVH, multithread, materiais, texturas e modelos .obj; cenas descritas em Lua com sandbox; saída PNG.
+- 42 testes automatizados, CI no GitHub Actions, tutorial em 6 etapas, página de comparação em Three.js.
+- Stack: C++17, CMake, Lua 5.4, GoogleTest, GitHub Actions, GitHub Pages.
+- Demo: https://b4el.github.io/ray-tracer/
+- Repo: https://github.com/b4el/ray-tracer
+
+### Jogo da forca em C++ — Concluída (missão secundária)
+- Suporte a acentos com UTF-8 ("A" revela Á/Â/Ã), 20 testes, clang-format/clang-tidy, sanitizers, CI.
+- Repo: https://github.com/b4el/jogo-da-forca
+
+### Wanted Eggs — Em andamento (teste fechado)
+- App para descobrir, catalogar e votar em segredos (easter eggs), glitches e builds de jogos, com busca de squad, em português.
+- Back-end em Supabase com Row Level Security, Edge Functions; login com código por e-mail, Google e captcha (Cloudflare Turnstile).
+- Stack: React Native, Expo, TypeScript, Supabase, EAS.
+- Repo: privado. Demo: TODO (ainda em teste fechado — não publicar link por enquanto).
+
+### Assistente pessoal com IA — Em andamento
+- Assistente com modelo de linguagem local integrado ao Claude; próxima etapa é a implantação em VPS.
+- Repo: TODO (quando publicar).
+
+## Inventário (stack)
+- Linguagens: TypeScript, JavaScript, C++ (C++17), SQL, Lua, HTML, CSS
+- Front-end e mobile: React 19, Vite, Tailwind, shadcn/Radix, React Native, Expo
+- Back-end e dados: Node.js, Express, tRPC, MySQL + Drizzle ORM, Supabase (Postgres, RLS, Edge Functions)
+- Testes e qualidade: Playwright, Vitest, GoogleTest, clang-tidy, sanitizers, GitHub Actions
+- Infraestrutura: Docker Compose, AWS, Caddy, deploy contínuo, SSH, Git/GitHub
+- IA e automação: Claude, Claude Code, modelos locais, chatbots, Meta Cloud API (WhatsApp), Evolution API
+- Produto: Customer Success, CRM, NPS/CSAT/churn, Figma, UX
+
+## Jornada (experiência — mais recente primeiro)
+- fev 2026 – atual · Analista de Customer Success e desenvolvedor do Omnichat — Cashmiles (antiga Reino Educação), Florianópolis/SC. Top vendas do time de CS em renovações e indicações; participei da criação do app da Cashmiles.
+- out 2025 – atual · Engenharia de Software — Estácio
+- mar 2025 – ago 2025 · Analista de Marketing Digital e Geração de Leads — Unixbank. Meta Ads, CRM e omnichannel, relatórios.
+- jul 2024 – mar 2025 · Web Designer — Connect Art. Sites com WordPress, Elementor e Figma; SEO e usabilidade.
+- 2019 – 2024 · Primeiras fases: Auxiliar Administrativo (BP Promotora), Jovem Aprendiz (C-pack, Fortlux, Angeloni).
+
+## Conquistas (ideias)
+- Primeiro deploy em produção
+- Top vendas do time de CS
+- 42 testes passando (ray tracer)
+- Substituiu 2 ferramentas por um sistema próprio
