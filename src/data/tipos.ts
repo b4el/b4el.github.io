@@ -1,5 +1,5 @@
 // Tipos do conteúdo do site. Um futuro en.ts deve seguir exatamente este formato.
-import type { NomeSprite } from '@/icons/sprites';
+import type { NomeIcone } from '@/icons/icones';
 
 export type Status = 'concluida' | 'andamento';
 
@@ -57,7 +57,7 @@ export interface Missao {
 
 export interface CategoriaInventario {
   nome: string;
-  icone: NomeSprite;
+  icone: NomeIcone;
   itens: string[];
 }
 
@@ -121,6 +121,14 @@ export interface Conteudo {
     rodapeCodigo: string;
     /** Dica do rodapé. O CSS mostra uma ou outra conforme o dispositivo de entrada principal (já no HTML, sem JS). */
     dica: { teclado: string; toque: string };
+    /** Bloco recolhível "Créditos dos ícones" no rodapé. */
+    creditos: {
+      titulo: string;
+      /** Liga o nome do conjunto ao autor ("por" / "by"). */
+      por: string;
+      itens: { nome: string; url: string; autor: string; licenca: string; licencaUrl: string; uso: string }[];
+      observacao: string;
+    };
     konamiTitulo: string;
     konamiTexto: string;
     konamiFechar: string;

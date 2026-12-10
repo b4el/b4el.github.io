@@ -13,7 +13,7 @@ const letras = [...perfil.classe];
     <div class="caixa hero-dialogo">
       <!-- data-segredo: 5 toques/cliques aqui desbloqueiam a conquista secreta (island Konami). Continua sendo só uma imagem. -->
       <div class="hero-avatar" data-segredo>
-        <Sprite nome="avatar" tamanho={128} rotulo={perfil.avatarAlt} />
+        <Sprite nome="avatar" tamanho={128} piscar rotulo={perfil.avatarAlt} />
       </div>
       <h1 class="hero-nome">{perfil.nome}</h1>
       <p class="hero-classe">
@@ -24,7 +24,7 @@ const letras = [...perfil.classe];
       </p>
       <p class="hero-frase">{perfil.frase}</p>
       <p class="hero-local">
-        <Sprite nome="pino" tamanho={16} />
+        <Sprite nome="pino" tamanho={24} />
         {perfil.local} · @{perfil.apelido}
       </p>
     </div>
@@ -46,13 +46,13 @@ const letras = [...perfil.classe];
         </li>
         <li>
           <a href={perfil.github} class="comando com-cursor" target="_blank" rel="noopener noreferrer">
-            <Sprite nome="cartucho" tamanho={24} />
+            <Sprite nome="github" tamanho={24} />
             GitHub <span class="sr-only">{ui.linkExterno}</span>
           </a>
         </li>
         <li>
           <a href={perfil.linkedin} class="comando com-cursor" target="_blank" rel="noopener noreferrer">
-            <Sprite nome="cartao" tamanho={24} />
+            <Sprite nome="linkedin" tamanho={24} />
             LinkedIn <span class="sr-only">{ui.linkExterno}</span>
           </a>
         </li>

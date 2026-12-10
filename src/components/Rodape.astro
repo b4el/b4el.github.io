@@ -17,5 +17,34 @@ const ano = new Date().getFullYear();
     <!-- As duas dicas vão no HTML; o CSS mostra a do dispositivo de entrada principal (sem JS, sem piscar). -->
     <p class="rodape-dica dica-teclado">{ui.dica.teclado}</p>
     <p class="rodape-dica dica-toque">{ui.dica.toque}</p>
+    <details class="creditos">
+      <summary>{ui.creditos.titulo}</summary>
+      <ul>
+        {
+          ui.creditos.itens.map((c) => {
+            const externo = c.licencaUrl.startsWith('http');
+            return (
+              <li>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">
+                  {c.nome}
+                  <span class="sr-only"> {ui.linkExterno}</span>
+                </a>{' '}
+                {ui.creditos.por} {c.autor}.{' '}
+                {externo ? (
+                  <a href={c.licencaUrl} target="_blank" rel="noopener noreferrer">
+                    {c.licenca}
+                    <span class="sr-only"> {ui.linkExterno}</span>
+                  </a>
+                ) : (
+                  <a href={c.licencaUrl}>{c.licenca}</a>
+                )}
+                . {c.uso}
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p>{ui.creditos.observacao}</p>
+    </details>
   </div>
 </footer>

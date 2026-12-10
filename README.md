@@ -11,7 +11,8 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 - React 19 islands — only for the interactive bits (theme, sound, mobile menu, secret achievement: Konami code or 5 taps on the character)
 - TypeScript (strict) · Tailwind CSS v4
 - Self-hosted fonts: Pixelify Sans (headings, labels, buttons) + Inter (body text)
-- Original pixel-art icons drawn as character grids (`src/icons/sprites.ts`) and rendered to SVG at build time
+- Pixel-art icons rendered to SVG at build time: item icons and the avatar are character grids (`src/icons/sprites.ts`),
+  interface icons come from pixelarticons (`src/icons/pixelarticons.ts`); every size is an integer multiple of the grid
 - Playwright + axe-core for tests, Lighthouse for audits
 - GitHub Actions → GitHub Pages
 
@@ -41,6 +42,7 @@ To swap the placeholder avatar, edit the `avatar` grid in `src/icons/sprites.ts`
 | `npm run contrast` | WCAG contrast check of every color pair in both themes |
 | `npm run lighthouse` | Lighthouse (mobile + desktop) on `/` and `/en/` of the local build; reports in `lighthouse/` |
 | `npm run og` | Regenerate `public/og-image.png`, `public/og-image-en.png` and favicons from the sprites |
+| `node scripts/mapa-hero.mjs <tilesheet>` | Rebuild the hero background map (`public/mapa-hero.png`) from the Kenney 1-Bit Pack tilesheet (`colored-transparent_packed.png`, downloaded separately) |
 
 First time: `npm ci && npx playwright install chromium`.
 
@@ -66,5 +68,11 @@ must never contain a top-level `ray-tracer/` folder.
 
 ## Credits
 
-All pixel art, icons and the avatar are original to this project. No characters, sprites, logos, fonts or music
-from existing games are used.
+- Interface icons: [pixelarticons](https://github.com/halfmage/pixelarticons) by Gerrit Halfmann, MIT License
+  (full text in `public/licencas/pixelarticons.txt`).
+- Section icons for Quests, Character Sheet and Journey (recolored) and the hero map tiles:
+  [1-Bit Pack](https://kenney.nl/assets/1-bit-pack) by Kenney, CC0.
+- The avatar and the other icons are original to this project. GitHub and LinkedIn are trademarks of their owners.
+
+No characters, sprites, logos, fonts or music from existing games are used. The same credits appear on the site, in the
+footer ("Icon credits").

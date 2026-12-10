@@ -31,7 +31,10 @@ const pares = [
   ['link', 'fundo', 4.5], ['link', 'painel', 4.5],
   ['sobre-ambar', 'ambar', 4.5],
   ['todo-texto', 'todo-fundo', 4.5],
-  ['foco', 'fundo', 3], ['foco', 'painel', 3],
+  ['foco', 'fundo', 3], ['foco', 'painel', 3], ['foco', 'painel-2', 3],
+  ['ambar-texto', 'painel-2', 4.5],
+  // Mapa do hero: nenhum texto fica em cima dele hoje, mas se ficar, continua legível.
+  ['texto', 'mapa', 4.5], ['texto-suave', 'mapa', 4.5],
   ['borda', 'fundo', 3], ['borda', 'painel', 3],
 ];
 

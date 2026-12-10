@@ -3,25 +3,22 @@
 import { chromium } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spriteParaRetangulos, type NomeSprite } from '../src/icons/sprites.ts';
+import { lerTokens } from '../src/styles/tokens.ts';
 import { pt } from '../src/data/pt.ts';
 import { en } from '../src/data/en.ts';
 
-// Cores fixas (sem variáveis CSS): paleta do tema escuro.
-const cores: Record<string, string> = {
-  currentColor: '#05060d',
-  'var(--sprite-ambar)': '#ffb547',
-  'var(--sprite-claro)': '#f3ead3',
-  'var(--sprite-ciano)': '#6cc9f0',
-  'var(--sprite-verde)': '#7bd88f',
-};
+// Cores do tema escuro, lidas dos tokens do global.css (nada copiado à mão).
+const t = lerTokens(readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8'), 'escuro');
+function cor(valor: string, contorno: string): string {
+  if (valor === 'currentColor') return contorno;
+  const token = valor.match(/^var\(--([\w-]+)\)$/)?.[1];
+  return token ? t[token]! : valor;
+}
 
-function svg(nome: NomeSprite, tamanho: number, contorno = '#05060d'): string {
+function svg(nome: NomeSprite, tamanho: number, contorno = t.contorno!): string {
   const { largura, altura, retangulos } = spriteParaRetangulos(nome);
   const rects = retangulos
-    .map((r) => {
-      const cor = r.cor === 'currentColor' ? contorno : (cores[r.cor] ?? r.cor);
-      return `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="1" fill="${cor}"/>`;
-    })
+    .map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="1" fill="${cor(r.cor, contorno)}"/>`)
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${tamanho}" height="${tamanho}" viewBox="0 0 ${largura} ${altura}" shape-rendering="crispEdges">${rects}</svg>`;
 }
@@ -35,17 +32,17 @@ const og = (perfil: typeof pt.perfil, url: string) => `<!doctype html><html><hea
 @font-face{font-family:Pixelify;src:url(${pixelify}) format('woff2');font-weight:400 700}
 @font-face{font-family:Inter;src:url(${inter}) format('woff2');font-weight:100 900}
 *{margin:0;box-sizing:border-box;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
-body{width:1200px;height:630px;background:#14172a;color:#f3ead3;font-family:Inter;
-  background-image:linear-gradient(#1e2340 2px,transparent 2px),linear-gradient(90deg,#1e2340 2px,transparent 2px);background-size:40px 40px;
+body{width:1200px;height:630px;background:${t.fundo};color:${t.texto};font-family:Inter;
+  background-image:linear-gradient(${t.painel} 2px,transparent 2px),linear-gradient(90deg,${t.painel} 2px,transparent 2px);background-size:40px 40px;
   display:grid;place-items:center}
-.caixa{width:1080px;height:500px;background:#1e2340;border:8px solid #f3ead3;
-  box-shadow:inset 0 0 0 6px #1e2340,inset 0 0 0 10px #4b5389,14px 14px 0 #05060d;
+.caixa{width:1080px;height:500px;background:${t.painel};border:8px solid ${t.borda};
+  box-shadow:inset 0 0 0 6px ${t.painel},inset 0 0 0 10px ${t.moldura},14px 14px 0 ${t.sombra};
   display:flex;align-items:center;gap:56px;padding:0 64px}
-.avatar{flex:none;padding:16px;background:#282e54;border:6px solid #f3ead3;box-shadow:8px 8px 0 #05060d}
+.avatar{flex:none;padding:16px;background:${t['painel-2']};border:6px solid ${t.borda};box-shadow:8px 8px 0 ${t.sombra}}
 h1{font-family:Pixelify;font-weight:700;font-size:76px;line-height:1.02}
-.classe{font-family:Pixelify;font-weight:600;font-size:31px;white-space:nowrap;color:#ffc46b;margin-top:22px}
-.url{margin-top:34px;font-size:28px;color:#bdb8d0}
-.cursor{color:#ffb547}
+.classe{font-family:Pixelify;font-weight:600;font-size:31px;white-space:nowrap;color:${t['ambar-texto']};margin-top:22px}
+.url{margin-top:34px;font-size:28px;color:${t['texto-suave']}}
+.cursor{color:${t.ambar}}
 </style></head><body><div class="caixa">
 <div class="avatar">${svg('avatar', 224)}</div>
 <div><h1>${perfil.nome}</h1><p class="classe">${perfil.classe}</p>
@@ -53,7 +50,7 @@ h1{font-family:Pixelify;font-weight:700;font-size:76px;line-height:1.02}
 </div></body></html>`;
 
 const icone = (px: number, fundo: boolean) => `<!doctype html><html><head><style>
-*{margin:0}body{width:${px}px;height:${px}px;display:grid;place-items:center;background:${fundo ? '#14172a' : 'transparent'}}
+*{margin:0}body{width:${px}px;height:${px}px;display:grid;place-items:center;background:${fundo ? t.fundo : 'transparent'}}
 </style></head><body>${svg('avatar', fundo ? Math.round(px * 0.8) : px)}</body></html>`;
 
 const navegador = await chromium.launch();

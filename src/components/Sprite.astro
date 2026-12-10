@@ -1,32 +1,34 @@
 ---
-// Renderiza um sprite pixel art como SVG estático (sem JS no cliente).
-import { spriteParaRetangulos, validarEscala, type NomeSprite } from '@/icons/sprites';
+// Renderiza um ícone pixel art como SVG estático (sem JS no cliente).
+import { desenharIcone, palpebras, type NomeIcone } from '@/icons/icones';
 
 interface Props {
-  nome: NomeSprite;
-  /** Tamanho em px do lado maior. Use múltiplos da grade para pixels nítidos. */
+  nome: NomeIcone;
+  /** Tamanho em px do lado maior. Precisa ser múltiplo da grade (pixels nítidos). */
   tamanho?: number;
   /** Texto alternativo. Sem ele, o ícone é decorativo (aria-hidden). */
   rotulo?: string;
+  /** Só no avatar do hero: camada de pálpebras que pisca (CSS, some com movimento reduzido). */
+  piscar?: boolean;
   class?: string;
 }
 
-const { nome, tamanho = 24, rotulo, class: classe } = Astro.props;
-validarEscala(nome, tamanho);
-const { largura, altura, retangulos } = spriteParaRetangulos(nome);
-const escala = tamanho / Math.max(largura, altura);
+const { nome, tamanho = 24, rotulo, piscar = false, class: classe } = Astro.props;
+const d = desenharIcone(nome, tamanho);
+const olhos = piscar && !d.interface ? palpebras(nome as Parameters<typeof palpebras>[0]) : [];
 ---
 
 <svg
-  class:list={['sprite', classe]}
-  width={largura * escala}
-  height={altura * escala}
-  viewBox={`0 0 ${largura} ${altura}`}
+  class:list={['sprite', d.interface && 'sprite-ui', classe]}
+  width={d.largura}
+  height={d.altura}
+  viewBox={d.viewBox}
   shape-rendering="crispEdges"
   role={rotulo ? 'img' : undefined}
   aria-label={rotulo}
   aria-hidden={rotulo ? undefined : 'true'}
   focusable="false"
 >
-  {retangulos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}
+  {d.caminho ? <path d={d.caminho} fill="currentColor" /> : d.retangulos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}
+  {olhos.length > 0 && <g class="palpebra">{olhos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}</g>}
 </svg>
