@@ -6,18 +6,30 @@ export interface ItemMenu {
   rotulo: string;
 }
 
+export interface ItemIdioma {
+  codigo: string;
+  sigla: string;
+  nome: string;
+  lang: string;
+  href: string;
+  atual: boolean;
+}
+
 interface Props {
   itens: ItemMenu[];
   rotuloNav: string;
   rotuloAbrir: string;
   rotuloFechar: string;
+  /** Seletor de idioma no fim do painel (só aparece no celular; no desktop fica no topo). */
+  rotuloIdioma: string;
+  idiomas: ItemIdioma[];
 }
 
 /**
  * Menu do topo. No desktop é uma lista simples de âncoras (nem precisa hidratar);
  * no celular vira um painel que abre e fecha pelo botão.
  */
-export default function MenuPrincipal({ itens, rotuloNav, rotuloAbrir, rotuloFechar }: Props) {
+export default function MenuPrincipal({ itens, rotuloNav, rotuloAbrir, rotuloFechar, rotuloIdioma, idiomas }: Props) {
   const [aberto, setAberto] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
 
@@ -54,6 +66,30 @@ export default function MenuPrincipal({ itens, rotuloNav, rotuloAbrir, rotuloFec
             </a>
           </li>
         ))}
+        <li className="menu-idiomas">
+          <div className="idiomas" role="group" aria-label={rotuloIdioma}>
+            {idiomas.map((i, indice) => (
+              <span key={i.codigo} className="contents">
+                {indice > 0 && (
+                  <span className="idiomas-separador" aria-hidden="true">
+                    |
+                  </span>
+                )}
+                <a
+                  className="idioma-link"
+                  href={i.href}
+                  hrefLang={i.lang}
+                  lang={i.lang}
+                  data-idioma={i.codigo}
+                  aria-current={i.atual ? 'page' : undefined}
+                >
+                  {i.sigla}
+                  <span className="sr-only"> ({i.nome})</span>
+                </a>
+              </span>
+            ))}
+          </div>
+        </li>
       </ul>
     </nav>
   );

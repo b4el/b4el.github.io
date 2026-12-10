@@ -4,6 +4,7 @@ import { chromium } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { spriteParaRetangulos, type NomeSprite } from '../src/icons/sprites.ts';
 import { pt } from '../src/data/pt.ts';
+import { en } from '../src/data/en.ts';
 
 // Cores fixas (sem variáveis CSS): paleta do tema escuro.
 const cores: Record<string, string> = {
@@ -30,7 +31,7 @@ const fonte = (arq: string) =>
 const pixelify = fonte('@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2');
 const inter = fonte('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
 
-const og = `<!doctype html><html><head><style>
+const og = (perfil: typeof pt.perfil, url: string) => `<!doctype html><html><head><style>
 @font-face{font-family:Pixelify;src:url(${pixelify}) format('woff2');font-weight:400 700}
 @font-face{font-family:Inter;src:url(${inter}) format('woff2');font-weight:100 900}
 *{margin:0;box-sizing:border-box;font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
@@ -47,8 +48,8 @@ h1{font-family:Pixelify;font-weight:700;font-size:76px;line-height:1.02}
 .cursor{color:#ffb547}
 </style></head><body><div class="caixa">
 <div class="avatar">${svg('avatar', 224)}</div>
-<div><h1>${pt.perfil.nome}</h1><p class="classe">${pt.perfil.classe}</p>
-<p class="url"><span class="cursor">▶</span> b4el.github.io</p></div>
+<div><h1>${perfil.nome}</h1><p class="classe">${perfil.classe}</p>
+<p class="url"><span class="cursor">▶</span> ${url}</p></div>
 </div></body></html>`;
 
 const icone = (px: number, fundo: boolean) => `<!doctype html><html><head><style>
@@ -58,9 +59,12 @@ const icone = (px: number, fundo: boolean) => `<!doctype html><html><head><style
 const navegador = await chromium.launch();
 const pagina = await navegador.newPage({ viewport: { width: 1200, height: 630 } });
 
-await pagina.setContent(og);
-await pagina.evaluate(() => document.fonts.ready);
-await pagina.screenshot({ path: 'public/og-image.png' });
+// Uma imagem de prévia por idioma (o caminho vem de meta.ogImagem de cada arquivo de dados).
+for (const [dados, url] of [[pt, 'b4el.github.io'], [en, 'b4el.github.io/en']] as const) {
+  await pagina.setContent(og(dados.perfil, url));
+  await pagina.evaluate(() => document.fonts.ready);
+  await pagina.screenshot({ path: `public${dados.meta.ogImagem}` });
+}
 
 await pagina.setViewportSize({ width: 32, height: 32 });
 await pagina.setContent(icone(32, false));
@@ -73,4 +77,4 @@ await pagina.screenshot({ path: 'public/apple-touch-icon.png' });
 await navegador.close();
 
 writeFileSync('public/favicon.svg', svg('avatar', 32));
-console.log('Gerados: og-image.png, favicon.svg, favicon-32.png, apple-touch-icon.png');
+console.log('Gerados: og-image.png, og-image-en.png, favicon.svg, favicon-32.png, apple-touch-icon.png');

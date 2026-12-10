@@ -5,10 +5,13 @@ import type { Conteudo } from './tipos';
 
 export const pt: Conteudo = {
   meta: {
+    lang: 'pt-BR',
+    ogLocale: 'pt_BR',
     titulo: 'Gabriel Leandro da Rosa (b4el) — Desenvolvedor Full Stack · IA aplicada',
     descricao:
       'Portfólio de Gabriel Leandro da Rosa: desenvolvedor full stack com software em produção (Omnichat, o CRM da Cashmiles), focado em IA aplicada e automação.',
     url: 'https://b4el.github.io/',
+    ogImagem: '/og-image.png',
     ogAlt: 'Gabriel Leandro da Rosa, desenvolvedor full stack e IA aplicada — portfólio em estilo 8-bit',
   },
   perfil: {
@@ -31,6 +34,7 @@ export const pt: Conteudo = {
     marcaRotulo: 'b4el — início',
     curriculoFormato: 'PDF',
     rotuloEmail: 'E-mail',
+    idiomaRotulo: 'Idioma',
     menuAbrir: 'Abrir menu',
     menuFechar: 'Fechar menu',
     menuRotulo: 'Seções do site',
@@ -62,6 +66,7 @@ export const pt: Conteudo = {
     menuTitulo: 'Press Start',
     verMissoes: 'Ver missões',
     baixarCurriculo: 'Baixar currículo',
+    curriculoTodos: [],
   },
   ficha: {
     atributosTitulo: 'Atributos',

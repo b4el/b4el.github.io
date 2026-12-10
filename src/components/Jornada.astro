@@ -1,7 +1,9 @@
 ---
 import Sprite from './Sprite.astro';
 import TituloSecao from './TituloSecao.astro';
-import { conteudo } from '@/data';
+import { conteudoPara } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 
 const { jornada, secoes, ui } = conteudo;
 ---

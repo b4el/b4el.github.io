@@ -1,5 +1,7 @@
 ---
-import { conteudo } from '@/data';
+import { conteudoPara } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 const { ui, perfil } = conteudo;
 const ano = new Date().getFullYear();
 ---

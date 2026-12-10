@@ -1,4 +1,4 @@
-// Roda o Lighthouse (mobile e desktop) contra o build local servido pelo astro preview.
+// Roda o Lighthouse (mobile e desktop) nas duas versões (/ e /en/) do build local servido pelo astro preview.
 // Uso: npm run build && npm run lighthouse
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 
 const URL_SITE = 'http://localhost:4321/';
+const PAGINAS = [['pt', URL_SITE], ['en', `${URL_SITE}en/`]];
 
 const servidor = spawn('npx astro preview --port 4321', { shell: true, stdio: 'ignore' });
 for (let i = 0; i < 60; i++) {
@@ -27,8 +28,10 @@ const chrome = await chromeLauncher.launch({
 mkdirSync('lighthouse', { recursive: true });
 const resultados = {};
 try {
-  for (const [nome, config] of [['mobile', undefined], ['desktop', desktopConfig]]) {
-    const r = await lighthouse(URL_SITE, { port: chrome.port, output: 'html', logLevel: 'error' }, config);
+  for (const [idioma, url] of PAGINAS)
+  for (const [formato, config] of [['mobile', undefined], ['desktop', desktopConfig]]) {
+    const nome = idioma === 'pt' ? formato : `${formato}-${idioma}`;
+    const r = await lighthouse(url, { port: chrome.port, output: 'html', logLevel: 'error' }, config);
     writeFileSync(`lighthouse/${nome}.html`, r.report);
     const c = r.lhr.categories;
     resultados[nome] = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.round(v.score * 100)]));
@@ -45,7 +48,7 @@ try {
     resultados[nome].auditoriasAbaixoDe90 = falhas;
   }
 } finally {
-  await chrome.kill();
+  chrome.kill();
   // No Windows o servidor roda dentro de um shell: encerra a árvore inteira e espera terminar.
   if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(servidor.pid), '/T', '/F'], { stdio: 'ignore' });
   else servidor.kill();

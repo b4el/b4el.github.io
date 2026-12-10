@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { abrir, esperarIslands } from './util';
+import { abrir, esperarIslands, IDIOMAS_TESTE } from './util';
 
 async function focado(page: Page) {
   return page.evaluate(() => {
@@ -14,68 +14,75 @@ async function focado(page: Page) {
   });
 }
 
-test('primeiro Tab mostra "Pular para o conteúdo" e ele leva ao main', async ({ page }) => {
-  await abrir(page, 1440, 'escuro');
-  await page.keyboard.press('Tab');
-  const f = await focado(page);
-  expect(f?.texto).toBe('Pular para o conteúdo');
-  await expect(page.locator('.pular-conteudo')).toBeInViewport();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#conteudo$/);
-  expect(await page.evaluate(() => document.activeElement?.id)).toBe('conteudo');
-});
+for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
+  const { ui, secoes, hero, missoes } = c;
+  const demo = missoes.outras[0]!.links[0]!.rotulo;
 
-test('desktop: Tab percorre todos os interativos na ordem, sempre com foco visível', async ({ page }) => {
-  await abrir(page, 1440, 'escuro');
-  // Espera as islands (som/tema) hidratarem
-  await esperarIslands(page, ['AlternarSom', 'AlternarTema']);
-  const totalInterativos = await page.evaluate(
-    () =>
-      [...document.querySelectorAll('a[href], button:not([disabled])')].filter((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && !el.closest('dialog');
-      }).length,
-  );
-  const visitados: string[] = [];
-  for (let i = 0; i < totalInterativos + 2; i++) {
+  test(`[${codigo}] primeiro Tab mostra "pular para o conteúdo" e ele leva ao main`, async ({ page }) => {
+    await abrir(page, 1440, 'escuro', caminho);
     await page.keyboard.press('Tab');
     const f = await focado(page);
-    if (!f || f.tag === 'body') break;
-    expect(f.outline, `foco visível em "${f.texto}"`).toBe(true);
-    visitados.push(f.texto);
-  }
-  // Ordem esperada dos marcos principais
-  const indice = (t: string) => visitados.findIndex((v) => v.includes(t));
-  expect(indice('Pular para o conteúdo')).toBe(0);
-  expect(indice('Início')).toBeLessThan(indice('Missões'));
-  expect(indice('Som de blip')).toBeGreaterThan(indice('Taverna'));
-  expect(indice('Ver missões')).toBeGreaterThan(indice('Som de blip'));
-  expect(indice('Ver missões')).toBeLessThan(indice('Ver demo'));
-  expect(visitados.length).toBeGreaterThanOrEqual(totalInterativos - 1);
-});
+    expect(f?.texto).toBe(ui.pularConteudo);
+    await expect(page.locator('.pular-conteudo')).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#conteudo$/);
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe('conteudo');
+  });
 
-test('menu do topo leva à seção de missões pelo teclado', async ({ page }) => {
-  await abrir(page, 1440, 'escuro');
-  await page.getByRole('navigation', { name: 'Seções do site' }).getByRole('link', { name: 'Missões' }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#missoes$/);
-  await expect(page.locator('#missoes')).toBeInViewport();
-});
+  test(`[${codigo}] desktop: Tab percorre todos os interativos na ordem, sempre com foco visível`, async ({ page }) => {
+    await abrir(page, 1440, 'escuro', caminho);
+    // Espera as islands (som/tema) hidratarem
+    await esperarIslands(page, ['AlternarSom', 'AlternarTema']);
+    const totalInterativos = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('a[href], button:not([disabled])')].filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.height > 0 && !el.closest('dialog');
+        }).length,
+    );
+    const visitados: string[] = [];
+    for (let i = 0; i < totalInterativos + 2; i++) {
+      await page.keyboard.press('Tab');
+      const f = await focado(page);
+      if (!f || f.tag === 'body') break;
+      expect(f.outline, `foco visível em "${f.texto}"`).toBe(true);
+      visitados.push(f.texto);
+    }
+    // Ordem esperada dos marcos principais (o seletor de idioma fica entre o menu e o som)
+    const indice = (t: string) => visitados.findIndex((v) => v.includes(t));
+    expect(indice(ui.pularConteudo)).toBe(0);
+    expect(indice(secoes.inicio.menu)).toBeLessThan(indice(secoes.missoes.menu));
+    expect(indice('Português')).toBeGreaterThan(indice(secoes.taverna.menu));
+    expect(indice('English')).toBeGreaterThan(indice('Português'));
+    expect(indice(ui.som)).toBeGreaterThan(indice('English'));
+    expect(indice(hero.verMissoes)).toBeGreaterThan(indice(ui.som));
+    expect(indice(hero.verMissoes)).toBeLessThan(indice(demo));
+    expect(visitados.length).toBeGreaterThanOrEqual(totalInterativos - 1);
+  });
 
-test('celular: menu abre com Enter, Esc fecha e devolve o foco ao botão', async ({ page }) => {
-  await abrir(page, 390, 'escuro');
-  await esperarIslands(page, ['MenuPrincipal']);
-  const botao = page.getByRole('button', { name: 'Abrir menu' });
-  await expect(botao).toBeVisible();
-  await botao.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.press('Tab');
-  expect((await focado(page))?.texto).toBe('Início');
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeFocused();
-  await expect(page.locator('#menu-lista')).toBeHidden();
-});
+  test(`[${codigo}] menu do topo leva à seção de missões pelo teclado`, async ({ page }) => {
+    await abrir(page, 1440, 'escuro', caminho);
+    await page.getByRole('navigation', { name: ui.menuRotulo }).getByRole('link', { name: secoes.missoes.menu }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#missoes$/);
+    await expect(page.locator('#missoes')).toBeInViewport();
+  });
+
+  test(`[${codigo}] celular: menu abre com Enter, Esc fecha e devolve o foco ao botão`, async ({ page }) => {
+    await abrir(page, 390, 'escuro', caminho);
+    await esperarIslands(page, ['MenuPrincipal']);
+    const botao = page.getByRole('button', { name: ui.menuAbrir });
+    await expect(botao).toBeVisible();
+    await botao.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: ui.menuFechar })).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Tab');
+    expect((await focado(page))?.texto).toBe(secoes.inicio.menu);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: ui.menuAbrir })).toBeFocused();
+    await expect(page.locator('#menu-lista')).toBeHidden();
+  });
+}
 
 test('tema alterna pelo teclado e persiste depois de recarregar', async ({ page }) => {
   // Sem addInitScript (ele regravaria o tema a cada reload): parte do tema do sistema = escuro.

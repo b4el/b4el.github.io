@@ -5,7 +5,9 @@ import Todo from './Todo.astro';
 import TextoPixel from './TextoPixel.astro';
 import TituloSecao from './TituloSecao.astro';
 import LinkExterno from './LinkExterno.astro';
-import { conteudo, mostrarTodos } from '@/data';
+import { conteudoPara, mostrarTodos } from '@/data';
+
+const conteudo = conteudoPara(Astro.currentLocale);
 
 const { missoes, secoes } = conteudo;
 const p = missoes.principal;
