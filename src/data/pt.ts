@@ -66,7 +66,6 @@ export const pt: Conteudo = {
     menuTitulo: 'Press Start',
     verMissoes: 'Ver missões',
     baixarCurriculo: 'Baixar currículo',
-    curriculoTodos: [],
   },
   ficha: {
     atributosTitulo: 'Atributos',

@@ -21,7 +21,7 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', c.meta.ogLocale);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `https://b4el.github.io${c.meta.ogImagem}`);
     expect(await page.locator('h1').count()).toBe(1);
-    for (const arq of [c.meta.ogImagem, '/favicon.svg', '/curriculo.pdf', '/robots.txt', '/sitemap.xml']) {
+    for (const arq of [c.meta.ogImagem, '/favicon.svg', c.perfil.curriculo, '/robots.txt', '/sitemap.xml']) {
       expect((await request.get(arq)).status(), arq).toBe(200);
     }
   });
@@ -38,7 +38,40 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
   });
 }
 
-test('o PDF do currículo publicado não contém telefone', async ({ request }) => {
-  const pdf = await (await request.get('/curriculo.pdf')).body();
-  expect(pdf.includes(Buffer.from('98405'))).toBe(false);
+// Texto copiável dos currículos publicados (o que um recrutador ou um ATS lê ao copiar/colar).
+async function textoDoPdf(dados: Buffer): Promise<string> {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const pdf = await getDocument({ data: new Uint8Array(dados), useSystemFonts: false }).promise;
+  let texto = '';
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const conteudo = await (await pdf.getPage(n)).getTextContent();
+    texto += conteudo.items.map((i) => ('str' in i ? i.str : '')).join(' ') + '\n';
+  }
+  return texto;
+}
+
+const CURRICULOS = [
+  { codigo: 'pt', arquivo: '/curriculo.pdf', link: 'b4el.github.io' },
+  { codigo: 'en', arquivo: '/curriculo-en.pdf', link: 'b4el.github.io/en' },
+];
+
+for (const { codigo, arquivo, link } of CURRICULOS) {
+  test(`[${codigo}] currículo publicado sem telefone e com o texto copiável certo`, async ({ request }) => {
+    const texto = await textoDoPdf(await (await request.get(arquivo)).body());
+    expect(texto.length).toBeGreaterThan(500);
+    // Nenhum telefone: nem o número conhecido nem qualquer formato +55 / (DD) 9XXXX-XXXX
+    expect(texto).not.toMatch(/98405|\+55|\(\d{2}\)\s?9?\d{4}-?\d{4}/);
+    expect(texto).toContain('C++');
+    expect(texto).toContain('C-pack');
+    expect(texto).toContain(link);
+  });
+}
+
+test('cada versão do site aponta para o currículo no próprio idioma', async ({ page }) => {
+  for (const { codigo, arquivo } of CURRICULOS) {
+    await page.goto(codigo === 'pt' ? '/' : '/en/');
+    const links = page.locator('a[download]');
+    expect(await links.count()).toBeGreaterThanOrEqual(2);
+    for (const href of await links.evaluateAll((ls) => ls.map((l) => l.getAttribute('href')))) expect(href).toBe(arquivo);
+  }
 });

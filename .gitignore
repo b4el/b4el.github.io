@@ -12,6 +12,9 @@ lighthouse/
 # arquivos de trabalho locais (NÃO publicar: o curriculo.pdf da raiz tem telefone)
 /curriculo.pdf
 /curriculo-site.pdf
+/curriculo-en-site.pdf
+# qualquer outro PDF solto na raiz também é local (pode ter telefone); os publicados ficam em public/
+/*.pdf
 /prompt-portfolio.txt
 /prompt-revisao-pt-en.txt
 .claude/

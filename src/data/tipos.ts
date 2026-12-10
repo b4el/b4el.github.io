@@ -139,8 +139,6 @@ export interface Conteudo {
     menuTitulo: string;
     verMissoes: string;
     baixarCurriculo: string;
-    /** Pendências do currículo nesta língua (só aparecem no npm run dev). */
-    curriculoTodos: string[];
   };
   ficha: {
     resumo: string;

@@ -53,7 +53,7 @@ Layout, keyboard, a11y, typography and SEO tests run on both `/` and `/en/`.
 - **keyboard** — skip link, full Tab order with visible focus, mobile menu (Enter / Esc returns focus), theme and sound toggles, Konami dialog
 - **a11y** — axe-core (WCAG 2.x A/AA + best practices) in both themes
 - **production** — no `TODO` in the built HTML/JS/CSS
-- **seo** — meta / Open Graph tags, assets, content visible with JavaScript disabled, published résumé has no phone number
+- **seo** — meta / Open Graph tags, assets, content visible with JavaScript disabled, both published résumés (PT and EN) have no phone number and keep "C++", "C-pack" and the portfolio link in their copyable text; each language links to its own résumé
 
 ## Deploy
 

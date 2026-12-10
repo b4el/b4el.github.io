@@ -12,8 +12,13 @@ Briefing original: `prompt-portfolio.txt` (local, fora do git). Fonte dos fatos:
 - Depois do primeiro commit, nada direto na `main`: branch `feature/...` + PR.
 - **O Gabriel faz o `git push` e cria o repositório.** O Claude só prepara os commits e entrega os comandos.
 - Nenhum segredo, token ou dado de cliente. O `curriculo.pdf` da raiz tem telefone → nunca publicar; o site usa
-  `public/curriculo.pdf` (cópia do `curriculo-site.pdf`, sem telefone — há teste que garante).
+  `public/curriculo.pdf` (cópia do `curriculo-site.pdf`) e `public/curriculo-en.pdf` (cópia do `curriculo-en-site.pdf`),
+  ambos sem telefone — há teste que garante.
 - Nada de personagens, sprites, logos, fontes ou músicas de jogos reais.
+- **Nunca `git add -A` / `git add .`**: adicionar arquivos pelo nome e mostrar ao Gabriel a lista do que vai subir
+  (`git diff --stat origin/<branch>..HEAD` + nomes) **antes de cada push**. Motivo: em 2026-12-10 um `git add -A` subiu
+  o `resume-en.pdf` da raiz (com telefone) para a branch pública `feature/versao-em-ingles` (commit cdd72cc, removido por
+  force-push). PDFs da raiz ficam fora do git (`/*.pdf` no `.gitignore`); os publicados ficam só em `public/`.
 
 ## Decisões (rodada 1 — 2026-12-10)
 | # | Decisão |
@@ -98,11 +103,12 @@ Decisões de implementação:
   com `aria-current="page"` + fundo âmbar + sublinhado (não só cor). Rótulos "Português"/"English" com `lang`.
 - Manter a seção: script em `Pagina.astro` + `src/scripts/idioma.ts` usa o hash ou a seção visível. Sem JS, vai ao topo.
   Atenção nos testes: `locator.click()` do Playwright rola a página antes de clicar no topo sticky; usar `page.mouse.click`.
-- Currículo na versão EN: mesmo PDF em português, rótulo "(PDF, in Portuguese)", TODO (só dev) para currículo em inglês.
+- Currículo na versão EN: `public/curriculo-en.pdf` (cópia do `curriculo-en-site.pdf`, sem telefone), baixado como
+  `Gabriel-Leandro-da-Rosa-resume-EN.pdf`. Teste lê o texto copiável dos dois PDFs (pdfjs-dist): sem telefone, "C++",
+  "C-pack" e o link do portfólio no idioma; e confere que cada versão do site aponta para o PDF do próprio idioma.
 - Testes parametrizados por idioma (`IDIOMAS_TESTE` em `tests/util.ts`, textos vindos do `pt.ts`/`en.ts`) + `tests/i18n.spec.ts`.
-- Verificação: build 0/0; Playwright 68/68; Lighthouse PT e EN: mobile 99/100/100/100, desktop 100/100/100/100.
+- Verificação: build 0/0; Playwright 70/70; Lighthouse PT e EN: mobile 99/100/100/100, desktop 100/100/100/100.
 
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.
-- Currículo em inglês (TODO só no dev).
