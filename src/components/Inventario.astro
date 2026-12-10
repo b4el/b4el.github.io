@@ -1,0 +1,33 @@
+---
+import Sprite from './Sprite.astro';
+import TituloSecao from './TituloSecao.astro';
+import { conteudo } from '@/data';
+
+const { inventario, secoes } = conteudo;
+---
+
+<section class="secao" aria-labelledby="inventario">
+  <div class="container-site">
+    <TituloSecao id="inventario" secao={secoes.inventario} icone="bau" />
+    <div class="grade-inventario">
+      {
+        inventario.map((cat) => (
+          <section class="caixa-simples categoria" aria-label={cat.nome}>
+            <h3 class="categoria-titulo">
+              <Sprite nome={cat.icone} tamanho={24} />
+              {cat.nome}
+            </h3>
+            <ul class="slots">
+              {cat.itens.map((item) => (
+                <li class="slot">
+                  <Sprite nome={cat.icone} tamanho={24} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</section>

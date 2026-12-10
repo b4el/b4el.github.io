@@ -1,0 +1,32 @@
+---
+// Renderiza um sprite pixel art como SVG estático (sem JS no cliente).
+import { spriteParaRetangulos, validarEscala, type NomeSprite } from '@/icons/sprites';
+
+interface Props {
+  nome: NomeSprite;
+  /** Tamanho em px do lado maior. Use múltiplos da grade para pixels nítidos. */
+  tamanho?: number;
+  /** Texto alternativo. Sem ele, o ícone é decorativo (aria-hidden). */
+  rotulo?: string;
+  class?: string;
+}
+
+const { nome, tamanho = 24, rotulo, class: classe } = Astro.props;
+validarEscala(nome, tamanho);
+const { largura, altura, retangulos } = spriteParaRetangulos(nome);
+const escala = tamanho / Math.max(largura, altura);
+---
+
+<svg
+  class:list={['sprite', classe]}
+  width={largura * escala}
+  height={altura * escala}
+  viewBox={`0 0 ${largura} ${altura}`}
+  shape-rendering="crispEdges"
+  role={rotulo ? 'img' : undefined}
+  aria-label={rotulo}
+  aria-hidden={rotulo ? undefined : 'true'}
+  focusable="false"
+>
+  {retangulos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}
+</svg>

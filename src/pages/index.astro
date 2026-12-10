@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cabecalho from '@/components/Cabecalho.astro';
+import Hero from '@/components/Hero.astro';
+import Missoes from '@/components/Missoes.astro';
+import Ficha from '@/components/Ficha.astro';
+import Inventario from '@/components/Inventario.astro';
+import Jornada from '@/components/Jornada.astro';
+import Taverna from '@/components/Taverna.astro';
+import Rodape from '@/components/Rodape.astro';
+import Konami from '@/components/Konami';
+import { conteudo } from '@/data';
+
+const { ui } = conteudo;
+---
+
+<Base>
+  <a class="pular-conteudo" href="#conteudo">{ui.pularConteudo}</a>
+  <Cabecalho />
+  <main id="conteudo" tabindex="-1">
+    <Hero />
+    <Missoes />
+    <Ficha />
+    <Inventario />
+    <Jornada />
+    <Taverna />
+  </main>
+  <Rodape />
+  <Konami client:idle titulo={ui.konamiTitulo} texto={ui.konamiTexto} rotuloFechar={ui.konamiFechar} />
+</Base>

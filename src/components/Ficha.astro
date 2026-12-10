@@ -1,0 +1,59 @@
+---
+import Sprite from './Sprite.astro';
+import TituloSecao from './TituloSecao.astro';
+import TextoPixel from './TextoPixel.astro';
+import ConquistaSecreta from './ConquistaSecreta';
+import { conteudo } from '@/data';
+
+const { ficha, secoes, ui } = conteudo;
+---
+
+<section class="secao secao-alternada" aria-labelledby="ficha">
+  <div class="container-site">
+    <TituloSecao id="ficha" secao={secoes.ficha} icone="elmo" />
+
+    <div class="ficha-grade">
+      <div class="caixa ficha-resumo">
+        <p>{ficha.resumo}</p>
+      </div>
+
+      <div class="caixa ficha-atributos">
+        <h3 class="sr-only">Atributos</h3>
+        <dl>
+          {
+            ficha.atributos.map((a) => (
+              <div class="atributo">
+                <dt>{a.nome}</dt>
+                <dd>{a.valor}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="subtitulo-secao">{ficha.conquistasTitulo}</h3>
+    <ul class="grade-conquistas">
+      {
+        ficha.conquistas.map((c) => (
+          <li class="conquista">
+            <Sprite nome="trofeu" tamanho={36} class="conquista-icone" />
+            <div>
+              <h4 class="conquista-titulo"><TextoPixel texto={c.titulo} /></h4>
+              <p class="conquista-descricao">{c.descricao}</p>
+            </div>
+          </li>
+        ))
+      }
+      <li>
+        <ConquistaSecreta
+          client:idle
+          titulo={ficha.conquistaSecreta.titulo}
+          descricao={ficha.conquistaSecreta.descricao}
+          rotuloBloqueada={ui.secretaBloqueada}
+          dicaBloqueada={ui.secretaDica}
+        />
+      </li>
+    </ul>
+  </div>
+</section>

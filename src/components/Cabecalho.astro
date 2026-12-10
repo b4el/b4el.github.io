@@ -1,0 +1,41 @@
+---
+import Sprite from './Sprite.astro';
+import MenuPrincipal from './MenuPrincipal';
+import AlternarTema from './AlternarTema';
+import AlternarSom from './AlternarSom';
+import { conteudo } from '@/data';
+
+const { secoes, ui, perfil } = conteudo;
+const itens = [
+  { href: '#inicio', rotulo: secoes.inicio.menu },
+  { href: '#missoes', rotulo: secoes.missoes.menu },
+  { href: '#ficha', rotulo: secoes.ficha.menu },
+  { href: '#inventario', rotulo: secoes.inventario.menu },
+  { href: '#jornada', rotulo: secoes.jornada.menu },
+  { href: '#taverna', rotulo: secoes.taverna.menu },
+];
+---
+
+<header class="cabecalho">
+  <div class="container-site cabecalho-linha">
+    <a href="#inicio" class="marca" aria-label={`${perfil.apelido} — início`}>
+      <Sprite nome="avatar" tamanho={32} />
+      <span>{perfil.apelido}</span>
+    </a>
+    <MenuPrincipal
+      client:media="(max-width: 55.99rem)"
+      itens={itens}
+      rotuloNav={ui.menuRotulo}
+      rotuloAbrir={ui.menuAbrir}
+      rotuloFechar={ui.menuFechar}
+    />
+    <div class="cabecalho-acoes">
+      <AlternarSom client:idle rotulo={ui.som} />
+      <AlternarTema client:idle rotuloParaClaro={ui.temaParaClaro} rotuloParaEscuro={ui.temaParaEscuro} />
+    </div>
+  </div>
+  <div class="xp" aria-hidden="true">
+    <span class="xp-rotulo">XP</span>
+    <span class="xp-trilho"><span class="xp-preenchimento"></span></span>
+  </div>
+</header>

@@ -1,0 +1,142 @@
+// Tipos do conteúdo do site. Um futuro en.ts deve seguir exatamente este formato.
+import type { NomeSprite } from '@/icons/sprites';
+
+export type Status = 'concluida' | 'andamento';
+
+export interface Link {
+  rotulo: string;
+  href: string;
+}
+
+export interface SecaoTitulo {
+  /** Nome RPG (fonte pixel). */
+  rpg: string;
+  /** Nome comum, para ninguém se perder. */
+  comum: string;
+  /** Texto curto do menu. */
+  menu: string;
+}
+
+export interface Atributo {
+  nome: string;
+  valor: string;
+}
+
+export interface Conquista {
+  titulo: string;
+  descricao: string;
+}
+
+export interface MissaoPrincipal {
+  titulo: string;
+  subtitulo: string;
+  rotulo: string;
+  status: Status;
+  statusTexto: string;
+  problema: string;
+  feitos: string[];
+  stack: string[];
+  resultado: string;
+  /** Pendências visíveis no site (marcador "TODO:"). */
+  todos: string[];
+  observacao: string;
+}
+
+export interface Missao {
+  titulo: string;
+  status: Status;
+  statusTexto: string;
+  descricao: string[];
+  stack: string[];
+  links: Link[];
+  observacao?: string;
+  todos?: string[];
+}
+
+export interface CategoriaInventario {
+  nome: string;
+  icone: NomeSprite;
+  itens: string[];
+}
+
+export interface Fase {
+  periodo: string;
+  titulo: string;
+  local: string;
+  descricao?: string;
+  atual?: boolean;
+  tipo: 'trabalho' | 'estudo';
+}
+
+export interface Conteudo {
+  meta: {
+    titulo: string;
+    descricao: string;
+    url: string;
+    ogAlt: string;
+  };
+  perfil: {
+    nome: string;
+    apelido: string;
+    classe: string;
+    local: string;
+    frase: string;
+    email: string;
+    linkedin: string;
+    github: string;
+    curriculo: string;
+    avatarAlt: string;
+  };
+  ui: {
+    pularConteudo: string;
+    menuAbrir: string;
+    menuFechar: string;
+    menuRotulo: string;
+    temaParaClaro: string;
+    temaParaEscuro: string;
+    som: string;
+    status: Record<Status, string>;
+    linkExterno: string;
+    rodape: string;
+    rodapeCodigo: string;
+    dica: string;
+    konamiTitulo: string;
+    konamiTexto: string;
+    konamiFechar: string;
+    secretaBloqueada: string;
+    secretaDica: string;
+    faseAtual: string;
+  };
+  secoes: {
+    inicio: SecaoTitulo;
+    missoes: SecaoTitulo;
+    ficha: SecaoTitulo;
+    inventario: SecaoTitulo;
+    jornada: SecaoTitulo;
+    taverna: SecaoTitulo;
+  };
+  hero: {
+    menuTitulo: string;
+    verMissoes: string;
+    baixarCurriculo: string;
+  };
+  ficha: {
+    resumo: string;
+    atributos: Atributo[];
+    conquistasTitulo: string;
+    conquistas: Conquista[];
+    conquistaSecreta: Conquista;
+  };
+  missoes: {
+    principal: MissaoPrincipal;
+    outrasTitulo: string;
+    outras: Missao[];
+    secundariaTitulo: string;
+    secundarias: Missao[];
+  };
+  inventario: CategoriaInventario[];
+  jornada: Fase[];
+  taverna: {
+    texto: string;
+  };
+}

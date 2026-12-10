@@ -1,0 +1,12 @@
+---
+// Pendência de conteúdo. Aparece só no `npm run dev`; no build de produção não é renderizada
+// (há teste que falha se "TODO" chegar ao HTML publicado). Remova o item em src/data quando a informação existir.
+import { mostrarTodos } from '@/data';
+
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+---
+
+{mostrarTodos && <span class="todo"><strong>TODO:</strong> {texto}</span>}

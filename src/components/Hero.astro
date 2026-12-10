@@ -1,0 +1,59 @@
+---
+import Sprite from './Sprite.astro';
+import { conteudo } from '@/data';
+
+const { perfil, hero, secoes, ui } = conteudo;
+const letras = [...perfil.classe];
+---
+
+<section id="inicio" class="hero" aria-label={secoes.inicio.comum}>
+  <div class="container-site hero-grade">
+    <div class="caixa hero-dialogo">
+      <div class="hero-avatar">
+        <Sprite nome="avatar" tamanho={128} rotulo={perfil.avatarAlt} />
+      </div>
+      <h1 class="hero-nome">{perfil.nome}</h1>
+      <p class="hero-classe">
+        <span class="sr-only">{perfil.classe}</span>
+        <span class="digitando" aria-hidden="true">
+          {letras.map((l, i) => <span class="letra" style={`--i:${i}`}>{l}</span>)}<span class="caret"></span>
+        </span>
+      </p>
+      <p class="hero-frase">{perfil.frase}</p>
+      <p class="hero-local">
+        <Sprite nome="pino" tamanho={16} />
+        {perfil.local} · @{perfil.apelido}
+      </p>
+    </div>
+
+    <nav class="caixa hero-comandos" aria-labelledby="hero-comandos-titulo">
+      <h2 id="hero-comandos-titulo" class="hero-comandos-titulo">{hero.menuTitulo}</h2>
+      <ul>
+        <li>
+          <a href="#missoes" class="comando comando-primario com-cursor">
+            <Sprite nome="espada" tamanho={24} />
+            {hero.verMissoes}
+          </a>
+        </li>
+        <li>
+          <a href={perfil.curriculo} class="comando com-cursor" download="Gabriel-Leandro-da-Rosa-curriculo.pdf">
+            <Sprite nome="curriculo" tamanho={24} />
+            <span>{hero.baixarCurriculo} <span class="comando-meta">(PDF)</span></span>
+          </a>
+        </li>
+        <li>
+          <a href={perfil.github} class="comando com-cursor" target="_blank" rel="noopener noreferrer">
+            <Sprite nome="cartucho" tamanho={24} />
+            GitHub <span class="sr-only">{ui.linkExterno}</span>
+          </a>
+        </li>
+        <li>
+          <a href={perfil.linkedin} class="comando com-cursor" target="_blank" rel="noopener noreferrer">
+            <Sprite nome="cartao" tamanho={24} />
+            LinkedIn <span class="sr-only">{ui.linkExterno}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+// Texto em fonte pixel com exceções legíveis: na Pixelify Sans o "C" maiúsculo fica quase fechado,
+// então siglas/termos técnicos curtos com "C" ("C++" → "0++", "CS" → "0S") vão em Inter, no mesmo tamanho.
+// Em palavras comuns ("Conquistas") o contexto resolve, e elas ficam em pixel.
+interface Props {
+  texto: string;
+}
+const { texto } = Astro.props;
+
+const TERMOS_EM_SANS = /(C\+\+\d*|\bCS\b)/g;
+const partes = texto.split(TERMOS_EM_SANS);
+---
+
+{partes.map((parte, i) => (i % 2 === 1 ? <span class="texto-sans">{parte}</span> : parte))}

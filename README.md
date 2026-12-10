@@ -20,8 +20,8 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 All text lives in **`src/data/pt.ts`** (typed by `src/data/tipos.ts`). Components only read from it.
 An English version can be added later as `src/data/en.ts` with the same shape.
 
-Items still missing are rendered on the page as visible `TODO:` markers — remove them from the data file
-once the information exists.
+Items still missing are listed in the data file (`todos`). They show up as visible `TODO:` markers **only in
+`npm run dev`**; the production build hides the whole pending block, and a test fails if `TODO` ever reaches `dist/`.
 
 To swap the placeholder avatar, edit the `avatar` grid in `src/icons/sprites.ts` (or replace the
 `<Sprite nome="avatar">` usages with an image), then run `npm run og` to regenerate the OG image and favicons.
@@ -46,6 +46,7 @@ First time: `npm ci && npx playwright install chromium`.
 - **layout** — no clipped text and no horizontal scroll at 1440 / 960 / 390 px in both themes (plus a control test proving the detector catches a clipped element)
 - **keyboard** — skip link, full Tab order with visible focus, mobile menu (Enter / Esc returns focus), theme and sound toggles, Konami dialog
 - **a11y** — axe-core (WCAG 2.x A/AA + best practices) in both themes
+- **production** — no `TODO` in the built HTML/JS/CSS
 - **seo** — meta / Open Graph tags, assets, content visible with JavaScript disabled, published résumé has no phone number
 
 ## Deploy
