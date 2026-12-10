@@ -109,6 +109,22 @@ Decisões de implementação:
 - Testes parametrizados por idioma (`IDIOMAS_TESTE` em `tests/util.ts`, textos vindos do `pt.ts`/`en.ts`) + `tests/i18n.spec.ts`.
 - Verificação: build 0/0; Playwright 70/70; Lighthouse PT e EN: mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 7 — 2026-12-10 (segredo no celular e som da conquista)
+- 5 toques/cliques no avatar do hero (`[data-segredo]`) em até 3 s desbloqueiam a mesma conquista do Konami (mesma
+  caixa, medalha e localStorage). Lógica na island `Konami.tsx` (clique delegado no document). O avatar continua só
+  imagem para leitor de tela (sem role/tabindex); pelo teclado existe o Konami. Pulinho de 4 px por toque (some com
+  movimento reduzido pela regra global). `touch-action: manipulation` no avatar.
+- Dica do rodapé: as duas versões (`ui.dica.teclado` / `ui.dica.toque`) vão no HTML; o CSS escolhe com
+  `@media (hover: none) and (pointer: coarse)` (dispositivo de entrada principal). Sem JS e sem piscar.
+- Som da conquista: "Arpejo de cristal" (opção A, escolhida pelo Gabriel ouvindo os .wav), composição original em Web
+  Audio, triangular, ~0,8 s, pico ~-21 dBFS (`arpejoDeCristal` em `src/scripts/som.ts`). Toca só com o som do site
+  ligado; desligado, a caixa mostra "Ouvir o som da conquista" (ícone pixel `somLigado`, não emoji), que toca uma vez
+  sem ligar o som do site. Não depende de prefers-reduced-motion (decisão D4).
+- Testes: `tests/segredo.spec.ts` (Pixel 7 emulado; confere antes que `pointer: coarse` está ativo). O som é verificado
+  contando `OscillatorNode.start`. Conferido que os testes falham com 4 toques liberando e sem a media query.
+- Verificação: build 0/0; Playwright 87/87; Lighthouse PT mobile 100/100/100/100, desktop 100/100/100/100;
+  EN mobile 99/100/100/100, desktop 100/100/100/100.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.

@@ -119,10 +119,13 @@ export interface Conteudo {
     linkExterno: string;
     rodape: string;
     rodapeCodigo: string;
-    dica: string;
+    /** Dica do rodapé. O CSS mostra uma ou outra conforme o dispositivo de entrada principal (já no HTML, sem JS). */
+    dica: { teclado: string; toque: string };
     konamiTitulo: string;
     konamiTexto: string;
     konamiFechar: string;
+    /** Botão da caixa da conquista que toca o som (só aparece com o som do site desligado). */
+    konamiOuvir: string;
     secretaBloqueada: string;
     secretaDica: string;
     faseAtual: string;

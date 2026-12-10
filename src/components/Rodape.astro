@@ -14,6 +14,8 @@ const ano = new Date().getFullYear();
         {ui.rodapeCodigo}<span class="sr-only"> {ui.linkExterno}</span>
       </a>
     </p>
-    <p class="rodape-dica">{ui.dica}</p>
+    <!-- As duas dicas vão no HTML; o CSS mostra a do dispositivo de entrada principal (sem JS, sem piscar). -->
+    <p class="rodape-dica dica-teclado">{ui.dica.teclado}</p>
+    <p class="rodape-dica dica-toque">{ui.dica.toque}</p>
   </div>
 </footer>
