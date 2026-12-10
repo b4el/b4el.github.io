@@ -212,7 +212,7 @@
   }
   @media (min-width: 64rem) {
     .hero-grade {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
       align-items: end;
       gap: 2.5rem;
     }
@@ -269,7 +269,8 @@
     font-size: 0.9375rem;
   }
   .hero-local .sprite {
-    color: var(--texto-suave);
+    flex: none;
+    color: var(--ambar-texto);
   }
   .hero-comandos {
     padding: 1.25rem;

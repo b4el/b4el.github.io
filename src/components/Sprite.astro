@@ -1,6 +1,6 @@
 ---
 // Renderiza um sprite pixel art como SVG estático (sem JS no cliente).
-import { spriteParaRetangulos, type NomeSprite } from '@/icons/sprites';
+import { spriteParaRetangulos, validarEscala, type NomeSprite } from '@/icons/sprites';
 
 interface Props {
   nome: NomeSprite;
@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { nome, tamanho = 24, rotulo, class: classe } = Astro.props;
+validarEscala(nome, tamanho);
 const { largura, altura, retangulos } = spriteParaRetangulos(nome);
 const escala = tamanho / Math.max(largura, altura);
 ---

@@ -398,6 +398,47 @@ export const sprites = {
     '...######...',
     '............',
   ],
+  // Ícones pequenos em grade 8×8: usados a 16px (escala 2, pixels iguais).
+  pino: [
+    '..####..',
+    '.######.',
+    '###..###',
+    '###..###',
+    '.######.',
+    '..####..',
+    '...##...',
+    '...##...',
+  ],
+  checkP: [
+    '........',
+    '.......#',
+    '......##',
+    '#....##.',
+    '##..##..',
+    '.####...',
+    '..##....',
+    '........',
+  ],
+  ampulhetaP: [
+    '########',
+    '.#aaaa#.',
+    '..#aa#..',
+    '...##...',
+    '...##...',
+    '..#..#..',
+    '.#aaaa#.',
+    '########',
+  ],
+  estrelaP: [
+    '...##...',
+    '...##...',
+    '########',
+    '.######.',
+    '..####..',
+    '.##..##.',
+    '##....##',
+    '........',
+  ],
   avatar: [
     '................',
     '.....######.....',
@@ -432,6 +473,18 @@ export const coresSprite: Record<string, string> = {
   e: '#1d1b2c',
   t: '#3f4fb5',
 };
+
+/**
+ * Garante escala inteira (cada pixel do sprite = N px na tela). Escala fracionária
+ * deixa pixels de tamanhos diferentes e o ícone parece "quebrado".
+ */
+export function validarEscala(nome: NomeSprite, tamanho: number): void {
+  const linhas = sprites[nome];
+  const lado = Math.max(linhas[0]!.length, linhas.length);
+  if (tamanho % lado !== 0) {
+    throw new Error(`Sprite "${nome}" (grade ${lado}) com tamanho ${tamanho}px: use um múltiplo de ${lado}.`);
+  }
+}
 
 export interface Retangulo {
   x: number;

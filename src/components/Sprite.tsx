@@ -1,5 +1,5 @@
 // Versão React do Sprite, para uso dentro das islands interativas.
-import { spriteParaRetangulos, type NomeSprite } from '@/icons/sprites';
+import { spriteParaRetangulos, validarEscala, type NomeSprite } from '@/icons/sprites';
 
 interface Props {
   nome: NomeSprite;
@@ -9,6 +9,7 @@ interface Props {
 }
 
 export function Sprite({ nome, tamanho = 24, rotulo, className }: Props) {
+  validarEscala(nome, tamanho);
   const { largura, altura, retangulos } = spriteParaRetangulos(nome);
   const escala = tamanho / Math.max(largura, altura);
   return (

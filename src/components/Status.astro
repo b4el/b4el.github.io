@@ -10,6 +10,6 @@ const { status, texto } = Astro.props;
 ---
 
 <span class:list={['status', `status-${status}`]}>
-  <Sprite nome={status === 'concluida' ? 'check' : 'ampulheta'} tamanho={16} />
+  <Sprite nome={status === 'concluida' ? 'checkP' : 'ampulhetaP'} tamanho={16} />
   {texto}
 </span>
