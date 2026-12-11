@@ -3,6 +3,37 @@
 @import '@fontsource-variable/pixelify-sans/wght.css';
 @import './secoes.css';
 
+/* "C" e "G" redesenhados da Pixelify Sans (OFL): na original o C parece "0" e o G parece "6".
+   Só esses dois caracteres (unicode-range); o resto do texto pixel continua na Pixelify. Ver scripts/fonte-cg.py. */
+@font-face {
+  font-family: 'b4el Pixel CG';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fontes/pixel-cg-400.woff2') format('woff2');
+  unicode-range: U+0043, U+0047;
+}
+@font-face {
+  font-family: 'b4el Pixel CG';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fontes/pixel-cg-500.woff2') format('woff2');
+  unicode-range: U+0043, U+0047;
+}
+@font-face {
+  font-family: 'b4el Pixel CG';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fontes/pixel-cg-600.woff2') format('woff2');
+  unicode-range: U+0043, U+0047;
+}
+@font-face {
+  font-family: 'b4el Pixel CG';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fontes/pixel-cg-700.woff2') format('woff2');
+  unicode-range: U+0043, U+0047;
+}
+
 /* ==========================================================================
    Tokens de cor — paleta original, limitada, inspirada em consoles 8/16-bit.
    Os blocos marcados com "tokens:" são lidos por scripts/contrast.mjs.
@@ -33,6 +64,8 @@
   --sprite-verde: #8ce29c;
   --mapa: #232947;
   --veu: rgb(5 6 13 / 0.75);
+  --rar-epico: #c9a2ff;
+  --rar-raro: #8ac8ff;
   color-scheme: dark;
 }
 /* fim:tokens:escuro */
@@ -62,6 +95,8 @@
   --sprite-verde: #3fae5a;
   --mapa: #dccfaa;
   --veu: rgb(27 31 61 / 0.6);
+  --rar-epico: #6b2fb3;
+  --rar-raro: #1d5ea6;
   color-scheme: light;
 }
 /* fim:tokens:claro */
@@ -92,12 +127,14 @@
     --sprite-verde: #3fae5a;
     --mapa: #dccfaa;
     --veu: rgb(27 31 61 / 0.6);
+    --rar-epico: #6b2fb3;
+    --rar-raro: #1d5ea6;
     color-scheme: light;
   }
 }
 
 @theme {
-  --font-pixel: 'Pixelify Sans Variable', ui-monospace, monospace;
+  --font-pixel: 'b4el Pixel CG', 'Pixelify Sans Variable', ui-monospace, monospace;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --color-fundo: var(--fundo);
   --color-painel: var(--painel);
@@ -426,6 +463,40 @@
   }
 }
 
+/* ==========================================================================
+   Cursor 8-bit (opção A: seta + manopla). PNG 32 px com versão 64 px para telas retina (image-set);
+   o hotspot (ponta) é o pixel da arte × 2, conferido em tests/cursor.spec.ts.
+   Só com mouse; nada muda no celular. Quem pede alto contraste (prefers-contrast: more / forced-colors)
+   ou escolhe "cursor do sistema" no topo (data-cursor, lembrado no navegador) fica com o cursor do sistema,
+   que respeita o tamanho grande configurado. Campos e textos continuam com o cursor de texto (I).
+   Fora de @layer de propósito: vale sobre o cursor: pointer dos componentes.
+   ========================================================================== */
+.alternar-cursor {
+  display: none;
+}
+@media (pointer: fine) and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  .alternar-cursor {
+    display: inline-flex;
+  }
+  html:not([data-cursor='sistema']) {
+    cursor: url('/cursor/seta.png') 1 1, auto;
+    cursor: -webkit-image-set(url('/cursor/seta.png') 1x, url('/cursor/seta-2x.png') 2x) 1 1, auto;
+    cursor: image-set(url('/cursor/seta.png') 1x, url('/cursor/seta-2x.png') 2x) 1 1, auto;
+  }
+  html:not([data-cursor='sistema']) :is(p, li, h1, h2, h3, h4, h5, h6, dt, dd, blockquote, figcaption, td, th) {
+    cursor: text;
+  }
+  html:not([data-cursor='sistema'])
+    :is(a[href], button:not(:disabled):not([aria-disabled='true']), summary, label[for], select, [role='button'], [data-segredo]) {
+    cursor: url('/cursor/mao.png') 9 1, pointer;
+    cursor: -webkit-image-set(url('/cursor/mao.png') 1x, url('/cursor/mao-2x.png') 2x) 9 1, pointer;
+    cursor: image-set(url('/cursor/mao.png') 1x, url('/cursor/mao-2x.png') 2x) 9 1, pointer;
+  }
+  html:not([data-cursor='sistema']) :is(input:not([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio']), textarea, [contenteditable='true']) {
+    cursor: text;
+  }
+}
+
 /* Movimento reduzido: tudo parado e visível. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -442,6 +513,12 @@
   }
   .digitando .caret {
     display: none;
+  }
+  .npc-fala .letra {
+    opacity: 1 !important;
+  }
+  .npc-fala .npc-seta {
+    visibility: visible !important;
   }
   .xp {
     display: none !important;

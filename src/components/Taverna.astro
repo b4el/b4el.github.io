@@ -5,44 +5,62 @@ import { conteudoPara } from '@/data';
 
 const conteudo = conteudoPara(Astro.currentLocale);
 
-const { perfil, taverna, secoes, hero, ui } = conteudo;
-const linkedinCurto = perfil.linkedin.replace(/^https?:\/\//, '');
-const githubCurto = perfil.github.replace(/^https?:\/\//, '');
+const { perfil, taverna, secoes, ui } = conteudo;
+const letras = [...taverna.fala];
 ---
 
 <section class="secao" aria-labelledby="taverna">
   <div class="container-site">
     <TituloSecao id="taverna" secao={secoes.taverna} icone="caneca" />
-    <div class="caixa taverna">
-      <p class="taverna-texto">{taverna.texto}</p>
-      <ul class="taverna-contatos">
-        <li>
-          <a class="contato com-cursor" href={`mailto:${perfil.email}`}>
-            <Sprite nome="envelope" tamanho={24} />
-            <span><span class="contato-rotulo">{ui.rotuloEmail}</span><span class="contato-valor">{perfil.email}</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="contato com-cursor" href={perfil.linkedin} target="_blank" rel="noopener noreferrer">
-            <Sprite nome="linkedin" tamanho={24} />
-            <span><span class="contato-rotulo">LinkedIn</span><span class="contato-valor">{linkedinCurto}</span></span>
-            <span class="sr-only">{ui.linkExterno}</span>
-          </a>
-        </li>
-        <li>
-          <a class="contato com-cursor" href={perfil.github} target="_blank" rel="noopener noreferrer">
-            <Sprite nome="github" tamanho={24} />
-            <span><span class="contato-rotulo">GitHub</span><span class="contato-valor">{githubCurto}</span></span>
-            <span class="sr-only">{ui.linkExterno}</span>
-          </a>
-        </li>
-        <li>
-          <a class="contato contato-primario com-cursor" href={perfil.curriculo} download={perfil.curriculoArquivo}>
-            <Sprite nome="curriculo" tamanho={24} />
-            <span><span class="contato-rotulo">{hero.baixarCurriculo}</span><span class="contato-valor">{ui.curriculoFormato}</span></span>
-          </a>
-        </li>
-      </ul>
+    <div class="caixa taverna npc" data-npc>
+      <div class="npc-retrato" role="img" aria-label={taverna.retratoAlt}>
+        <img src="/taverneiro.png" width="72" height="72" alt="" decoding="async" />
+        <img src="/amplificador.png" width="48" height="48" alt="" decoding="async" />
+      </div>
+      <div class="npc-conteudo">
+        <p class="npc-nome">{taverna.npc}</p>
+        <!-- Fala inteira no HTML (leitor de tela e buscadores). As letras são só visuais: o script as revela uma a
+             uma quando a Taverna entra na tela. Sem JS ou com movimento reduzido, tudo aparece direto. -->
+        <p class="npc-fala" data-npc-fala>
+          <span class="sr-only">{taverna.fala}</span>
+          <span class="npc-letras" aria-hidden="true">
+            {letras.map((l, i) => <span class="letra" style={`--i:${i}`}>{l}</span>)}
+          </span>
+          <span class="npc-seta" aria-hidden="true">▼</span>
+        </p>
+        <p class="npc-fala2">{taverna.fala2}</p>
+        <ul class="npc-opcoes">
+          <li>
+            <a class="botao botao-primario" href={`mailto:${perfil.email}`}>
+              <Sprite nome="envelope" tamanho={24} />
+              {taverna.opcoes.email}
+            </a>
+          </li>
+          <li>
+            <a class="botao" href={perfil.linkedin} target="_blank" rel="noopener noreferrer">
+              <Sprite nome="linkedin" tamanho={24} />
+              {taverna.opcoes.linkedin}<span class="sr-only"> {ui.linkExterno}</span>
+            </a>
+          </li>
+          <li>
+            <a class="botao" href={perfil.github} target="_blank" rel="noopener noreferrer">
+              <Sprite nome="github" tamanho={24} />
+              {taverna.opcoes.github}<span class="sr-only"> {ui.linkExterno}</span>
+            </a>
+          </li>
+          <li>
+            <a class="botao" href={perfil.curriculo} download={perfil.curriculoArquivo}>
+              <Sprite nome="curriculo" tamanho={24} />
+              <span>{taverna.opcoes.curriculo} <span class="botao-meta">({ui.curriculoFormato})</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  import { instalarFalaNpc } from '@/scripts/npc';
+  instalarFalaNpc();
+</script>

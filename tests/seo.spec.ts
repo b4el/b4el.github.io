@@ -33,7 +33,9 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gabriel Leandro da Rosa');
     await expect(page.getByRole('heading', { name: 'Omnichat', exact: true })).toBeVisible();
     await expect(page.getByText(c.missoes.principal.subtitulo)).toBeVisible();
-    await expect(page.getByRole('link', { name: /gleandro764@gmail.com/ })).toBeVisible();
+    // Taverna: a opção "Mandar e-mail" e a fala inteira do taverneiro (sem JS não há digitação).
+    await expect(page.getByRole('link', { name: c.taverna.opcoes.email })).toHaveAttribute('href', `mailto:${c.perfil.email}`);
+    await expect(page.locator('.npc-fala .letra').first()).toHaveCSS('opacity', '1');
     await ctx.close();
   });
 }

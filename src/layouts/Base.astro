@@ -57,6 +57,8 @@ const jsonLd = {
           var salvo = localStorage.getItem('tema');
           if (salvo === 'claro' || salvo === 'escuro') d.dataset.tema = salvo;
           else d.dataset.tema = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+          // Cursor: quem escolheu "cursor do sistema" não vê o cursor 8-bit nem por um instante.
+          if (localStorage.getItem('cursor') === 'sistema') d.dataset.cursor = 'sistema';
         } catch (e) {}
       })();
     </script>
@@ -68,6 +70,9 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link rel="preload" href={pixelifyLatin} as="font" type="font/woff2" crossorigin />
+    <!-- As fontes do "C" e do "G" (src/fontes, ~700 bytes cada) vão embutidas no CSS: nenhuma requisição. -->
+    <!-- Sprite sheet do personagem (1,4 KB): hero e logo do topo. -->
+    <link rel="preload" href="/avatar.png" as="image" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph / compartilhamento -->

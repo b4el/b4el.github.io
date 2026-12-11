@@ -13,6 +13,7 @@
     "test:prints": "playwright test tests/prints.spec.ts",
     "contrast": "node scripts/contrast.mjs",
     "og": "node scripts/og-image.ts",
+    "personagem": "node scripts/personagem.ts",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {

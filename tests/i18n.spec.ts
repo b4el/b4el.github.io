@@ -100,8 +100,11 @@ const IGUAIS_NAS_DUAS = new Set([
   'Web Designer', '▶',
   // Nome do pacote de ícones nos créditos
   '1-Bit Pack',
+  // Fonte e licença nos créditos (nomes próprios)
+  'Pixelify Sans',
+  'SIL Open Font License 1.1',
   // Itens do inventário são nomes de tecnologia (iguais nas duas línguas)
-  ...pt.inventario.flatMap((g) => g.itens),
+  ...pt.inventario.flatMap((g) => g.itens.map((i) => i.nome)),
 ]);
 
 test('nada sem traduzir: textos visíveis do /en/ diferentes dos do /', async ({ page }) => {

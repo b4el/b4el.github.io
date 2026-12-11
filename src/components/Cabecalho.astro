@@ -1,8 +1,8 @@
 ---
-import Sprite from './Sprite.astro';
 import MenuPrincipal from './MenuPrincipal';
 import AlternarTema from './AlternarTema';
 import AlternarSom from './AlternarSom';
+import AlternarCursor from './AlternarCursor';
 import SeletorIdioma from './SeletorIdioma.astro';
 import { conteudoPara, IDIOMAS, idiomaDe } from '@/data';
 
@@ -24,7 +24,8 @@ const itens = [
 <header class="cabecalho">
   <div class="container-site cabecalho-linha">
     <a href="#inicio" class="marca" aria-label={ui.marcaRotulo}>
-      <Sprite nome="avatar" tamanho={32} />
+      <!-- Cabeça do personagem: recorte do quadro "parado" do mesmo sprite sheet do hero (um arquivo só). -->
+      <span class="marca-cabeca" aria-hidden="true"></span>
       <span>{perfil.apelido}</span>
     </a>
     <MenuPrincipal
@@ -39,6 +40,7 @@ const itens = [
     <div class="cabecalho-acoes">
       <SeletorIdioma />
       <AlternarSom client:idle rotulo={ui.som} rotuloIndisponivel={ui.somIndisponivel} />
+      <AlternarCursor client:idle rotulo={ui.cursorSistema} />
       <AlternarTema client:idle rotuloParaClaro={ui.temaParaClaro} rotuloParaEscuro={ui.temaParaEscuro} />
     </div>
   </div>

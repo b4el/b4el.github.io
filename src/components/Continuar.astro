@@ -1,0 +1,17 @@
+---
+import { conteudoPara } from '@/data';
+
+const { continuar } = conteudoPara(Astro.currentLocale);
+---
+
+<!-- Tela de "CONTINUE?" de fliperama, antes do rodapé. "Sim" leva à Taverna (contato); "Voltar" ao topo. -->
+<section class="continuar" aria-labelledby="continuar-titulo">
+  <div class="container-site">
+    <h2 id="continuar-titulo" class="continuar-titulo">{continuar.titulo}</h2>
+    <p class="continuar-texto">{continuar.texto}</p>
+    <div class="continuar-acoes">
+      <a class="botao botao-primario" href="#taverna"><span aria-hidden="true">▶</span> {continuar.sim}</a>
+      <a class="botao" href="#inicio">{continuar.voltar}</a>
+    </div>
+  </div>
+</section>

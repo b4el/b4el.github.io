@@ -1,6 +1,6 @@
 // Ponto único para desenhar qualquer ícone do site, venha ele de uma grade de caracteres
 // (sprites.ts: próprios + Kenney) ou do pixelarticons (interface).
-import { CORES_AVATAR, sprites, spriteParaRetangulos, validarEscala, type NomeSprite, type Retangulo } from './sprites';
+import { sprites, spriteParaRetangulos, validarEscala, type NomeSprite, type Retangulo } from './sprites';
 import { pixelarticons, type NomePixelarticon } from './pixelarticons';
 
 export type NomeIcone = NomeSprite | NomePixelarticon;
@@ -56,12 +56,4 @@ export function desenharIcone(nome: NomeIcone, tamanho: number): DesenhoIcone {
     retangulos,
     interface: false,
   };
-}
-
-/** Pálpebras do avatar: os olhos (primeira linha com 'e') pintados com a cor da pele. */
-export function palpebras(nome: NomeSprite): Retangulo[] {
-  const linhas = sprites[nome];
-  const y = linhas.findIndex((l) => l.includes('e'));
-  if (y < 0) return [];
-  return [...linhas[y]!].flatMap((ch, x) => (ch === 'e' ? [{ x, y, w: 1, cor: CORES_AVATAR.pele }] : []));
 }

@@ -7,6 +7,8 @@
 - Nome: Gabriel Leandro da Rosa
 - Apelido/usuário: b4el
 - Classe: Desenvolvedor Full Stack · IA aplicada
+- Nível: Júnior (confirmado pelo Gabriel na rodada 10)
+- Status: aberto a missões (buscando vagas; mantido no site por decisão do Gabriel)
 - Local: São José, SC, Brasil
 - E-mail: gleandro764@gmail.com
 - LinkedIn: https://linkedin.com/in/bielleandro2
@@ -73,6 +75,15 @@ Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o
 - Infraestrutura: Docker Compose, AWS, Caddy, deploy contínuo, SSH, Git/GitHub
 - IA e automação: Claude, Claude Code, modelos locais, chatbots, Meta Cloud API (WhatsApp), Evolution API
 - Produto: Customer Success, CRM, NPS/CSAT/churn, Figma, UX
+
+## Raridade do inventário (rodada 10, confirmada pelo Gabriel)
+Critério = uso real. Sem "Comum".
+- Lendário (em produção todo dia): o que roda no Omnichat (TypeScript, React 19, Tailwind, shadcn/Radix, Node.js,
+  Express, tRPC, MySQL + Drizzle ORM, Docker Compose, AWS, Caddy, deploy contínuo, Claude Code, chatbots,
+  Meta Cloud API, Evolution API, Customer Success, CRM, NPS/CSAT/churn) + Vite, Playwright, Vitest, JavaScript,
+  HTML, CSS, Git/GitHub, Claude.
+- Épico (em projeto real): SQL, React Native, Expo, Supabase, SSH, Figma, UX.
+- Raro (projeto pessoal ou estudo): C++, Lua, GoogleTest, clang-tidy, sanitizers, GitHub Actions, modelos locais.
 
 ## Jornada (experiência — mais recente primeiro)
 - fev 2026 – atual · Analista de Customer Success e desenvolvedor do Omnichat — Cashmiles (antiga Reino Educação), Florianópolis/SC. Top vendas do time de CS em renovações e indicações; participei da criação do app da Cashmiles.

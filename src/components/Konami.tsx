@@ -20,6 +20,7 @@ interface Props {
  * Conquista secreta. Duas formas de desbloquear, com o mesmo resultado (caixa, medalha e som):
  * - teclado: ↑↑↓↓←→←→BA, em qualquer aparelho;
  * - toque ou clique: 5 vezes no personagem do hero em até 3 s.
+ * Cada toque também toca um acorde na guitarra do personagem; ao desbloquear, ele comemora (quadro 5).
  * O personagem continua sendo só uma imagem para leitores de tela (sem role de botão): quem usa teclado tem o Konami.
  */
 export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Props) {
@@ -47,7 +48,7 @@ export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Pro
     const aoClicar = (e: MouseEvent) => {
       const alvo = (e.target as Element | null)?.closest<HTMLElement>('[data-segredo]');
       if (!alvo) return;
-      pular(alvo);
+      animar(alvo, 'tocando');
       const agora = performance.now();
       toques = [...toques.filter((t) => agora - t < JANELA_SEGREDO_MS), agora];
       if (toques.length >= TOQUES_SEGREDO) {
@@ -64,11 +65,16 @@ export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Pro
     };
   }, []);
 
-  /** Pulinho de 4 px a cada toque (a animação some com prefers-reduced-motion, pela regra global). */
-  function pular(el: HTMLElement) {
-    el.classList.remove('pulando');
+  /**
+   * Animações do personagem por sprite sheet (CSS, steps): "tocando" = acorde 3→4→3→1 a cada toque/clique;
+   * "comemorando" = quadro da conquista (guitarra para cima, brilho nos óculos). Somem com prefers-reduced-motion
+   * (regra global): o personagem fica no quadro 1.
+   */
+  function animar(el: HTMLElement, classe: 'tocando' | 'comemorando') {
+    el.classList.remove('tocando', 'comemorando');
     void el.offsetWidth; // reinicia a animação mesmo em toques seguidos
-    el.classList.add('pulando');
+    el.classList.add(classe);
+    el.addEventListener('animationend', () => el.classList.remove(classe), { once: true });
   }
 
   function abrir() {
@@ -76,6 +82,8 @@ export default function Konami({ titulo, texto, rotuloFechar, rotuloOuvir }: Pro
     if (!dialog || dialog.open) return;
     focoAnterior.current = document.activeElement as HTMLElement | null;
     desbloquearConquista();
+    const personagem = document.querySelector<HTMLElement>('[data-segredo]');
+    if (personagem) animar(personagem, 'comemorando');
     // Som ligado: toca já, de forma síncrona dentro do handler (o 5º toque / a última tecla é o gesto que libera o
     // áudio). Desligado: oferece o botão "Ouvir", que só aparece se o navegador tiver Web Audio.
     const ligado = somLigado();

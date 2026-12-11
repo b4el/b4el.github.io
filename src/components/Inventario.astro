@@ -1,16 +1,30 @@
 ---
 import Sprite from './Sprite.astro';
 import TituloSecao from './TituloSecao.astro';
-import { conteudoPara } from '@/data';
+import { conteudoPara, type Raridade } from '@/data';
 
 const conteudo = conteudoPara(Astro.currentLocale);
 
-const { inventario, secoes } = conteudo;
+const { inventario, secoes, ui } = conteudo;
+const raridades: Raridade[] = ['lendario', 'epico', 'raro'];
 ---
 
 <section class="secao" aria-labelledby="inventario">
   <div class="container-site">
     <TituloSecao id="inventario" secao={secoes.inventario} icone="bau" />
+    <!-- Legenda: a raridade vem do uso real (escrita no slot, não só a cor da borda). -->
+    <div class="legenda-raridade">
+      <p class="legenda-raridade-titulo">{ui.raridade.legenda}:</p>
+      <ul>
+        {
+          raridades.map((r) => (
+            <li class={`raridade-${r}`}>
+              <span class="legenda-raridade-nome">{ui.raridade.nomes[r]}</span> {ui.raridade.descricoes[r]}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
     <div class="grade-inventario">
       {
         inventario.map((cat) => (
@@ -21,9 +35,12 @@ const { inventario, secoes } = conteudo;
             </h3>
             <ul class="slots">
               {cat.itens.map((item) => (
-                <li class="slot">
+                <li class={`slot raridade-${item.raridade}`}>
                   <Sprite nome={cat.icone} tamanho={24} />
-                  <span>{item}</span>
+                  <span class="slot-texto">
+                    <span class="slot-nome">{item.nome}</span>
+                    <span class="slot-raridade">{ui.raridade.nomes[item.raridade]}</span>
+                  </span>
                 </li>
               ))}
             </ul>

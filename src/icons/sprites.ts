@@ -262,23 +262,20 @@ export const sprites = {
     '##....##',
     '........',
   ],
-  avatar: [
-    '................',
-    '.....######.....',
-    '....#hhhhhh#....',
-    '...#hhhhhhhh#...',
-    '...#hhsssssh#...',
-    '...#hssssssh#...',
-    '...#sesssses#...',
-    '...#ssssssss#...',
-    '...#ssseesss#...',
-    '....#ssssss#....',
-    '.....##ss##.....',
-    '...##tttttt##...',
-    '..#tttttttttt#..',
-    '..#ttttaatttt#..',
-    '..#tttttttttt#..',
-    '..############..',
+  // Seta do botão "cursor do sistema" (própria).
+  cursorSeta: [
+    '..#.........',
+    '..##........',
+    '..#w#.......',
+    '..#ww#......',
+    '..#www#.....',
+    '..#wwww#....',
+    '..#wwwww#...',
+    '..#www###...',
+    '..#w#w#.....',
+    '..##.#w#....',
+    '..#..#w#....',
+    '......##....',
   ],
   // Kenney 1-Bit Pack, ladrilho (coluna 35, linha 7); recolorido e com contorno. CC0.
   espadaKenney: [
@@ -341,14 +338,6 @@ export const sprites = {
 
 export type NomeSprite = keyof typeof sprites;
 
-/** Cores do personagem: fixas (são dele, não do tema). Única exceção à regra de cores só em tokens. */
-export const CORES_AVATAR = {
-  cabelo: '#3b2418',
-  pele: '#e8b48a',
-  olhos: '#1d1b2c',
-  camisa: '#3f4fb5',
-} as const;
-
 /** Cor de cada caractere. Variáveis CSS fazem o sprite acompanhar o tema. */
 export const coresSprite: Record<string, string> = {
   '#': 'currentColor',
@@ -356,10 +345,6 @@ export const coresSprite: Record<string, string> = {
   w: 'var(--sprite-claro)',
   c: 'var(--sprite-ciano)',
   g: 'var(--sprite-verde)',
-  h: CORES_AVATAR.cabelo,
-  s: CORES_AVATAR.pele,
-  e: CORES_AVATAR.olhos,
-  t: CORES_AVATAR.camisa,
 };
 
 /**

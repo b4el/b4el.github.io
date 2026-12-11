@@ -56,7 +56,6 @@ Decisões de implementação:
 - Omnichat: prints (só com OK da Cashmiles, sem dados de cliente).
 - Wanted Eggs: link da demo quando sair do teste fechado.
 - Assistente pessoal com IA: link do repositório.
-- Avatar 8-bit definitivo (hoje é placeholder original).
 
 ## Rodada 2 — 2026-12-10
 - TODOs só em desenvolvimento (`mostrarTodos = import.meta.env.DEV`); teste falha se "TODO" chegar ao `dist/`.
@@ -194,6 +193,42 @@ Decisões de implementação:
 - Teste no aparelho: `npm run preview -- --host` na rede local. Não verificado se `navigator.audioSession` exige HTTPS;
   se exigir, o item da chave de silencioso só é confirmado no ar, depois do merge.
 - Verificação: build 0/0; `tsc` limpo; Playwright 127/127; contraste AA; Lighthouse PT e EN mobile/desktop 100/100/100/100.
+
+## Rodada 11 — 2026-12-10 (avatar, RPG e cursor; "rodada 10" no prompt-rodada-rpg.txt; branch feature/avatar-e-rpg)
+- Decisões do Gabriel: avatar com cabelo bagunçado (variação 1) + camiseta azul (variação 2); raridade sem "Comum"
+  (Lendário = o que roda no Omnichat + Vite, Playwright, Vitest, JavaScript, HTML, CSS, Git/GitHub, Claude; SSH = Épico;
+  tabela no conteudo.md); "Júnior" no conteudo.md; "Aberto a missões" MANTIDO; selo "Classe" removido e selos depois da
+  linha da classe; Taverna com 2ª linha e GitHub como 4ª opção; amplificador ao lado do taverneiro; "Sim, vamos
+  conversar" → #taverna; cursor opção A (seta + manopla).
+- Personagem: `src/icons/personagem.ts` é a fonte única (avatar 32×48 por camadas com contorno automático, taverneiro,
+  amplificador, cursor). `npm run personagem` gera `public/avatar.png` (sprite sheet 6 quadros lado a lado, 1,4 KB),
+  `taverneiro.png`, `amplificador.png` e `public/cursor/{seta,mao}(-2x).png`; `npm run og` usa a cabeça (recorte 20×20)
+  nos favicons e o corpo na OG image. Cores do personagem em `CORES_PERSONAGEM` (única exceção no teste de hex; o
+  antigo `CORES_AVATAR`/grade `avatar`/pálpebras saíram do sprites.ts). Cursor usa cores dos tokens.
+- Animação: CSS `steps` com background-position em % (quadro i = i × 20%), escala `--e` 3× no celular e 4× a partir de
+  48rem. Ocioso: respira (1↔1b, 1,2 s) e pisca (~150 ms a cada 4,8 s). Clique/toque: classe `tocando` (acorde 3→4→3→1,
+  400 ms) no lugar do pulinho; conquista: classe `comemorando` (antecipação 1b + quadro 5). Movimento reduzido: quadro 1.
+  Logo do topo = mesmo sprite sheet (background-position da cabeça, 40 px).
+- Fonte: o "C" (parecia 0) e o "G" (parecia 6) da Pixelify foram redesenhados em `scripts/fonte-cg.py` (fontTools, OFL,
+  nome "b4el Pixel CG"): C com ganchos curtos; G com braço curto e barra reta do meio para a direita (sem o esporão).
+  4 pesos em `src/fontes/` (~700 bytes; o Vite embute no CSS, sem requisição), primeiros em `--font-pixel` com
+  `unicode-range: U+0043, U+0047`. Também na OG image. Licença em `public/licencas/pixelify-sans-OFL.txt` + crédito no
+  rodapé ("Créditos dos ícones e da fonte"). `TextoPixel.astro` ficou (inofensivo; dá para aposentar depois).
+- Taverna: fala no HTML inteiro (`.sr-only`) + letras visuais; `src/scripts/npc.ts` digita quando a fala entra na tela
+  (IntersectionObserver, uma vez), clique na caixa ou Enter dentro dela pula; sem JS ou com movimento reduzido aparece
+  direto. Imagens do retrato sem `loading="lazy"` (no print de página inteira sumiam).
+- Cursor: regras fora de @layer em `global.css`, só em `(pointer: fine) and (not (prefers-contrast: more)) and (not
+  (forced-colors: active))`; cursor de texto em p/li/títulos/dt/dd e campos; botão "Usar o cursor do sistema"
+  (`AlternarCursor.tsx`, aria-pressed, localStorage `cursor`, aplicado no script do `<head>` antes da pintura).
+- Mapa: o hero cresceu 118 px (791 → 909), então o corte entre os PNGs desceu da linha 23 para a 27 (`.mundo::before`
+  top 864px) e tudo abaixo desceu 4 linhas (`scripts/mapa.mjs`, mapa 64 × 94). Tilesheet do Kenney estava na pasta
+  temporária da sessão anterior. Folga de 32 px confirmada pelo teste em 1024–1920, PT e EN.
+- Testes: `tests/rpg.spec.ts` (selos, raridade, NPC, CONTINUE?, acorde/conquista, logo, cursor + hotspot + alto contraste
+  + celular, C/G abertos). Contraprova: o teste do C/G falha com a Pixelify original (93 e 21 pixels na faixa aberta);
+  os de folga do mapa falhavam antes do deslocamento.
+- Verificação: build 0/0; `tsc` limpo; contraste AA (tokens novos `--rar-epico`, `--rar-raro`); Playwright 147/147;
+  Lighthouse PT mobile 97/100/100/100, desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
+- Pendente: testar no iPhone (5 toques, acorde e som); ver no ar depois do merge.
 
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.

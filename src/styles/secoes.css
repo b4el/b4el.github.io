@@ -14,6 +14,14 @@
     gap: 1rem;
     min-height: 4.25rem;
   }
+  /* Cabeça do personagem (20×20 do quadro "parado", com contorno) a 2×: o mesmo sprite sheet do hero. */
+  .marca-cabeca {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    background: url('/avatar.png') -10px -2px / 384px 96px no-repeat;
+    image-rendering: pixelated;
+  }
   .marca {
     display: inline-flex;
     align-items: center;
@@ -307,23 +315,78 @@
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  .hero-avatar.pulando {
-    animation: pulinho 180ms steps(2);
-  }
-  .hero-avatar .sprite {
+  /* Personagem: sprite sheet public/avatar.png (6 quadros de 32×48 lado a lado, 1×), ampliado em escala inteira
+     (--e: 3× no celular, 4× a partir de 48rem) sem suavizar. O quadro é escolhido por background-position em %
+     (quadro i = i × 20%), então a mesma animação vale em qualquer escala. Quadros: 0 parado · 1 respira ·
+     2 piscar · 3 acorde ↑ · 4 acorde ↓ · 5 conquista. Tudo passo a passo (step-end), sem interpolação.
+     Com movimento reduzido a regra global desliga as animações e fica o quadro 0. */
+  .avatar-sprite {
+    --e: 3;
     display: block;
-    width: 64px;
-    height: 64px;
+    width: calc(32px * var(--e));
+    height: calc(48px * var(--e));
+    background: url('/avatar.png') 0 0 / calc(192px * var(--e)) calc(48px * var(--e)) no-repeat;
+    image-rendering: pixelated;
+    /* Ocioso, bem sutil: respira em 2 quadros lentos (1,2 s cada) e pisca ~150 ms a cada 4,8 s. */
+    animation: avatar-ocioso 4.8s step-end infinite;
+  }
+  .hero-avatar.tocando .avatar-sprite {
+    animation: avatar-acorde 400ms step-end;
+  }
+  .hero-avatar.comemorando .avatar-sprite {
+    animation: avatar-conquista 1.8s step-end;
   }
   @media (min-width: 48rem) {
     .hero-avatar {
       padding: 0.5rem;
       margin-bottom: 1.5rem;
     }
-    .hero-avatar .sprite {
-      width: 128px;
-      height: 128px;
+    .avatar-sprite {
+      --e: 4;
     }
+  }
+
+  /* Barra de status: fatos (nível, guilda, status), depois da linha da classe. */
+  .selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .selo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.3rem 0.65rem;
+    background: var(--painel-2);
+    border: 2px solid var(--borda);
+  }
+  .selo dt {
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ambar-texto);
+  }
+  .selo dd {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .selo-aberto dd {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--verde);
+  }
+  /* Ícone de "aberto": quadrado pixel com moldura (forma + texto, nunca só cor). */
+  .selo-icone {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-inline: 3px 1px;
+    background: currentColor;
+    box-shadow:
+      0 0 0 2px var(--painel-2),
+      0 0 0 4px currentColor;
   }
   .hero-nome {
     font-size: clamp(2.125rem, 1.3rem + 4vw, 4.5rem);
@@ -637,11 +700,61 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
     gap: 0.6rem;
   }
-  .slot span {
+  .slot-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .slot-nome {
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.3;
     min-width: 0;
+  }
+
+  /* Raridade pelo uso real: cor da borda + nome escrito no slot (nunca só a cor). */
+  .raridade-lendario {
+    --raridade: var(--ambar-texto);
+  }
+  .raridade-epico {
+    --raridade: var(--rar-epico);
+  }
+  .raridade-raro {
+    --raridade: var(--rar-raro);
+  }
+  .slot.slot {
+    border-color: var(--raridade);
+  }
+  .slot-raridade {
+    padding: 0 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--raridade);
+    border: 1px solid var(--raridade);
+  }
+  .legenda-raridade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin: -0.5rem 0 1.5rem;
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+  .legenda-raridade ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+  }
+  .legenda-raridade-nome {
+    margin-right: 0.2rem;
+    font-family: var(--font-pixel);
+    font-weight: 600;
+    color: var(--raridade);
   }
 
   /* ---------------- Jornada ---------------- */
@@ -702,20 +815,99 @@
     color: var(--texto-suave);
   }
 
-  /* ---------------- Taverna ---------------- */
-  .taverna-texto {
-    max-width: 40rem;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  }
-  .taverna-contatos {
+  /* ---------------- Taverna (NPC) ---------------- */
+  .npc {
     display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: 1.5rem;
+    align-items: start;
   }
-  @media (min-width: 48rem) {
-    .taverna-contatos {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 40rem) {
+    .npc {
+      grid-template-columns: auto minmax(0, 1fr);
     }
+  }
+  .npc-retrato {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    justify-self: start;
+    padding: 0.5rem;
+    background: var(--painel-2);
+    border: 3px solid var(--borda);
+    box-shadow: 4px 4px 0 0 var(--sombra);
+  }
+  .npc-retrato img {
+    display: block;
+    image-rendering: pixelated;
+  }
+  .npc-nome {
+    font-family: var(--font-pixel);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ambar-texto);
+  }
+  .npc-fala {
+    max-width: 40rem;
+    margin-top: 0.25rem;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.45;
+  }
+  .npc-seta {
+    margin-left: 0.4rem;
+    font-size: 0.8em;
+    color: var(--ambar-texto);
+  }
+  /* Estados da digitação (src/scripts/npc.ts). Sem JS não há data-estado: tudo visível. */
+  .npc-fala[data-estado='espera'] .letra,
+  .npc-fala[data-estado='digitando'] .letra {
+    opacity: 0;
+  }
+  .npc-fala[data-estado='digitando'] .letra {
+    animation: aparecer 1ms forwards;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+  .npc-fala[data-estado='espera'] .npc-seta,
+  .npc-fala[data-estado='digitando'] .npc-seta {
+    visibility: hidden;
+  }
+  .npc-fala2 {
+    max-width: 40rem;
+    margin-top: 0.5rem;
+    color: var(--texto-suave);
+  }
+  .npc-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+  .botao-meta {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* ---------------- CONTINUE? ---------------- */
+  .continuar {
+    padding-block: 4rem 4.5rem;
+    text-align: center;
+  }
+  .continuar-titulo {
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ambar-texto);
+  }
+  .continuar-texto {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+  }
+  .continuar-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
   }
   .contato {
     display: flex;
@@ -827,15 +1019,10 @@
     color: var(--ambar-texto);
   }
 
-  /* Avatar piscando: as pálpebras aparecem por ~150 ms a cada 5 s. Some com movimento reduzido (regra global). */
-  .palpebra {
-    opacity: 0;
-    animation: piscar 5s steps(1, end) infinite;
-  }
 
   /* Mapa-múndi de fundo (peças do Kenney 1-Bit, CC0): máscaras de 1 bit pintadas com o token --mapa.
      Estático. Os PNGs vêm em 1× e são ampliados 2× sem suavizar (pixelated). É um mapa só, cortado em dois
-     arquivos na linha 23 da grade (736 px): o do hero aparece com o layout de duas colunas (a partir de
+     arquivos na linha 27 da grade (864 px): o do hero aparece com o layout de duas colunas (a partir de
      64rem); a continuação, que desce até o fim das Missões, só a partir de 80rem (antes disso as margens
      somem e sobrariam peças soltas). Com display: none o navegador não baixa a máscara. */
   .hero,
@@ -856,7 +1043,7 @@
     image-rendering: pixelated;
   }
   .mundo::before {
-    top: 736px; /* logo abaixo da última linha do mapa do hero: a grade continua sem emenda */
+    top: 864px; /* logo abaixo da última linha do mapa do hero (27 × 32 px): a grade continua sem emenda */
     mask-image: url('/mapa-missoes.png');
   }
   @media (min-width: 64rem) {
@@ -884,12 +1071,6 @@
   }
 }
 
-@keyframes pulinho {
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
 @keyframes aparecer-dialogo {
   from {
     transform: scale(0.9);
@@ -897,11 +1078,48 @@
   }
 }
 
-@keyframes piscar {
+/* Personagem (sprite sheet): quadro i = background-position-x i × 20%. */
+@keyframes avatar-ocioso {
   0% {
-    opacity: 0;
+    background-position-x: 0%;
   }
-  97% {
-    opacity: 1;
+  25% {
+    background-position-x: 20%;
+  }
+  50% {
+    background-position-x: 0%;
+  }
+  71.875% {
+    background-position-x: 40%;
+  }
+  75% {
+    background-position-x: 20%;
+  }
+}
+/* Acorde: 3 → 4 → 3 → 1, ~100 ms por quadro. */
+@keyframes avatar-acorde {
+  0% {
+    background-position-x: 60%;
+  }
+  25% {
+    background-position-x: 80%;
+  }
+  50% {
+    background-position-x: 60%;
+  }
+  75% {
+    background-position-x: 0%;
+  }
+}
+/* Conquista: antecipação (respira = agacha 1 px, 120 ms) e pulo com a guitarra para cima, segurado. */
+@keyframes avatar-conquista {
+  0% {
+    background-position-x: 20%;
+  }
+  7% {
+    background-position-x: 100%;
+  }
+  100% {
+    background-position-x: 100%;
   }
 }

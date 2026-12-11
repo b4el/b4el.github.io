@@ -9,6 +9,7 @@ import Ficha from '@/components/Ficha.astro';
 import Inventario from '@/components/Inventario.astro';
 import Jornada from '@/components/Jornada.astro';
 import Taverna from '@/components/Taverna.astro';
+import Continuar from '@/components/Continuar.astro';
 import Rodape from '@/components/Rodape.astro';
 import Konami from '@/components/Konami';
 import { conteudoPara } from '@/data';
@@ -29,6 +30,7 @@ const { ui } = conteudoPara(Astro.currentLocale);
     <Inventario />
     <Jornada />
     <Taverna />
+    <Continuar />
   </main>
   <Rodape />
   <Konami client:idle titulo={ui.konamiTitulo} texto={ui.konamiTexto} rotuloFechar={ui.konamiFechar} rotuloOuvir={ui.konamiOuvir} />

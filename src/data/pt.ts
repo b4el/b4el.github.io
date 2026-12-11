@@ -26,7 +26,7 @@ export const pt: Conteudo = {
     github: 'https://github.com/b4el',
     curriculo: '/curriculo.pdf',
     curriculoArquivo: 'Gabriel-Leandro-da-Rosa-curriculo.pdf',
-    avatarAlt: 'Avatar 8-bit de Gabriel (provisório)',
+    avatarAlt: 'Avatar 8-bit de Gabriel: cabelo preto, óculos e camiseta azul, tocando uma guitarra vermelha',
     endereco: { cidade: 'São José', estado: 'SC', pais: 'BR' },
   },
   ui: {
@@ -47,7 +47,7 @@ export const pt: Conteudo = {
     rodape: 'Feito com Astro, React, TypeScript e Tailwind.',
     rodapeCodigo: 'Ver o código do site',
     creditos: {
-      titulo: 'Créditos dos ícones',
+      titulo: 'Créditos dos ícones e da fonte',
       por: 'por',
       itens: [
         {
@@ -66,8 +66,16 @@ export const pt: Conteudo = {
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR',
           uso: 'Espada, elmo e bandeira dos títulos (recoloridos) e as peças do mapa do início e das Missões.',
         },
+        {
+          nome: 'Pixelify Sans',
+          url: 'https://github.com/eifetx/Pixelify-Sans',
+          autor: 'The Pixelify Sans Project Authors',
+          licenca: 'SIL Open Font License 1.1',
+          licencaUrl: '/licencas/pixelify-sans-OFL.txt',
+          uso: 'Fonte pixel dos títulos. O "C" e o "G" maiúsculos foram redesenhados para este site (na original lembravam "0" e "6").',
+        },
       ],
-      observacao: 'Os outros ícones e o personagem foram desenhados para este site. GitHub e LinkedIn são marcas dos seus donos.',
+      observacao: 'Os outros ícones e os personagens foram desenhados para este site. GitHub e LinkedIn são marcas dos seus donos.',
     },
     dica: {
       teclado: 'Dica: esta página guarda um segredo. Digite no teclado um código clássico dos videogames para descobri-lo.',
@@ -81,6 +89,12 @@ export const pt: Conteudo = {
     secretaBloqueada: '???',
     secretaDica: 'Conquista secreta ainda bloqueada.',
     faseAtual: 'Fase atual',
+    cursorSistema: 'Usar o cursor do sistema',
+    raridade: {
+      legenda: 'Raridade pelo uso real',
+      nomes: { lendario: 'Lendário', epico: 'Épico', raro: 'Raro' },
+      descricoes: { lendario: 'em produção todo dia', epico: 'em projeto real', raro: 'projeto pessoal ou estudo' },
+    },
   },
   secoes: {
     inicio: { rpg: 'Press Start', comum: 'Início', menu: 'Início' },
@@ -94,6 +108,11 @@ export const pt: Conteudo = {
     menuTitulo: 'Press Start',
     verMissoes: 'Ver missões',
     baixarCurriculo: 'Baixar currículo',
+    selos: [
+      { rotulo: 'Nível', valor: 'Júnior' },
+      { rotulo: 'Guilda', valor: 'Cashmiles' },
+      { rotulo: 'Status', valor: 'Aberto a missões', aberto: true },
+    ],
   },
   ficha: {
     atributosTitulo: 'Atributos',
@@ -207,13 +226,61 @@ export const pt: Conteudo = {
     ],
   },
   inventario: [
-    { nome: 'Linguagens', icone: 'pergaminho', itens: ['TypeScript', 'JavaScript', 'C++ (C++17)', 'SQL', 'Lua', 'HTML', 'CSS'] },
-    { nome: 'Front-end e mobile', icone: 'gema', itens: ['React 19', 'Vite', 'Tailwind', 'shadcn/Radix', 'React Native', 'Expo'] },
-    { nome: 'Back-end e dados', icone: 'banco', itens: ['Node.js', 'Express', 'tRPC', 'MySQL + Drizzle ORM', 'Supabase (Postgres, RLS, Edge Functions)'] },
-    { nome: 'Testes e qualidade', icone: 'escudo', itens: ['Playwright', 'Vitest', 'GoogleTest', 'clang-tidy', 'Sanitizers', 'GitHub Actions'] },
-    { nome: 'Infraestrutura', icone: 'bigorna', itens: ['Docker Compose', 'AWS', 'Caddy', 'Deploy contínuo', 'SSH', 'Git/GitHub'] },
-    { nome: 'IA e automação', icone: 'orbe', itens: ['Claude', 'Claude Code', 'Modelos locais', 'Chatbots', 'Meta Cloud API (WhatsApp)', 'Evolution API'] },
-    { nome: 'Produto', icone: 'moeda', itens: ['Customer Success', 'CRM', 'NPS/CSAT/churn', 'Figma', 'UX'] },
+    { nome: 'Linguagens', icone: 'pergaminho', itens: [
+      { nome: 'TypeScript', raridade: 'lendario' },
+      { nome: 'JavaScript', raridade: 'lendario' },
+      { nome: 'C++ (C++17)', raridade: 'raro' },
+      { nome: 'SQL', raridade: 'epico' },
+      { nome: 'Lua', raridade: 'raro' },
+      { nome: 'HTML', raridade: 'lendario' },
+      { nome: 'CSS', raridade: 'lendario' },
+    ] },
+    { nome: 'Front-end e mobile', icone: 'gema', itens: [
+      { nome: 'React 19', raridade: 'lendario' },
+      { nome: 'Vite', raridade: 'lendario' },
+      { nome: 'Tailwind', raridade: 'lendario' },
+      { nome: 'shadcn/Radix', raridade: 'lendario' },
+      { nome: 'React Native', raridade: 'epico' },
+      { nome: 'Expo', raridade: 'epico' },
+    ] },
+    { nome: 'Back-end e dados', icone: 'banco', itens: [
+      { nome: 'Node.js', raridade: 'lendario' },
+      { nome: 'Express', raridade: 'lendario' },
+      { nome: 'tRPC', raridade: 'lendario' },
+      { nome: 'MySQL + Drizzle ORM', raridade: 'lendario' },
+      { nome: 'Supabase (Postgres, RLS, Edge Functions)', raridade: 'epico' },
+    ] },
+    { nome: 'Testes e qualidade', icone: 'escudo', itens: [
+      { nome: 'Playwright', raridade: 'lendario' },
+      { nome: 'Vitest', raridade: 'lendario' },
+      { nome: 'GoogleTest', raridade: 'raro' },
+      { nome: 'clang-tidy', raridade: 'raro' },
+      { nome: 'Sanitizers', raridade: 'raro' },
+      { nome: 'GitHub Actions', raridade: 'raro' },
+    ] },
+    { nome: 'Infraestrutura', icone: 'bigorna', itens: [
+      { nome: 'Docker Compose', raridade: 'lendario' },
+      { nome: 'AWS', raridade: 'lendario' },
+      { nome: 'Caddy', raridade: 'lendario' },
+      { nome: 'Deploy contínuo', raridade: 'lendario' },
+      { nome: 'SSH', raridade: 'epico' },
+      { nome: 'Git/GitHub', raridade: 'lendario' },
+    ] },
+    { nome: 'IA e automação', icone: 'orbe', itens: [
+      { nome: 'Claude', raridade: 'lendario' },
+      { nome: 'Claude Code', raridade: 'lendario' },
+      { nome: 'Modelos locais', raridade: 'raro' },
+      { nome: 'Chatbots', raridade: 'lendario' },
+      { nome: 'Meta Cloud API (WhatsApp)', raridade: 'lendario' },
+      { nome: 'Evolution API', raridade: 'lendario' },
+    ] },
+    { nome: 'Produto', icone: 'moeda', itens: [
+      { nome: 'Customer Success', raridade: 'lendario' },
+      { nome: 'CRM', raridade: 'lendario' },
+      { nome: 'NPS/CSAT/churn', raridade: 'lendario' },
+      { nome: 'Figma', raridade: 'epico' },
+      { nome: 'UX', raridade: 'epico' },
+    ] },
   ],
   jornada: [
     {
@@ -255,7 +322,16 @@ export const pt: Conteudo = {
     },
   ],
   taverna: {
-    texto:
-      'Busco vagas de desenvolvedor full stack júnior e de IA aplicada e automação. Fale comigo por e-mail ou pelo LinkedIn, ou baixe meu currículo.',
+    npc: 'Taverneiro',
+    fala: 'Bem-vindo, viajante! O Gabriel está procurando novas missões. Quer deixar um recado?',
+    fala2: 'Ele busca vagas de desenvolvedor full stack júnior e de IA aplicada e automação.',
+    retratoAlt: 'Taverneiro em pixel art ao lado de um amplificador de guitarra',
+    opcoes: { email: 'Mandar e-mail', linkedin: 'LinkedIn', github: 'GitHub', curriculo: 'Baixar currículo' },
+  },
+  continuar: {
+    titulo: 'CONTINUE?',
+    texto: 'Obrigado por jogar até aqui.',
+    sim: 'Sim, vamos conversar',
+    voltar: 'Voltar ao início',
   },
 };
