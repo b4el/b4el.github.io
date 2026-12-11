@@ -5,6 +5,19 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 
 **Live:** https://b4el.github.io (Portuguese) · https://b4el.github.io/en/ (English)
 
+## How I work with AI agents
+
+The site has a short "Grimoire" section with my real workflow. I make the decisions and review every step; the agents
+speed up the work.
+
+1. **Memory** — an Obsidian vault with my projects, decisions and rules, read by the agents as context.
+2. **Plan** — I talk it through with Claude and finalize the brief: the prompt and the content.
+3. **Build** — Claude Code and Codex in [Orca](https://github.com/stablyai/orca), in parallel, each in its own git
+   worktree. Plan before code, with automated tests.
+4. **Review** — I review the plan, the screenshots and the diff; files are added one by one, then a pull request.
+5. **Ship** — merge, deploy and a check on the live site.
+6. **Assistant** — my personal agent built on Hermes Agent, on its way to a VPS.
+
 ## Stack
 
 - [Astro](https://astro.build) — static output, zero JS for content
@@ -65,6 +78,7 @@ Layout, keyboard, a11y, typography and SEO tests run on both `/` and `/en/`.
 - **a11y** — axe-core (WCAG 2.x A/AA + best practices) in both themes
 - **production** — no `TODO` in the built HTML/JS/CSS
 - **rpg** — status bar after the class line (no "Class" badge; "open to quests" has an icon, not color only); every inventory slot shows its rarity in text, same rarity in PT and EN, no "Common"; innkeeper's line is fully in the HTML, types only when the Tavern scrolls into view, Enter/click skips it, reduced motion shows it at once; CONTINUE? links; avatar strum on click and achievement frame; 8-bit cursor on links/buttons but text cursor on text and fields, hotspot at the tip of the PNG, "system cursor" toggle remembered, system cursor with `prefers-contrast: more` and on touch devices; the site's "C", "G" and "c" are open on the right (the original glyphs fail this test) and real words ("Ficha", "Stack", "currículo", "Conquistas") are drawn with them, desktop menu and mobile menu
+- **grimoire** — the workflow is an ordered list of 6 steps (icon, number, title, one line) in both languages, with the "I decide and review" line and no numbers about this portfolio; it sits between Inventory and Journey and the grid background alternates; the top menu has no "Home" item (the logo goes to the top), lists the Grimoire before Journey, fits one line at 1280 and 1440 and works by keyboard; Codex, Orca, Hermes Agent and Obsidian show the agreed rarity in both languages
 - **seo** — meta / Open Graph tags, assets, content visible with JavaScript disabled, both published résumés (PT and EN) have no phone number and keep "C++", "C-pack" and the portfolio link in their copyable text; each language links to its own résumé
 
 ### Sound diagnostics on a real device

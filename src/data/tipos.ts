@@ -19,6 +19,12 @@ export interface SecaoTitulo {
   menu: string;
 }
 
+export interface PassoGrimorio {
+  icone: NomeIcone;
+  titulo: string;
+  texto: string;
+}
+
 export interface Atributo {
   nome: string;
   valor: string;
@@ -161,10 +167,12 @@ export interface Conteudo {
     raridade: { legenda: string; nomes: Record<Raridade, string>; descricoes: Record<Raridade, string> };
   };
   secoes: {
-    inicio: SecaoTitulo;
+    /** O hero não aparece no menu (o logo leva ao topo). */
+    inicio: Omit<SecaoTitulo, 'menu'>;
     missoes: SecaoTitulo;
     ficha: SecaoTitulo;
     inventario: SecaoTitulo;
+    grimorio: SecaoTitulo;
     jornada: SecaoTitulo;
     taverna: SecaoTitulo;
   };
@@ -193,6 +201,12 @@ export interface Conteudo {
     secundarias: Missao[];
   };
   inventario: CategoriaInventario[];
+  /** Grimório: o fluxo de trabalho com agentes de IA, em passos (trilha). */
+  grimorio: {
+    /** Frase de abertura: quem decide e revisa é o Gabriel. */
+    intro: string;
+    passos: PassoGrimorio[];
+  };
   jornada: Fase[];
   taverna: {
     /** NPC da Taverna: nome, fala (digitada letra por letra) e segunda linha. */

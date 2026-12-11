@@ -64,7 +64,7 @@ Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o
 - Repo: privado. Demo: TODO (ainda em teste fechado — não publicar link por enquanto).
 
 ### Assistente pessoal com IA — Em andamento
-- Assistente com modelo de linguagem local integrado ao Claude; próxima etapa é a implantação em VPS.
+- Assistente pessoal com o Hermes Agent e modelo local, integrado ao Claude; a próxima etapa é a implantação em VPS.
 - Repo: TODO (quando publicar).
 
 ## Inventário (stack)
@@ -73,7 +73,15 @@ Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o
 - Back-end e dados: Node.js, Express, tRPC, MySQL + Drizzle ORM, Supabase (Postgres, RLS, Edge Functions)
 - Testes e qualidade: Playwright, Vitest, GoogleTest, clang-tidy, sanitizers, GitHub Actions
 - Infraestrutura: Docker Compose, AWS, Caddy, deploy contínuo, SSH, Git/GitHub
-- IA e automação: Claude, Claude Code, modelos locais, chatbots, Meta Cloud API (WhatsApp), Evolution API
+- IA e automação: Claude, Claude Code, modelos locais, chatbots, Meta Cloud API (WhatsApp), Evolution API, Codex,
+  Orca, Hermes Agent, Obsidian
+  - Codex (OpenAI): agente de código; usado para montar parte do vault e em projetos pessoais.
+  - Orca: ADE open source (stablyai/orca, MIT) onde o Gabriel orquestra os agentes de código (Claude Code, Codex etc.)
+    em paralelo, cada um na sua git worktree.
+  - Hermes Agent: agente de IA open source da Nous Research, com memória e skills que crescem com o uso; base do
+    assistente pessoal.
+  - Obsidian: base de conhecimento usada como contexto/memória dos agentes; o vault tem o backlog e as decisões do
+    Omnichat e é contexto do Claude no trabalho.
 - Produto: Customer Success, CRM, NPS/CSAT/churn, Figma, UX
 
 ## Raridade do inventário (rodada 10, confirmada pelo Gabriel)
@@ -82,8 +90,20 @@ Critério = uso real. Sem "Comum".
   Express, tRPC, MySQL + Drizzle ORM, Docker Compose, AWS, Caddy, deploy contínuo, Claude Code, chatbots,
   Meta Cloud API, Evolution API, Customer Success, CRM, NPS/CSAT/churn) + Vite, Playwright, Vitest, JavaScript,
   HTML, CSS, Git/GitHub, Claude.
-- Épico (em projeto real): SQL, React Native, Expo, Supabase, SSH, Figma, UX.
-- Raro (projeto pessoal ou estudo): C++, Lua, GoogleTest, clang-tidy, sanitizers, GitHub Actions, modelos locais.
+- Épico (em projeto real): SQL, React Native, Expo, Supabase, SSH, Figma, UX, Orca, Obsidian.
+- Raro (projeto pessoal ou estudo): C++, Lua, GoogleTest, clang-tidy, sanitizers, GitHub Actions, modelos locais,
+  Codex, Hermes Agent (vira Épico quando o assistente estiver na VPS).
+  (Rodada 12: Codex, Orca, Hermes Agent e Obsidian confirmados pelo Gabriel.)
+
+## Grimório · Como eu trabalho com IA (rodada 12, textos aprovados pelo Gabriel)
+Regra: o Gabriel decide e revisa; a IA acelera. Sem números sobre este portfólio.
+- Abertura: Eu decido e reviso cada passo; os agentes aceleram o trabalho.
+1. Memória: vault no Obsidian com meus projetos, decisões e regras, lido pelos agentes como contexto.
+2. Planejar: discuto com o Claude e fecho o briefing: o prompt e o conteúdo.
+3. Executar: Claude Code e Codex no Orca, em paralelo, cada um na sua worktree. Plano antes do código, com testes.
+4. Revisar: eu reviso o plano, os prints e o diff; adiciono arquivo por arquivo e abro um PR.
+5. Produção: merge, deploy e conferência no ar.
+6. Assistente: meu agente pessoal com o Hermes Agent, a caminho de uma VPS.
 
 ## Jornada (experiência — mais recente primeiro)
 - fev 2026 – atual · Analista de Customer Success e desenvolvedor do Omnichat — Cashmiles (antiga Reino Educação), Florianópolis/SC. Top vendas do time de CS em renovações e indicações; participei da criação do app da Cashmiles.

@@ -815,6 +815,112 @@
     color: var(--texto-suave);
   }
 
+  /* ---------------- Grimório (trilha de passos) ----------------
+     Celular: uma coluna com a linha tracejada à esquerda (como a Jornada). A partir de 64rem: 3 passos por linha,
+     ligados por um caminho tracejado na altura dos marcadores. */
+  .grimorio-intro {
+    max-width: 52rem;
+    margin: -0.5rem 0 2rem;
+    font-size: 1.0625rem;
+  }
+  .trilha {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    max-width: 52rem;
+  }
+  .trilha::before {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: 1rem;
+    bottom: 1rem;
+    width: 4px;
+    margin-left: -2px;
+    background: repeating-linear-gradient(var(--borda) 0 8px, transparent 8px 16px);
+  }
+  .passo {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .passo-marcador {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--painel-2);
+    border: 3px solid var(--borda);
+    box-shadow: 3px 3px 0 0 var(--sombra);
+    color: var(--contorno);
+  }
+  /* Número em Inter: na fonte pixel, em tamanho pequeno, o 2 e o 5 pareciam 8. */
+  .passo-num {
+    position: absolute;
+    top: -0.75rem;
+    right: -0.75rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    background: var(--ambar);
+    border: 2px solid var(--borda);
+    color: var(--sobre-ambar);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .passo-conteudo {
+    padding: 0.85rem 1.1rem;
+  }
+  .passo-titulo {
+    font-family: var(--font-pixel);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ambar-texto);
+  }
+  .passo-texto {
+    margin-top: 0.3rem;
+  }
+  @media (min-width: 64rem) {
+    .trilha {
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.75rem 2.5rem;
+    }
+    .trilha::before {
+      display: none;
+    }
+    .passo {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+    .passo-marcador {
+      justify-self: start;
+    }
+    .passo::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 4rem;
+      right: -2.5rem;
+      height: 4px;
+      margin-top: -2px;
+      background: repeating-linear-gradient(90deg, var(--borda) 0 8px, transparent 8px 16px);
+    }
+    .passo:nth-child(3n)::after,
+    .passo:last-child::after {
+      display: none;
+    }
+  }
+
   /* ---------------- Taverna (NPC) ---------------- */
   .npc {
     display: grid;

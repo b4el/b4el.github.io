@@ -228,13 +228,32 @@ Decisões de implementação:
   os de folga do mapa falhavam antes do deslocamento.
 - Verificação: build 0/0; `tsc` limpo; contraste AA (tokens novos `--rar-epico`, `--rar-raro`); Playwright 147/147;
   Lighthouse PT mobile 97/100/100/100, desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
-- Pendente: testar no iPhone (5 toques, acorde e som); ver no ar depois do merge.
+- Conferido no ar depois do merge (PR #10), PT e EN, 1440 e 390. Lighthouse do site publicado: PT mobile
+  98/100/100/100, desktop 100/100/100/100; EN mobile 96/100/100/100, desktop 100/100/100/100.
+- Pendente: testar no iPhone (5 toques, acorde e som).
 - Ajuste antes do push: o "c" minúsculo também fechava ("Ficha" lia "Fioha" no menu; abertura de 66/1000, 35 no
   peso 700). Redesenhado no mesmo `scripts/fonte-cg.py`: barras de cima e de baixo retas até a borda, sem ganchos;
   `unicode-range` agora `U+0043, U+0047, U+0063` (CSS e OG image). Teste de canvas cobre C/G/c nos pesos 500–700
   (contraprova com a Pixelify original: falha nos 9) e outro confere via CDP que "Ficha", "Stack", "currículo" e
   "Conquistas" são desenhados pela "b4el Pixel CG" no menu de 1440 e no do celular. Atenção: o canvas só usa a face
   nova de um peso depois de `document.fonts.load` daquele peso. Playwright 149/149.
+
+## Rodada 12 — 2026-12-11 (Grimório e ferramentas de agentes; "rodada 11" no prompt-rodada-ia.txt; branch feature/grimorio-ia)
+- Decisões do Gabriel: Codex Raro, Orca Épico, Obsidian Épico (o vault tem o backlog e as decisões do Omnichat e é
+  contexto do Claude no trabalho), Hermes Agent Raro (vira Épico com o assistente na VPS); missão "Assistente pessoal"
+  agora cita o Hermes Agent e o modelo local (+ tag "Hermes Agent"); textos dos 6 passos aprovados; só "Codex".
+- Seção Grimório (`Grimorio.astro`, dados em `grimorio` do pt/en) entre Inventário e Jornada: `<ol class="trilha">` com
+  6 passos (ícone, número, título, uma linha). Celular: coluna com linha tracejada à esquerda; a partir de 64rem, 3 por
+  linha com caminho tracejado. Número do passo em Inter (na Pixelify pequena o 2 e o 5 pareciam 8). Ícones novos e
+  próprios: `grimorio` (livro, também no título), `lupa`, `bandeira`; os outros são pergaminho, bigorna e orbe.
+  Regra: o Gabriel decide e revisa; nada de números sobre este portfólio (teste confere que os textos não têm dígitos).
+- Menu: "Início" saiu (o logo leva ao topo; `secoes.inicio` não tem mais `menu`) e entrou "Grimório"/"Grimoire" antes
+  da Jornada. Com 7 itens o menu quebrava em 2 linhas até em 1440. Entre 896 e 1279 ele já quebrava antes (não mudou).
+- Fundo quadriculado alterna: Ficha sim, Inventário não, Grimório sim, Jornada não, Taverna sim.
+- Testes: `tests/grimorio.spec.ts` (15). Contraprova: com "Início" de volta no menu, 6 falham (ordem e uma linha em
+  1280/1440). `teclado.spec.ts` ajustado (o menu começa em Missões).
+- Verificação: build 0/0; `tsc` limpo; contraste AA; Playwright 164/164; Lighthouse local PT mobile 98/100/100/100,
+  desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
 
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.

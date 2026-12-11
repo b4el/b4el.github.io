@@ -12,10 +12,10 @@ const { secoes, ui, perfil } = conteudo;
 const idiomaAtual = idiomaDe(Astro.currentLocale);
 const idiomas = IDIOMAS.map((i) => ({ ...i, atual: i.codigo === idiomaAtual }));
 const itens = [
-  { href: '#inicio', rotulo: secoes.inicio.menu },
   { href: '#missoes', rotulo: secoes.missoes.menu },
   { href: '#ficha', rotulo: secoes.ficha.menu },
   { href: '#inventario', rotulo: secoes.inventario.menu },
+  { href: '#grimorio', rotulo: secoes.grimorio.menu },
   { href: '#jornada', rotulo: secoes.jornada.menu },
   { href: '#taverna', rotulo: secoes.taverna.menu },
 ];

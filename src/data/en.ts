@@ -97,10 +97,11 @@ export const en: Conteudo = {
     },
   },
   secoes: {
-    inicio: { rpg: 'Press Start', comum: 'Home', menu: 'Home' },
+    inicio: { rpg: 'Press Start', comum: 'Home' },
     missoes: { rpg: 'Quests', comum: 'Projects', menu: 'Quests' },
     ficha: { rpg: 'Character Sheet', comum: 'About me', menu: 'Character' },
     inventario: { rpg: 'Inventory', comum: 'Stack & skills', menu: 'Inventory' },
+    grimorio: { rpg: 'Grimoire', comum: 'How I work with AI', menu: 'Grimoire' },
     jornada: { rpg: 'Journey', comum: 'Experience & education', menu: 'Journey' },
     taverna: { rpg: 'Tavern', comum: 'Contact', menu: 'Tavern' },
   },
@@ -204,9 +205,9 @@ export const en: Conteudo = {
         status: 'andamento',
         statusTexto: 'In progress',
         descricao: [
-          'Assistant with a local language model integrated with Claude; the next step is deploying it to a VPS.',
+          'Personal assistant built on Hermes Agent and a local model, integrated with Claude; the next step is deploying it to a VPS.',
         ],
-        stack: ['AI', 'Local models', 'Claude'],
+        stack: ['AI', 'Hermes Agent', 'Local models', 'Claude'],
         links: [],
         todos: ['repository link (once published)'],
       },
@@ -273,6 +274,10 @@ export const en: Conteudo = {
       { nome: 'Chatbots', raridade: 'lendario' },
       { nome: 'Meta Cloud API (WhatsApp)', raridade: 'lendario' },
       { nome: 'Evolution API', raridade: 'lendario' },
+      { nome: 'Codex', raridade: 'raro' },
+      { nome: 'Orca', raridade: 'epico' },
+      { nome: 'Hermes Agent', raridade: 'raro' },
+      { nome: 'Obsidian', raridade: 'epico' },
     ] },
     { nome: 'Product', icone: 'moeda', itens: [
       { nome: 'Customer Success', raridade: 'lendario' },
@@ -282,6 +287,17 @@ export const en: Conteudo = {
       { nome: 'UX', raridade: 'epico' },
     ] },
   ],
+  grimorio: {
+    intro: 'I make the decisions and review every step; the agents speed up the work.',
+    passos: [
+      { icone: 'grimorio', titulo: 'Memory', texto: 'An Obsidian vault with my projects, decisions and rules, read by the agents as context.' },
+      { icone: 'pergaminho', titulo: 'Plan', texto: 'I talk it through with Claude and finalize the brief: the prompt and the content.' },
+      { icone: 'bigorna', titulo: 'Build', texto: 'Claude Code and Codex in Orca, in parallel, each in its own worktree. Plan before code, with tests.' },
+      { icone: 'lupa', titulo: 'Review', texto: 'I review the plan, the screenshots and the diff; I add files one by one and open a PR.' },
+      { icone: 'bandeira', titulo: 'Ship', texto: 'Merge, deploy and a check on the live site.' },
+      { icone: 'orbe', titulo: 'Assistant', texto: 'My personal agent built on Hermes Agent, on its way to a VPS.' },
+    ],
+  },
   jornada: [
     {
       periodo: 'Feb 2026 – present',
