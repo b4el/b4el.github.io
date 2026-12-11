@@ -64,7 +64,7 @@ export const pt: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (domínio público)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR',
-          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) as peças do mapa do início e das Missões e o quarto da Ficha.',
+          uso: 'Espada, elmo e bandeira dos títulos (recoloridos), as peças do mapa do início e das Missões, o quarto da Ficha e os cenários das outras seções (armaria, biblioteca, estrada e taverna).',
         },
         {
           nome: 'Pixelify Sans',

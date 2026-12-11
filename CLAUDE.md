@@ -273,6 +273,22 @@ Decisões de implementação:
 - Verificação: build 0/0; contraste AA; Playwright 176/176; Lighthouse local 100/100/100/100 em PT e EN, mobile e
   desktop (rodado com o Chrome instalado).
 
+## Rodada 14 — 2026-12-11 (cenários em todas as seções; branch feature/cenarios-secoes)
+- Feita pelo Claude do app, a pedido do Gabriel ("fundo em todas as seções, não só em duas").
+- `scripts/cenarios.mjs` gera 4 máscaras de 1 bit no esquema do quarto (mesma grade de 64 colunas, peças só nas
+  colunas 0–13 e 51–63, token `--quarto`, só a partir de 88rem): `cenario-inventario.png` (armaria: tijolos,
+  armas, escudos, arcos, poções, baús), `cenario-grimorio.png` (biblioteca do mago: estantes, velas, caveira,
+  ampulheta, caldeirão; estrelas do lado de fora), `cenario-jornada.png` (trilhas pontilhadas nas colunas
+  11–12 e 52–53, árvores, barracas, fogueiras, placas) e `cenario-taverna.png` (mesas, barris, comida, garrafa,
+  lareira). 2–5 KB cada. Alturas pela medida das seções a 1408–1920 px (PT e EN), com folga.
+- CSS genérico `.secao-cenario` + `--cenario` por seção; com o cenário à mostra a grade quadriculada sai
+  (Grimório e Taverna).
+- `tests/cenarios.spec.ts` (13): só a partir de 1408 px (sem download antes), arquivos < 10 KB e folga de 32 px
+  pelos pixels em 1408/1440/1600/1920, PT e EN. Contraprova: barril na coluna 14 → folga de 8 px, teste falha.
+- Corrigido o crédito do Kenney (faltava a vírgula depois de "recoloridos" desde a Rodada 13).
+- Coordenadas no tilesheet conferidas recortando as peças: a comida fica uma coluna à direita das cartas
+  (33,16 carne; 34,16 queijo; 33,18 maçã; 34,20 cenoura; 33,19 garrafa).
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.

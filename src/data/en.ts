@@ -64,7 +64,7 @@ export const en: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (public domain)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-          uso: 'Sword, helmet and flag in the section titles (recolored) the map tiles behind the home and Quests sections and the room behind the Character Sheet.',
+          uso: 'Sword, helmet and flag in the section titles (recolored), the map tiles behind the home and Quests sections, the room behind the Character Sheet and the scenes behind the other sections (armory, library, road and tavern).',
         },
         {
           nome: 'Pixelify Sans',
