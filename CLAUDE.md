@@ -255,6 +255,24 @@ Decisões de implementação:
 - Verificação: build 0/0; `tsc` limpo; contraste AA; Playwright 164/164; Lighthouse local PT mobile 98/100/100/100,
   desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
 
+## Rodada 13 — 2026-12-11 (Ficha do personagem; prompt-rodada-ficha.txt; branch feature/ficha-personagem)
+- Feita pelo Claude do app (o Claude Code estava fora), num clone do repositório; os arquivos foram copiados para a
+  pasta e o commit/push ficou com o Gabriel.
+- Resumo novo (PT/EN): agentes de IA (Claude Code e Codex orquestrados no Orca, vault no Obsidian como memória), o
+  Gabriel decide e revisa. `conteudo.md` atualizado.
+- "Missões ativas" / "Active quests": caixa embaixo do resumo (coluna da esquerda, `.ficha-coluna`), 3 itens do
+  `ficha.missoesAtivas` com ícone de ampulheta e o status em texto para leitor de tela. Equilibra a altura com a
+  coluna de atributos; as Conquistas continuam embaixo, em largura total.
+- Fundo "quarto do personagem" (`scripts/quarto.mjs` → `public/quarto.png`, 4,4 KB, máscara de 1 bit): paredes de
+  pedra com janelas e porta nas colunas 10 e 53, móveis entre a parede e as caixas (estantes, cama, baú, mesa, velas,
+  barril, sofá), grama e árvores do lado de fora. Peças só nas colunas 0–13 e 51–63 (o conteúdo ocupa 15–48). Token
+  `--quarto` nos dois temas. Só a partir de 88rem (1408 px); com o quarto à mostra a grade quadriculada da Ficha sai.
+- Testes: `tests/ficha.spec.ts` (12): textos e itens em PT/EN, quarto só a partir de 1408 px (sem download antes),
+  arquivo < 10 KB e folga de 32 px medida a partir dos pixels do PNG em 1408/1440/1600/1920. Contraprova: com um baú
+  na coluna 14, a folga cai para 2 px e o teste falha.
+- Verificação: build 0/0; contraste AA; Playwright 176/176; Lighthouse local 100/100/100/100 em PT e EN, mobile e
+  desktop (rodado com o Chrome instalado).
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.

@@ -599,6 +599,46 @@
     font-size: 1.125rem;
     line-height: 1.7;
   }
+  /* Coluna da esquerda: resumo + "Missões ativas" (quest log do que estou fazendo agora). */
+  .ficha-coluna {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .missoes-ativas-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-pixel);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ambar-texto);
+  }
+  .missoes-ativas-icone {
+    flex: none;
+    color: var(--contorno);
+  }
+  .missoes-ativas-lista {
+    margin-top: 0.9rem;
+  }
+  .missao-ativa {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding-block: 0.55rem;
+    border-bottom: 2px dashed var(--moldura);
+  }
+  .missao-ativa:first-child {
+    padding-top: 0;
+  }
+  .missao-ativa:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .missao-ativa-icone {
+    flex: none;
+    align-self: center;
+    color: var(--ambar-texto);
+  }
   .atributo {
     display: grid;
     gap: 0.1rem;
@@ -1159,6 +1199,36 @@
   }
   @media (min-width: 80rem) {
     .mundo::before {
+      display: block;
+    }
+  }
+  /* Ficha: o "quarto do personagem" (peças do Kenney 1-Bit, CC0) — paredes, janelas e móveis nas margens,
+     grama e árvores do lado de fora. Mesma técnica do mapa: máscara de 1 bit em 1×, ampliada 2×, pintada
+     com o token --quarto. Só a partir de 88rem (1408 px), quando a parede e os móveis cabem inteiros; com
+     display: none o navegador não baixa o arquivo. Gerado por scripts/quarto.mjs. */
+  .secao-ficha {
+    position: relative;
+    isolation: isolate;
+  }
+  @media (min-width: 88rem) {
+    /* Com o quarto à mostra, a grade quadriculada sai: o desenho faz o papel de fundo. */
+    .secao-ficha {
+      background-image: none;
+    }
+  }
+  .secao-ficha::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    background: var(--quarto);
+    mask: url('/quarto.png') center top / 2048px auto no-repeat;
+    image-rendering: pixelated;
+  }
+  @media (min-width: 88rem) {
+    .secao-ficha::before {
       display: block;
     }
   }

@@ -63,6 +63,7 @@
   --sprite-ciano: #6cc9f0;
   --sprite-verde: #8ce29c;
   --mapa: #232947;
+  --quarto: #2e3660;
   --veu: rgb(5 6 13 / 0.75);
   --rar-epico: #c9a2ff;
   --rar-raro: #8ac8ff;
@@ -94,6 +95,7 @@
   --sprite-ciano: #3aa7d6;
   --sprite-verde: #3fae5a;
   --mapa: #dccfaa;
+  --quarto: #e3d3a8;
   --veu: rgb(27 31 61 / 0.6);
   --rar-epico: #6b2fb3;
   --rar-raro: #1d5ea6;
@@ -126,6 +128,8 @@
     --sprite-ciano: #3aa7d6;
     --sprite-verde: #3fae5a;
     --mapa: #dccfaa;
+    --quarto: #e3d3a8;
+  --quarto: #e3d3a8;
     --veu: rgb(27 31 61 / 0.6);
     --rar-epico: #6b2fb3;
     --rar-raro: #1d5ea6;
