@@ -17,6 +17,11 @@ lighthouse/
 /*.pdf
 /prompt-portfolio.txt
 /prompt-revisao-pt-en.txt
+/prompt-rodada-rpg.txt
+# referências de estilo e rascunhos (não são do site)
+referencias-claude/
+# ambiente Python local do gerador da fonte (scripts/fonte-cg.py)
+.venv-fonte/
 .claude/
 
 # ambiente

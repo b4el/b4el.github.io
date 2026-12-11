@@ -11,9 +11,10 @@ const letras = [...perfil.classe];
 <section id="inicio" class="hero" aria-label={secoes.inicio.comum}>
   <div class="container-site hero-grade">
     <div class="caixa hero-dialogo">
-      <!-- data-segredo: 5 toques/cliques aqui desbloqueiam a conquista secreta (island Konami). Continua sendo só uma imagem. -->
+      <!-- data-segredo: cada toque/clique toca um acorde; 5 em até 3 s desbloqueiam a conquista secreta (island Konami).
+           Continua sendo só uma imagem (role="img" + texto alternativo). Sprite sheet em public/avatar.png. -->
       <div class="hero-avatar" data-segredo>
-        <Sprite nome="avatar" tamanho={128} piscar rotulo={perfil.avatarAlt} />
+        <div class="avatar-sprite" role="img" aria-label={perfil.avatarAlt}></div>
       </div>
       <h1 class="hero-nome">{perfil.nome}</h1>
       <p class="hero-classe">
@@ -22,6 +23,19 @@ const letras = [...perfil.classe];
           {letras.map((l, i) => <span class="letra" style={`--i:${i}`}>{l}</span>)}<span class="caret"></span>
         </span>
       </p>
+      <dl class="selos">
+        {
+          hero.selos.map((selo) => (
+            <div class:list={['selo', selo.aberto && 'selo-aberto']}>
+              <dt>{selo.rotulo}</dt>
+              <dd>
+                {selo.aberto && <span class="selo-icone" aria-hidden="true" />}
+                {selo.valor}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
       <p class="hero-frase">{perfil.frase}</p>
       <p class="hero-local">
         <Sprite nome="pino" tamanho={24} />

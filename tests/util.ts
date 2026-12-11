@@ -25,7 +25,7 @@ export async function abrir(page: Page, largura: number, tema: Tema, caminho = '
 export async function congelarAnimacoes(page: Page) {
   await page.addStyleTag({
     content: `*,*::before,*::after{animation:none!important;transition:none!important}
-      .digitando .letra{opacity:1!important} .xp{display:none!important}`,
+      .digitando .letra,.npc-fala .letra{opacity:1!important} .npc-seta{visibility:visible!important} .xp{display:none!important}`,
   });
 }
 

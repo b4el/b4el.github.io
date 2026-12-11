@@ -1,6 +1,6 @@
 ---
 // Renderiza um ícone pixel art como SVG estático (sem JS no cliente).
-import { desenharIcone, palpebras, type NomeIcone } from '@/icons/icones';
+import { desenharIcone, type NomeIcone } from '@/icons/icones';
 
 interface Props {
   nome: NomeIcone;
@@ -8,14 +8,11 @@ interface Props {
   tamanho?: number;
   /** Texto alternativo. Sem ele, o ícone é decorativo (aria-hidden). */
   rotulo?: string;
-  /** Só no avatar do hero: camada de pálpebras que pisca (CSS, some com movimento reduzido). */
-  piscar?: boolean;
   class?: string;
 }
 
-const { nome, tamanho = 24, rotulo, piscar = false, class: classe } = Astro.props;
+const { nome, tamanho = 24, rotulo, class: classe } = Astro.props;
 const d = desenharIcone(nome, tamanho);
-const olhos = piscar && !d.interface ? palpebras(nome as Parameters<typeof palpebras>[0]) : [];
 ---
 
 <svg
@@ -30,5 +27,4 @@ const olhos = piscar && !d.interface ? palpebras(nome as Parameters<typeof palpe
   focusable="false"
 >
   {d.caminho ? <path d={d.caminho} fill="currentColor" /> : d.retangulos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}
-  {olhos.length > 0 && <g class="palpebra">{olhos.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.cor} />)}</g>}
 </svg>

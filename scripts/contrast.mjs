@@ -36,6 +36,9 @@ const pares = [
   // Mapa do hero: nenhum texto fica em cima dele hoje, mas se ficar, continua legível.
   ['texto', 'mapa', 4.5], ['texto-suave', 'mapa', 4.5],
   ['borda', 'fundo', 3], ['borda', 'painel', 3],
+  // Raridade do inventário: texto da etiqueta e borda do slot (Lendário usa --ambar-texto).
+  ['rar-epico', 'painel', 4.5], ['rar-epico', 'painel-2', 4.5], ['rar-epico', 'fundo', 4.5],
+  ['rar-raro', 'painel', 4.5], ['rar-raro', 'painel-2', 4.5], ['rar-raro', 'fundo', 4.5],
 ];
 
 let falhas = 0;

@@ -55,10 +55,26 @@ export interface Missao {
   todos?: string[];
 }
 
+/** Raridade pelo uso real: lendário = em produção todo dia; épico = em projeto real; raro = projeto pessoal ou estudo. */
+export type Raridade = 'lendario' | 'epico' | 'raro';
+
+export interface ItemInventario {
+  nome: string;
+  raridade: Raridade;
+}
+
 export interface CategoriaInventario {
   nome: string;
   icone: NomeIcone;
-  itens: string[];
+  itens: ItemInventario[];
+}
+
+/** Selo da barra de status do hero (fatos, não porcentagem de habilidade). */
+export interface Selo {
+  rotulo: string;
+  valor: string;
+  /** "Aberto a missões": ganha ícone verde (além do texto, nunca só cor). */
+  aberto?: boolean;
 }
 
 export interface Fase {
@@ -139,6 +155,10 @@ export interface Conteudo {
     secretaBloqueada: string;
     secretaDica: string;
     faseAtual: string;
+    /** Botão do topo (só com mouse) que troca o cursor 8-bit pelo do sistema; aria-pressed = cursor do sistema. */
+    cursorSistema: string;
+    /** Legenda da raridade do inventário. */
+    raridade: { legenda: string; nomes: Record<Raridade, string>; descricoes: Record<Raridade, string> };
   };
   secoes: {
     inicio: SecaoTitulo;
@@ -152,6 +172,8 @@ export interface Conteudo {
     menuTitulo: string;
     verMissoes: string;
     baixarCurriculo: string;
+    /** Barra de status, depois da linha da classe. */
+    selos: Selo[];
   };
   ficha: {
     resumo: string;
@@ -173,6 +195,19 @@ export interface Conteudo {
   inventario: CategoriaInventario[];
   jornada: Fase[];
   taverna: {
+    /** NPC da Taverna: nome, fala (digitada letra por letra) e segunda linha. */
+    npc: string;
+    fala: string;
+    fala2: string;
+    /** Texto alternativo do retrato (taverneiro e amplificador). */
+    retratoAlt: string;
+    opcoes: { email: string; linkedin: string; github: string; curriculo: string };
+  };
+  /** Tela "CONTINUE?" antes do rodapé. */
+  continuar: {
+    titulo: string;
     texto: string;
+    sim: string;
+    voltar: string;
   };
 }

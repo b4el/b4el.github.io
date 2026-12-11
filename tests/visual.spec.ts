@@ -50,24 +50,34 @@ test('nenhuma cor em hex fora dos tokens (src/ e scripts/)', () => {
       texto = texto.replace(/@media \(prefers-color-scheme: light\) \{[\s\S]*?\n\}/, '');
     }
     if (nome.endsWith('src/icons/sprites.ts')) {
-      // Única exceção: as cores fixas do personagem (CORES_AVATAR). As grades usam '#' como contorno.
-      texto = texto.replace(/export const CORES_AVATAR = \{[\s\S]*?\} as const;/, '');
+      // As grades usam '#' como contorno (não é cor).
       texto = texto.replace(/'[.#a-z]+',/g, '');
+    }
+    if (nome.endsWith('src/icons/personagem.ts')) {
+      // Única exceção: as cores fixas dos personagens (CORES_PERSONAGEM): são deles, não do tema.
+      texto = texto.replace(/export const CORES_PERSONAGEM = \{[\s\S]*?\} as const;/, '');
     }
     for (const m of texto.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\(\s*\d/g)) soltas.push(`${nome}: ${m[0]}`);
   }
   expect(soltas).toEqual([]);
 });
 
-test('avatar pisca e para com movimento reduzido', async ({ page }) => {
+test('personagem: sprite sheet ocioso (respira e pisca) e parado no quadro 1 com movimento reduzido', async ({ page }) => {
   await abrir(page, 1440, 'escuro');
-  const palpebra = page.locator('.hero-avatar .palpebra');
-  await expect(palpebra).toHaveCount(1);
-  expect(await palpebra.evaluate((el) => getComputedStyle(el).animationName)).toBe('piscar');
-  // Uma animação nova só: a piscada (o pulinho só roda ao tocar).
+  const sprite = page.locator('.hero-avatar .avatar-sprite');
+  const estilo = () =>
+    sprite.evaluate((el) => {
+      const e = getComputedStyle(el);
+      return { nome: e.animationName, passo: e.animationTimingFunction, x: e.backgroundPositionX, imagem: e.backgroundImage };
+    });
+  const ocioso = await estilo();
+  expect(ocioso.nome).toBe('avatar-ocioso');
+  expect(ocioso.passo).toBe('steps(1)'); // passo a passo, sem interpolação
+  expect(ocioso.imagem).toContain('/avatar.png');
+  // Escala inteira: 4× (128 × 192) no desktop.
+  expect(await sprite.evaluate((el) => [el.clientWidth, el.clientHeight])).toEqual([128, 192]);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const estilo = await palpebra.evaluate((el) => ({ nome: getComputedStyle(el).animationName, opacidade: getComputedStyle(el).opacity }));
-  expect(estilo).toEqual({ nome: 'none', opacidade: '0' });
+  expect(await estilo()).toMatchObject({ nome: 'none', x: '0px' }); // quadro 1 ("parado")
 });
 
 test('ícones de interface seguem a cor do texto em volta', async ({ page }) => {
@@ -81,7 +91,7 @@ test('ícones de interface seguem a cor do texto em volta', async ({ page }) => 
   expect(diferentes).toEqual([]);
 });
 
-// Rodada 9: o mapa é um só, do hero até o fim das Missões, em dois arquivos cortados na linha 23 da grade.
+// Rodada 9: o mapa é um só, do hero até o fim das Missões, em dois arquivos cortados na linha 27 da grade (era 23 até a rodada 9).
 const MAPAS = { hero: '/mapa-hero.png', missoes: '/mapa-missoes.png' } as const;
 
 test('mapa: arquivos leves, cada parte só a partir da sua largura e parando antes da Ficha', async ({ page, request }) => {
@@ -161,7 +171,7 @@ for (const largura of [1024, 1152, 1279, 1280, 1440, 1920]) {
             return [r.left - FOLGA, r.top - FOLGA, r.right + SOMBRA + FOLGA, r.bottom + SOMBRA + FOLGA];
           });
           const partes = [{ ...(await ler(MAPAS.hero)), topo: hero.top }];
-          if (completo) partes.push({ ...(await ler(MAPAS.missoes)), topo: mundo.top + 736 });
+          if (completo) partes.push({ ...(await ler(MAPAS.missoes)), topo: mundo.top + 864 });
           let perto = 0;
           let opacos = 0;
           for (const { img, data, topo } of partes) {
@@ -178,7 +188,7 @@ for (const largura of [1024, 1152, 1279, 1280, 1440, 1920]) {
             }
           }
           const h = partes[0]!.img.height * ESCALA;
-          const cabe = h <= hero.height && (!completo || 736 + partes[1]!.img.height * ESCALA <= mundo.height);
+          const cabe = h <= hero.height && (!completo || 864 + partes[1]!.img.height * ESCALA <= mundo.height);
           return { perto, cabe, temPecas: opacos > 0 };
         },
         { MAPAS, completo: largura >= 1280 },

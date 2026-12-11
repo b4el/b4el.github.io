@@ -1,7 +1,9 @@
 // Gera o mapa-múndi de fundo, montado com peças do Kenney 1-Bit Pack (CC0): um mapa só, que começa no hero
-// e desce até o fim da seção Missões. Sai em dois arquivos, cortados na linha 23 da grade:
-//   public/mapa-hero.png    linhas 0–22  (atrás do hero, a partir de 1024 px)
-//   public/mapa-missoes.png linhas 23–89 (continuação, a partir de 1280 px; o CSS a posiciona em top: 736px)
+// e desce até o fim da seção Missões. Sai em dois arquivos, cortados na linha 27 da grade:
+//   public/mapa-hero.png    linhas 0–26  (atrás do hero, a partir de 1024 px)
+//   public/mapa-missoes.png linhas 27–93 (continuação, a partir de 1280 px; o CSS a posiciona em top: 864px)
+// (Rodada 10: o hero ganhou o personagem de corpo inteiro e a barra de status, ~4 células mais alto; o corte
+// desceu da linha 23 para a 27 e tudo abaixo dele desceu 4 linhas.)
 // Assim, abaixo de 1280 px o navegador só baixa o arquivo do hero.
 //
 // Os PNGs são máscaras (peças opacas, resto transparente) em 1× (ladrilho de 16 px); o CSS amplia 2× com
@@ -11,7 +13,7 @@
 // Uso: node scripts/mapa.mjs <caminho do colored-transparent_packed.png do 1-Bit Pack>
 // (o pacote é baixado de https://kenney.nl/assets/1-bit-pack; não fica no repositório).
 //
-// O mapa tem 64 × 90 células (32 px na tela), centralizado no topo do .mundo (hero + Missões). Toda peça
+// O mapa tem 64 × 94 células (32 px na tela), centralizado no topo do .mundo (hero + Missões). Toda peça
 // precisa cair numa REGIÃO LIVRE: células a pelo menos 32 px (uma célula) de qualquer caixa ou título, com a
 // sombra de 8 px, medidas numa varredura de larguras (1024–1279 de 8 em 8 px para o hero; 1280, 1360, 1440,
 // 1600 e 1920 para tudo), PT e EN, considerando só a parte visível na tela. Senão o script para.
@@ -27,17 +29,17 @@ if (!folha) {
 }
 
 const COLUNAS = 64;
-const LINHAS = 90;
-const LINHAS_HERO = 23; // corte entre os dois arquivos (23 × 32 px = 736 px, o top do .mundo::before)
+const LINHAS = 94;
+const LINHAS_HERO = 27; // corte entre os dois arquivos (27 × 32 px = 864 px, o top do .mundo::before)
 const LADO = 16;
 
 /** Regiões livres em todas as larguras medidas: [coluna inicial, coluna final, linha inicial, linha final]. */
 const REGIOES_LIVRES = [
   [0, 63, 0, 0], // faixa de cima do hero
-  [0, 13, 0, 89], // margem esquerda
-  [51, 63, 0, 89], // margem direita
+  [0, 13, 0, 93], // margem esquerda
+  [51, 63, 0, 93], // margem direita
   [38, 50, 1, 7], // canto acima da caixa "Press Start"
-  [0, 63, 23, 25], // faixa entre o hero e o título das Missões (só aparece a partir de 1280 px)
+  [0, 63, 27, 29], // faixa entre o hero e o título das Missões (só aparece a partir de 1280 px)
 ];
 const livre = (c, l) => REGIOES_LIVRES.some(([c0, c1, l0, l1]) => c >= c0 && c <= c1 && l >= l0 && l <= l1);
 
@@ -105,11 +107,11 @@ function estrada(pontos) {
 // Estrada principal: entra pela esquerda na faixa de cima e desce até o castelo.
 estrada([[0, 0], [44, 0], [44, 4]]);
 // Do castelo, contorna a caixa "Press Start" pela direita e cruza a faixa entre o hero e as Missões.
-estrada([[44, 4], [44, 7], [51, 7], [51, 24], [12, 24]]);
+estrada([[44, 4], [44, 7], [51, 7], [51, 28], [12, 28]]);
 // Margem esquerda: sai da estrada de cima, passa pela casa, pela fortaleza e pela ponte e acaba no acampamento.
-estrada([[12, 0], [12, 85]]);
+estrada([[12, 0], [12, 89]]);
 // Margem direita: desce até a masmorra e entra nela pelo sul.
-estrada([[51, 24], [51, 63], [54, 63], [54, 70], [52, 70], [52, 69]]);
+estrada([[51, 28], [51, 67], [54, 67], [54, 74], [52, 74], [52, 73]]);
 
 for (let l = 0; l < LINHAS; l++) {
   for (let c = 0; c < COLUNAS; c++) {
@@ -141,41 +143,41 @@ colocar(53, 10, P.lagoa);
 colocar(55, 11, P.lagoa);
 
 // Missão principal (Omnichat): fortaleza com torres e bandeira, à beira da estrada da esquerda.
-colocar(13, 38, P.bandeira);
-colocar(13, 39, P.torre);
-colocar(13, 40, P.fortaleza);
-colocar(11, 40, P.torre);
-colocar(56, 45, P.lagoa);
-colocar(57, 46, P.lagoa);
-colocar(55, 46, P.lagoa);
+colocar(13, 42, P.bandeira);
+colocar(13, 43, P.torre);
+colocar(13, 44, P.fortaleza);
+colocar(11, 44, P.torre);
+colocar(56, 49, P.lagoa);
+colocar(57, 50, P.lagoa);
+colocar(55, 50, P.lagoa);
 
 // Outras missões: riacho cruzado por uma ponte (guarda-corpo em três células, mais longa que o riacho)...
-const RIACHO = 64;
+const RIACHO = 68;
 for (let c = 0; c <= 13; c++) if (c !== 12) colocar(c, RIACHO, P.riacho, 90);
 for (let l = RIACHO - 1; l <= RIACHO + 1; l++) colocar(12, l, P.guardaCorpo);
 // ...e, do outro lado, a entrada da masmorra: arco entre muros, duas tochas, caveira, árvore seca e pedras.
-colocar(51, 68, P.muro);
-colocar(52, 68, P.arco);
-colocar(53, 68, P.muro);
-colocar(51, 69, P.tocha);
-colocar(53, 69, P.tocha);
-colocar(53, 66, P.caveira);
-colocar(56, 66, P.arvoreSeca);
-colocar(56, 71, P.pedras);
+colocar(51, 72, P.muro);
+colocar(52, 72, P.arco);
+colocar(53, 72, P.muro);
+colocar(51, 73, P.tocha);
+colocar(53, 73, P.tocha);
+colocar(53, 70, P.caveira);
+colocar(56, 70, P.arvoreSeca);
+colocar(56, 75, P.pedras);
 
 // Missão secundária: a estrada da esquerda termina num acampamento; uma ruína pequena fecha a direita.
-colocar(12, 86, P.tenda);
-colocar(13, 86, P.fogueira);
-colocar(10, 85, P.pedras);
-colocar(13, 88, P.lapide);
-colocar(52, 84, P.pedras);
-colocar(53, 84, P.muro);
-colocar(52, 85, P.lapide);
+colocar(12, 90, P.tenda);
+colocar(13, 90, P.fogueira);
+colocar(10, 89, P.pedras);
+colocar(13, 92, P.lapide);
+colocar(52, 88, P.pedras);
+colocar(53, 88, P.muro);
+colocar(52, 89, P.lapide);
 
 // Bosques nas margens (mais denso perto do centro de cada bosque) e grama espalhada.
 const bosques = [
   [4, 6], [8, 20], [59, 5], [56, 18], [48, 6],
-  [5, 32], [59, 36], [4, 50], [58, 56], [6, 74], [59, 78], [3, 88], [60, 88],
+  [5, 36], [59, 40], [4, 54], [58, 60], [6, 78], [59, 82], [3, 92], [60, 92],
 ];
 for (let l = 0; l < LINHAS; l++) {
   for (let c = 0; c < COLUNAS; c++) {
