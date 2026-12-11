@@ -229,6 +229,12 @@ Decisões de implementação:
 - Verificação: build 0/0; `tsc` limpo; contraste AA (tokens novos `--rar-epico`, `--rar-raro`); Playwright 147/147;
   Lighthouse PT mobile 97/100/100/100, desktop 100/100/100/100; EN mobile 99/100/100/100, desktop 100/100/100/100.
 - Pendente: testar no iPhone (5 toques, acorde e som); ver no ar depois do merge.
+- Ajuste antes do push: o "c" minúsculo também fechava ("Ficha" lia "Fioha" no menu; abertura de 66/1000, 35 no
+  peso 700). Redesenhado no mesmo `scripts/fonte-cg.py`: barras de cima e de baixo retas até a borda, sem ganchos;
+  `unicode-range` agora `U+0043, U+0047, U+0063` (CSS e OG image). Teste de canvas cobre C/G/c nos pesos 500–700
+  (contraprova com a Pixelify original: falha nos 9) e outro confere via CDP que "Ficha", "Stack", "currículo" e
+  "Conquistas" são desenhados pela "b4el Pixel CG" no menu de 1440 e no do celular. Atenção: o canvas só usa a face
+  nova de um peso depois de `document.fonts.load` daquele peso. Playwright 149/149.
 
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.

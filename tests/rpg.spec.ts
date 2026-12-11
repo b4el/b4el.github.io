@@ -231,20 +231,21 @@ test.describe('no celular', () => {
   });
 });
 
-// ---------------- Fonte pixel: "C" e "G" ----------------
+// ---------------- Fonte pixel: "C", "G" e "c" ----------------
 // Desenha o glifo grande num canvas com a fonte do site e procura pixels na faixa da direita onde a letra
-// precisa estar ABERTA. Na Pixelify original as duas faixas têm traço (o C parecia "0"; o G parecia "6").
-test('fonte pixel: o "C" e o "G" do site são abertos à direita', async ({ page }) => {
+// precisa estar ABERTA. Na Pixelify original as faixas têm traço (o C parecia "0", o G "6" e o c "o").
+test('fonte pixel: o "C", o "G" e o "c" do site são abertos à direita', async ({ page }) => {
   await abrir(page, 1440, 'escuro');
   const resultado = await page.evaluate(async () => {
     const familia = getComputedStyle(document.querySelector('.hero-nome')!).fontFamily;
-    await document.fonts.load(`700 200px ${familia}`, 'CG');
-    const vazio = (letra: string, de: number, ate: number) => {
+    // Cada peso é uma face própria: carrega todas antes de desenhar (senão o canvas cai na Pixelify original).
+    for (const peso of [500, 600, 700]) await document.fonts.load(`${peso} 200px ${familia}`, 'CGc');
+    const tintaNaFaixa = (letra: string, peso: number, de: number, ate: number) => {
       const cv = document.createElement('canvas');
       cv.width = 300;
       cv.height = 300;
       const ctx = cv.getContext('2d')!;
-      ctx.font = `700 200px ${familia}`;
+      ctx.font = `${peso} 200px ${familia}`;
       ctx.fillText(letra, 20, 250);
       const { data } = ctx.getImageData(0, 0, 300, 300);
       let [x0, y0, x1, y1] = [300, 300, 0, 0];
@@ -255,7 +256,51 @@ test('fonte pixel: o "C" e o "G" do site são abertos à direita', async ({ page
       for (let y = Math.round(y1 - altura * ate); y <= Math.round(y1 - altura * de); y++) for (let x = x1 - 2; x <= x1; x++) if (data[(y * 300 + x) * 4 + 3]) tinta++;
       return tinta;
     };
-    return { C: vazio('C', 0.36, 0.64), G: vazio('G', 0.6, 0.65), carregada: document.fonts.check('700 20px "b4el Pixel CG"', 'G') };
+    const r: Record<string, number> = {};
+    for (const peso of [500, 600, 700]) {
+      r[`C${peso}`] = tintaNaFaixa('C', peso, 0.36, 0.64);
+      r[`G${peso}`] = tintaNaFaixa('G', peso, 0.6, 0.65);
+      r[`c${peso}`] = tintaNaFaixa('c', peso, 0.3, 0.7);
+    }
+    return r;
   });
-  expect(resultado).toEqual({ C: 0, G: 0, carregada: true });
+  expect(resultado).toEqual(Object.fromEntries(Object.keys(resultado).map((k) => [k, 0])));
+  expect(Object.keys(resultado)).toHaveLength(9);
 });
+
+// No site de verdade: as palavras com "C", "G" e "c" em fonte pixel saem com os glifos novos
+// (o Chrome informa, por elemento, quais fontes desenharam o texto).
+for (const [largura, rotulo] of [[1440, 'desktop'], [390, 'celular']] as const) {
+  test(`fonte pixel: "Ficha", "Stack", "currículo", "Conquistas" usam os glifos novos (${rotulo})`, async ({ page }) => {
+    await abrir(page, largura, 'escuro');
+    if (largura === 390) {
+      await page.waitForSelector('astro-island[component-url*="MenuPrincipal"]:not([ssr])', { state: 'attached' });
+      await page.locator('.menu-botao').first().click();
+    }
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const raiz = (await cdp.send('DOM.getDocument', { depth: -1 })).root.nodeId;
+    const fontes = async (seletor: string) => {
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: raiz, selector: seletor });
+      expect(nodeId, seletor).toBeTruthy();
+      return (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName);
+    };
+    await page.evaluate(() => {
+      // Marca os elementos pelo texto (os seletores ficam estáveis mesmo se a ordem do menu mudar).
+      const marcar = (texto: string, nome: string) => {
+        const el = [...document.querySelectorAll<HTMLElement>('.menu-link, .hero-classe .letra, .comando span, .ficha h3, .ficha h4, h3')]
+          .find((e) => e.offsetParent !== null && e.textContent?.trim().startsWith(texto));
+        el?.setAttribute('data-teste-fonte', nome);
+      };
+      marcar('Ficha', 'ficha');
+      marcar('Baixar currículo', 'curriculo');
+      marcar('Conquistas', 'conquistas');
+      const letrasStack = [...document.querySelectorAll('.hero-classe .digitando')][0];
+      letrasStack?.setAttribute('data-teste-fonte', 'stack');
+    });
+    for (const nome of ['ficha', 'stack', 'curriculo', 'conquistas']) {
+      expect(await fontes(`[data-teste-fonte="${nome}"]`), nome).toContain('b4el Pixel CG');
+    }
+  });
+}

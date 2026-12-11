@@ -3,35 +3,35 @@
 @import '@fontsource-variable/pixelify-sans/wght.css';
 @import './secoes.css';
 
-/* "C" e "G" redesenhados da Pixelify Sans (OFL): na original o C parece "0" e o G parece "6".
-   Só esses dois caracteres (unicode-range); o resto do texto pixel continua na Pixelify. Ver scripts/fonte-cg.py. */
+/* "C", "G" e "c" redesenhados da Pixelify Sans (OFL): na original o C parece "0", o G parece "6" e o c parece "o".
+   Só esses três caracteres (unicode-range); o resto do texto pixel continua na Pixelify. Ver scripts/fonte-cg.py. */
 @font-face {
   font-family: 'b4el Pixel CG';
   font-weight: 400;
   font-display: swap;
   src: url('../fontes/pixel-cg-400.woff2') format('woff2');
-  unicode-range: U+0043, U+0047;
+  unicode-range: U+0043, U+0047, U+0063;
 }
 @font-face {
   font-family: 'b4el Pixel CG';
   font-weight: 500;
   font-display: swap;
   src: url('../fontes/pixel-cg-500.woff2') format('woff2');
-  unicode-range: U+0043, U+0047;
+  unicode-range: U+0043, U+0047, U+0063;
 }
 @font-face {
   font-family: 'b4el Pixel CG';
   font-weight: 600;
   font-display: swap;
   src: url('../fontes/pixel-cg-600.woff2') format('woff2');
-  unicode-range: U+0043, U+0047;
+  unicode-range: U+0043, U+0047, U+0063;
 }
 @font-face {
   font-family: 'b4el Pixel CG';
   font-weight: 700;
   font-display: swap;
   src: url('../fontes/pixel-cg-700.woff2') format('woff2');
-  unicode-range: U+0043, U+0047;
+  unicode-range: U+0043, U+0047, U+0063;
 }
 
 /* ==========================================================================

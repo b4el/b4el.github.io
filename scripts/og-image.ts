@@ -41,7 +41,7 @@ const pixelify = fonte('@fontsource-variable/pixelify-sans/files/pixelify-sans-l
 const inter = fonte('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
 // "C" e "G" redesenhados (scripts/fonte-cg.py): na Pixelify original parecem "0" e "6".
 const cg = (peso: number) =>
-  `@font-face{font-family:CG;src:url(data:font/woff2;base64,${readFileSync(new URL(`../src/fontes/pixel-cg-${peso}.woff2`, import.meta.url)).toString('base64')}) format('woff2');font-weight:${peso};unicode-range:U+43,U+47}`;
+  `@font-face{font-family:CG;src:url(data:font/woff2;base64,${readFileSync(new URL(`../src/fontes/pixel-cg-${peso}.woff2`, import.meta.url)).toString('base64')}) format('woff2');font-weight:${peso};unicode-range:U+43,U+47,U+63}`;
 
 const og = (perfil: typeof pt.perfil, url: string) => `<!doctype html><html><head><style>
 @font-face{font-family:Pixelify;src:url(${pixelify}) format('woff2');font-weight:400 700}
