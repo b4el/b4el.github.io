@@ -8,7 +8,7 @@ import { conteudoPara } from '@/data';
 const { grimorio, secoes } = conteudoPara(Astro.currentLocale);
 ---
 
-<section class="secao secao-alternada" aria-labelledby="grimorio">
+<section class="secao secao-alternada secao-cenario secao-cenario-grimorio" aria-labelledby="grimorio">
   <div class="container-site">
     <TituloSecao id="grimorio" secao={secoes.grimorio} icone="grimorio" />
     <p class="grimorio-intro">{grimorio.intro}</p>
