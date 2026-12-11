@@ -32,7 +32,7 @@ Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o 
 - Especialização: IA aplicada e automação
 - Habilidade passiva: penso como o cliente
 - Formação: Engenharia de Software — Estácio (out 2025 – em andamento)
-- Idiomas: Português (nativo), Inglês (básico), Alemão (básico)
+- Idiomas: Português (nativo), Inglês (intermediário: conversação e leitura técnica), Alemão (básico)
 - Fora do código: games (CoD, Fortnite, Elden Ring, The Witcher 3...), guitarra
 
 ## Missões (projetos)

@@ -132,7 +132,7 @@ export const en: Conteudo = {
       { nome: 'Specialization', valor: 'Applied AI and automation' },
       { nome: 'Passive skill', valor: 'I think like the customer' },
       { nome: 'Education', valor: 'Software Engineering — Estácio (Oct 2025 – in progress)' },
-      { nome: 'Languages', valor: 'Portuguese (Native), English (Basic), German (Basic)' },
+      { nome: 'Languages', valor: 'Portuguese (Native), English (Intermediate), German (Basic)' },
       { nome: 'Home base', valor: 'São José, SC, Brazil' },
       { nome: 'Off the keyboard', valor: 'Games (CoD, Fortnite, Elden Ring, The Witcher 3…) and guitar' },
     ],

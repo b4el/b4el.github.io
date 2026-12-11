@@ -132,7 +132,7 @@ export const pt: Conteudo = {
       { nome: 'Especialização', valor: 'IA aplicada e automação' },
       { nome: 'Habilidade passiva', valor: 'Penso como o cliente' },
       { nome: 'Formação', valor: 'Engenharia de Software — Estácio (out 2025 – em andamento)' },
-      { nome: 'Idiomas', valor: 'Português (nativo), inglês (básico), alemão (básico)' },
+      { nome: 'Idiomas', valor: 'Português (nativo), inglês (intermediário), alemão (básico)' },
       { nome: 'Base', valor: 'São José, SC, Brasil' },
       { nome: 'Fora do código', valor: 'Games (CoD, Fortnite, Elden Ring, The Witcher 3…) e guitarra' },
     ],
