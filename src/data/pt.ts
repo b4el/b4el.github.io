@@ -64,7 +64,7 @@ export const pt: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (domínio público)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.pt_BR',
-          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) e as peças do mapa do início e das Missões.',
+          uso: 'Espada, elmo e bandeira dos títulos (recoloridos) as peças do mapa do início e das Missões e o quarto da Ficha.',
         },
         {
           nome: 'Pixelify Sans',
@@ -118,7 +118,13 @@ export const pt: Conteudo = {
   ficha: {
     atributosTitulo: 'Atributos',
     resumo:
-      'Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o sistema de CRM e atendimento que hoje roda a operação da Cashmiles. Trabalho com desenvolvimento assistido por IA (Claude Code), seguindo um processo de engenharia: plano antes do código, branch e pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudante de Engenharia de Software, com foco em automação e IA aplicada.',
+      'Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o CRM e sistema de atendimento que hoje roda a operação da Cashmiles. Trabalho com agentes de IA no dia a dia: Claude Code e Codex implementam, orquestrados no Orca, com o meu vault no Obsidian como memória; eu decido e reviso cada passo, com plano antes do código, pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudo Engenharia de Software e meu foco é IA aplicada e automação.',
+    missoesAtivasTitulo: 'Missões ativas',
+    missoesAtivas: [
+      { texto: 'Estudando Python e RAG (busca vetorial)', status: 'andamento', statusTexto: 'Em andamento' },
+      { texto: 'Levando meu assistente (Hermes Agent) para uma VPS', status: 'andamento', statusTexto: 'Em andamento' },
+      { texto: 'Evoluindo o Wanted Eggs (teste fechado)', status: 'andamento', statusTexto: 'Em andamento' },
+    ],
     atributos: [
       { nome: 'Classe', valor: 'Desenvolvedor Full Stack' },
       { nome: 'Origem', valor: 'Customer Success e web design' },

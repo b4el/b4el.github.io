@@ -64,7 +64,7 @@ export const en: Conteudo = {
           autor: 'Kenney',
           licenca: 'CC0 (public domain)',
           licencaUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-          uso: 'Sword, helmet and flag in the section titles (recolored) and the map tiles behind the home and Quests sections.',
+          uso: 'Sword, helmet and flag in the section titles (recolored) the map tiles behind the home and Quests sections and the room behind the Character Sheet.',
         },
         {
           nome: 'Pixelify Sans',
@@ -118,7 +118,13 @@ export const en: Conteudo = {
   ficha: {
     atributosTitulo: 'Attributes',
     resumo:
-      'Full stack developer with software in production: I co-developed Omnichat, the CRM and customer service system that now runs Cashmiles’ day-to-day operations. I work with AI-assisted development (Claude Code), following an engineering process: plan before code, branches and pull requests, code review and automated tests. I come from Customer Success, so I know firsthand the problems software needs to solve. Software Engineering student, focused on automation and applied AI.',
+      'Full stack developer with software in production: I co-developed Omnichat, the CRM and customer service system that now runs Cashmiles’ day-to-day operations. I work with AI agents every day: Claude Code and Codex do the building, orchestrated in Orca, with my Obsidian vault as their memory; I make the decisions and review every step, with a plan before code, pull requests, code review and automated tests. I come from Customer Success, so I know firsthand the problems software needs to solve. I study Software Engineering and my focus is applied AI and automation.',
+    missoesAtivasTitulo: 'Active quests',
+    missoesAtivas: [
+      { texto: 'Studying Python and RAG (vector search)', status: 'andamento', statusTexto: 'In progress' },
+      { texto: 'Moving my assistant (Hermes Agent) to a VPS', status: 'andamento', statusTexto: 'In progress' },
+      { texto: 'Building Wanted Eggs (closed testing)', status: 'andamento', statusTexto: 'In progress' },
+    ],
     atributos: [
       { nome: 'Class', valor: 'Full Stack Developer' },
       { nome: 'Origin', valor: 'Customer Success and web design' },

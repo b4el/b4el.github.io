@@ -63,6 +63,7 @@ cursors) and `npm run og` (OG images and favicons, which use the avatar's head).
 | `npm run personagem` | Regenerate `public/avatar.png` (sprite sheet), `taverneiro.png`, `amplificador.png` and `public/cursor/*` from `src/icons/personagem.ts` |
 | `python scripts/fonte-cg.py` | Regenerate the redrawn "C"/"G"/"c" fonts in `src/fontes/` (needs `fonttools` and `brotli`; see the script header) |
 | `node scripts/mapa.mjs <tilesheet>` | Rebuild the background map behind the hero and Quests sections (`public/mapa-hero.png` + `public/mapa-missoes.png`) from the Kenney 1-Bit Pack tilesheet (`colored-transparent_packed.png`, downloaded separately) |
+| `node scripts/quarto.mjs <tilesheet>` | Rebuild the "character's room" behind the Character Sheet section (`public/quarto.png`) from the same tilesheet |
 
 First time: `npm ci && npx playwright install chromium`.
 

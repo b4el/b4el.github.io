@@ -185,6 +185,9 @@ export interface Conteudo {
   };
   ficha: {
     resumo: string;
+    /** "Missões ativas": o que estou fazendo agora (quest log), embaixo do resumo. */
+    missoesAtivasTitulo: string;
+    missoesAtivas: { texto: string; status: Status; statusTexto: string }[];
     atributosTitulo: string;
     atributos: Atributo[];
     conquistasTitulo: string;

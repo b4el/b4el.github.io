@@ -10,13 +10,35 @@ const conteudo = conteudoPara(Astro.currentLocale);
 const { ficha, secoes, ui } = conteudo;
 ---
 
-<section class="secao secao-alternada" aria-labelledby="ficha">
+<section class="secao secao-alternada secao-ficha" aria-labelledby="ficha">
   <div class="container-site">
     <TituloSecao id="ficha" secao={secoes.ficha} icone="elmoKenney" />
 
     <div class="ficha-grade">
-      <div class="caixa ficha-resumo">
-        <p>{ficha.resumo}</p>
+      <div class="ficha-coluna">
+        <div class="caixa ficha-resumo">
+          <p>{ficha.resumo}</p>
+        </div>
+
+        <div class="caixa missoes-ativas">
+          <h3 class="missoes-ativas-titulo">
+            <Sprite nome="pergaminho" tamanho={24} class="missoes-ativas-icone" />
+            <TextoPixel texto={ficha.missoesAtivasTitulo} />
+          </h3>
+          <ul class="missoes-ativas-lista">
+            {
+              ficha.missoesAtivas.map((m) => (
+                <li class="missao-ativa">
+                  <Sprite nome={m.status === 'concluida' ? 'checkP' : 'ampulhetaP'} tamanho={16} class="missao-ativa-icone" />
+                  <span>
+                    {m.texto}
+                    <span class="sr-only"> ({m.statusTexto})</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
 
       <div class="caixa ficha-atributos">

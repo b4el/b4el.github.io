@@ -19,7 +19,12 @@
 Desenvolvo software que resolve problemas reais de atendimento e negócio — e já tenho um sistema em produção usado pela empresa inteira.
 
 ## Sobre (ficha do personagem)
-Desenvolvedor full stack com software em produção: co-desenvolvi o Omnichat, o sistema de CRM e atendimento que hoje roda a operação da Cashmiles. Trabalho com desenvolvimento assistido por IA (Claude Code) com processo de engenharia: plano antes do código, branch e pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudante de Engenharia de Software, com foco em automação e IA aplicada.
+Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o CRM e sistema de atendimento que hoje roda a operação da Cashmiles. Trabalho com agentes de IA no dia a dia: Claude Code e Codex implementam, orquestrados no Orca, com o meu vault no Obsidian como memória; eu decido e reviso cada passo, com plano antes do código, pull request, code review e testes automatizados. Venho de Customer Success, então conheço por dentro os problemas que o software precisa resolver. Estudo Engenharia de Software e meu foco é IA aplicada e automação.
+
+### Missões ativas (o que estou fazendo agora; atualizar quando mudar)
+- Estudando Python e RAG (busca vetorial)
+- Levando meu assistente (Hermes Agent) para uma VPS
+- Evoluindo o Wanted Eggs (teste fechado)
 
 - Classe: Desenvolvedor Full Stack
 - Origem: Customer Success e web design
