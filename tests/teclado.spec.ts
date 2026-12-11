@@ -52,7 +52,10 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
     // Ordem esperada dos marcos principais (o seletor de idioma fica entre o menu e o som)
     const indice = (t: string) => visitados.findIndex((v) => v.includes(t));
     expect(indice(ui.pularConteudo)).toBe(0);
-    expect(indice(secoes.inicio.menu)).toBeLessThan(indice(secoes.missoes.menu));
+    // O menu começa em Missões (o logo leva ao topo) e o Grimório fica entre Inventário e Jornada.
+    expect(indice(secoes.missoes.menu)).toBeLessThan(indice(secoes.ficha.menu));
+    expect(indice(secoes.inventario.menu)).toBeLessThan(indice(secoes.grimorio.menu));
+    expect(indice(secoes.grimorio.menu)).toBeLessThan(indice(secoes.jornada.menu));
     expect(indice('Português')).toBeGreaterThan(indice(secoes.taverna.menu));
     expect(indice('English')).toBeGreaterThan(indice('Português'));
     expect(indice(ui.som)).toBeGreaterThan(indice('English'));
@@ -78,7 +81,7 @@ for (const { codigo, caminho, c } of IDIOMAS_TESTE) {
     await page.keyboard.press('Enter');
     await expect(page.getByRole('button', { name: ui.menuFechar })).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Tab');
-    expect((await focado(page))?.texto).toBe(secoes.inicio.menu);
+    expect((await focado(page))?.texto).toBe(secoes.missoes.menu);
     await page.keyboard.press('Escape');
     await expect(page.getByRole('button', { name: ui.menuAbrir })).toBeFocused();
     await expect(page.locator('#menu-lista')).toBeHidden();

@@ -1,0 +1,32 @@
+---
+// Grimório: o fluxo de trabalho com agentes de IA, como uma trilha de passos numerados.
+// Lista ordenada (o leitor de tela anuncia a ordem); número e ícone são decorativos.
+import Sprite from './Sprite.astro';
+import TituloSecao from './TituloSecao.astro';
+import { conteudoPara } from '@/data';
+
+const { grimorio, secoes } = conteudoPara(Astro.currentLocale);
+---
+
+<section class="secao secao-alternada" aria-labelledby="grimorio">
+  <div class="container-site">
+    <TituloSecao id="grimorio" secao={secoes.grimorio} icone="grimorio" />
+    <p class="grimorio-intro">{grimorio.intro}</p>
+    <ol class="trilha">
+      {
+        grimorio.passos.map((p, i) => (
+          <li class="passo">
+            <span class="passo-marcador" aria-hidden="true">
+              <Sprite nome={p.icone} tamanho={24} />
+              <span class="passo-num">{i + 1}</span>
+            </span>
+            <div class="caixa-simples passo-conteudo">
+              <h3 class="passo-titulo">{p.titulo}</h3>
+              <p class="passo-texto">{p.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
