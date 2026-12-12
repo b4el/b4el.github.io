@@ -161,7 +161,7 @@ export const pt: Conteudo = {
       feitos: [
         'Codesenvolvi com outro desenvolvedor o sistema que substituiu o ChatSac e o ClickUp e virou o CRM da empresa: WhatsApp (Meta Cloud API e Evolution API), clientes, tarefas, vendas e gamificação do time.',
         'Sou responsável pelos módulos de Tarefas, Vendas, Integrações e Campanhas, pelo menu e pela gamificação (Cashmiles Quest, com ranking e avatar 8-bit).',
-        'Painel administrativo de vendas com importação automática da plataforma Guru (Hotmart em andamento).',
+        'Painel administrativo de vendas com importação automática das plataformas Guru e Hotmart.',
         'Cuido da VM de produção na AWS (Docker Compose com app, MySQL, Caddy e Evolution) e do deploy contínuo.',
         'Chatbot de atendimento e envio automático de pesquisa de NPS.',
         'Fluxo de engenharia: branch + pull request com code review, testes unitários, MySQL descartável para migrations, Playwright em 3 larguras de tela e 2 temas.',
@@ -172,10 +172,10 @@ export const pt: Conteudo = {
       ],
       resultado: 'Virou o CRM oficial da empresa.',
       todos: [
-        'número de usuários e de PRs do Omnichat',
-        'prints de tela (só depois do OK da Cashmiles, sem nenhum dado de cliente)',
+        'número de usuários do Omnichat',
       ],
-      observacao: 'O código é privado (pertence à empresa), por isso não há link do repositório.',
+      observacao: 'O código é privado (pertence à empresa), por isso não há link do repositório. As telas do estudo de caso usam dados fictícios.',
+      estudo: { caminho: 'omnichat/', rotulo: 'Ver estudo de caso com telas' },
     },
     outrasTitulo: 'Outras missões',
     outras: [

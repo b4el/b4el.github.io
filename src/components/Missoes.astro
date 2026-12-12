@@ -5,12 +5,13 @@ import Todo from './Todo.astro';
 import TextoPixel from './TextoPixel.astro';
 import TituloSecao from './TituloSecao.astro';
 import LinkExterno from './LinkExterno.astro';
-import { conteudoPara, mostrarTodos } from '@/data';
+import { conteudoPara, mostrarTodos, IDIOMAS, idiomaDe } from '@/data';
 
 const conteudo = conteudoPara(Astro.currentLocale);
 
 const { missoes, secoes } = conteudo;
 const p = missoes.principal;
+const inicioIdioma = IDIOMAS.find((i) => i.codigo === idiomaDe(Astro.currentLocale))!.href;
 ---
 
 <section class="secao" aria-labelledby="missoes">
@@ -57,6 +58,11 @@ const p = missoes.principal;
           </div>
           <p class="nota">{p.observacao}</p>
         </div>
+      </div>
+      <div class="missao-estudo">
+        <a class="botao botao-primario" href={inicioIdioma + p.estudo.caminho}>
+          <Sprite nome="lupa" tamanho={24} />{p.estudo.rotulo} ▶
+        </a>
       </div>
     </article>
 

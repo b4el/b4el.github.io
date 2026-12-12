@@ -1,0 +1,280 @@
+/* Estudo de caso do Omnichat (/omnichat/): mesmo visual 8-bit do site (caixas, fonte pixel, sombras em degrau). */
+@layer components {
+  /* Botão do card da missão principal que leva ao estudo de caso. */
+  .missao-estudo {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 3px dashed var(--borda);
+  }
+  .estudo-abertura {
+    padding-top: 2.5rem;
+  }
+  .estudo-voltar {
+    display: inline-block;
+    margin-bottom: 1.75rem;
+    font-family: var(--font-pixel);
+    font-weight: 600;
+    color: var(--link);
+  }
+  .estudo-abertura-grade {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .estudo-abertura-grade {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 3rem;
+    }
+  }
+  .estudo-titulo {
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .estudo-lead {
+    margin-block: 1.25rem 1.5rem;
+    font-size: 1.125rem;
+    color: var(--texto-suave);
+    max-width: 38em;
+  }
+  .estudo-numeros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+  .estudo-numero {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+  }
+  .estudo-numero dd {
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    line-height: 1.1;
+    color: var(--ambar-texto);
+  }
+  .estudo-numero dt {
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+
+  /* Moldura das telas: caixa de RPG com barra de "janela" em pixel. */
+  .estudo-tela {
+    background: var(--painel-2);
+    border: 4px solid var(--borda);
+    box-shadow: 6px 6px 0 0 var(--sombra);
+    overflow: hidden;
+  }
+  .estudo-tela::before {
+    content: '';
+    display: block;
+    height: 1.25rem;
+    border-bottom: 3px solid var(--borda);
+    background:
+      radial-gradient(circle at 0.75rem 50%, var(--ambar) 0.3rem, transparent 0.32rem),
+      radial-gradient(circle at 1.75rem 50%, var(--verde) 0.3rem, transparent 0.32rem),
+      radial-gradient(circle at 2.75rem 50%, var(--texto-suave) 0.3rem, transparent 0.32rem),
+      var(--painel);
+  }
+  .estudo-tela img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .estudo-tela-capa img {
+    max-height: 36rem;
+    object-fit: cover;
+    object-position: top;
+  }
+  .estudo-figura {
+    margin: 0;
+  }
+  .estudo-figura figcaption {
+    margin-top: 0.75rem;
+  }
+
+  .estudo-h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  }
+  .estudo-h2 .sprite {
+    flex: none;
+  }
+  .estudo-h3 {
+    margin-bottom: 0.4rem;
+    font-size: 1.1875rem;
+  }
+  .estudo-sub {
+    margin-bottom: 1.75rem;
+    color: var(--texto-suave);
+    max-width: 46em;
+  }
+
+  /* Galeria: rolagem lateral com encaixe. */
+  .estudo-galeria {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.25rem 0.5rem 1.25rem 0.25rem;
+    /* Mesmo recuo do padding: a primeira tela encaixa no início (scrollLeft 0). */
+    scroll-padding-inline-start: 0.25rem;
+    scrollbar-width: thin;
+  }
+  .estudo-galeria:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 4px;
+  }
+  .estudo-galeria-item {
+    flex: 0 0 min(52rem, 88%);
+    scroll-snap-align: start;
+    margin: 0;
+  }
+  .estudo-galeria-celular {
+    flex-basis: min(18rem, 70%);
+  }
+  .estudo-galeria-item figcaption {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.9rem;
+    color: var(--texto-suave);
+  }
+  .estudo-legenda-titulo {
+    font-family: var(--font-pixel);
+    font-size: 1.125rem;
+    color: var(--texto);
+  }
+  .estudo-galeria-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .estudo-galeria {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .estudo-duas-colunas {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .estudo-duas-colunas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+  .estudo-modulos {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 36rem) {
+    .estudo-modulos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .estudo-modulo {
+    padding: 1rem 1.1rem;
+  }
+  .estudo-modulo p {
+    font-size: 0.9375rem;
+    color: var(--texto-suave);
+  }
+  .estudo-passos {
+    display: grid;
+  }
+  .estudo-passos li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 3px dashed var(--borda);
+  }
+  .estudo-passos li:first-child {
+    border-top: 0;
+  }
+  .estudo-passos p {
+    color: var(--texto-suave);
+    font-size: 0.9375rem;
+  }
+  .estudo-passo-numero {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: var(--font-pixel);
+    font-weight: 700;
+    background: var(--ambar);
+    color: var(--sobre-ambar);
+    border: 3px solid var(--sombra);
+  }
+
+  .estudo-avatares-destaque {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .estudo-avatares-destaque img {
+    width: min(46%, 13rem);
+    height: auto;
+    image-rendering: pixelated;
+    border: 4px solid var(--borda);
+    box-shadow: 4px 4px 0 0 var(--sombra);
+  }
+  .estudo-avatares-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .estudo-avatares-mini img {
+    width: 4rem;
+    height: 4rem;
+    image-rendering: pixelated;
+    border: 3px solid var(--borda);
+    box-shadow: 3px 3px 0 0 var(--sombra);
+  }
+
+  .estudo-dificuldades {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 60rem) {
+    .estudo-dificuldades {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .estudo-dificuldade p {
+    margin-top: 0.6rem;
+    color: var(--texto-suave);
+  }
+  .estudo-dificuldade p strong {
+    color: var(--texto);
+  }
+  .estudo-nota {
+    margin-top: 2.5rem;
+  }
+  .estudo-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .estudo-cta p {
+    width: 100%;
+    font-family: var(--font-pixel);
+    font-size: 1.25rem;
+  }
+}

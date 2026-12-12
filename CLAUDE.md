@@ -290,6 +290,24 @@ Decisões de implementação:
 - Coordenadas no tilesheet conferidas recortando as peças: a comida fica uma coluna à direita das cartas
   (33,16 carne; 34,16 queijo; 33,18 maçã; 34,20 cenoura; 33,19 garrafa).
 
+## Rodada 15 — 2026-12-12 (estudo de caso do Omnichat; branch feature/omnichat-estudo)
+- Feita pelo Claude do app, a partir do estudo de caso em HTML que o Gabriel montou. A Cashmiles autorizou mostrar as
+  telas. Números confirmados por ele: desenvolvimento de ago a dez de 2026, ~730 commits dele (~70%), 6.252 testes,
+  4 integrações (Meta, Guru, Hotmart, ClickUp — Hotmart agora pronta).
+- Página própria no visual 8-bit: `/omnichat/` e `/en/omnichat/` (`src/pages/omnichat.astro`, `src/pages/en/omnichat.astro`),
+  componente `src/components/EstudoOmnichat.astro`, textos em `src/data/omnichat.ts` (PT e EN), estilos em
+  `src/styles/omnichat.css`. Seções: abertura com números e tela de Vendas, galeria de 6 telas (rolagem com encaixe,
+  botões e setas do teclado), o que eu construí, como eu trabalhei, avatares 8-bit, RH, o que foi mais difícil.
+- `public/omnichat/`: 17 imagens (504 KB), das telas dos testes do projeto (dados fictícios). Os dois nomes reais que
+  apareciam (dois colegas) foram pixelados na imagem (blocos de 7 px) e conferidos ilegíveis.
+- `Base.astro`, `Cabecalho.astro` e `SeletorIdioma.astro` ganharam a prop opcional `caminho` (página interna): canonical,
+  hreflang e o seletor de idioma apontam para a mesma página; o menu e a marca levam às seções da inicial do idioma.
+  Sem a prop, nada muda na página inicial.
+- Card da missão principal: botão "Ver estudo de caso com telas"; Hotmart deixa de ser "em andamento"; sai o TODO dos
+  prints; o de PRs vira só "número de usuários".
+- Na Pixelify Sans o "~" parece traço ("-730"); nos números ele vai em Inter.
+- `tests/omnichat.spec.ts` (12). Suíte do CI: 189 passando; astro check limpo.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.

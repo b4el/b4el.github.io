@@ -42,14 +42,14 @@ Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o 
 - O que eu fiz:
   - Co-desenvolvi com outro desenvolvedor o sistema que substituiu o ChatSac e o ClickUp e virou o CRM da empresa: WhatsApp (Meta Cloud API e Evolution API), clientes, tarefas, vendas e gamificação do time.
   - Sou responsável pelos módulos de Tarefas, Vendas, Integrações, Campanhas, menu e pela gamificação (Cashmiles Quest, com ranking e avatar 8-bit).
-  - Painel administrativo de vendas com importação automática da plataforma Guru (Hotmart em andamento).
+  - Painel administrativo de vendas com importação automática das plataformas Guru e Hotmart.
   - Cuido da VM de produção na AWS (Docker Compose com app, MySQL, Caddy e Evolution) e do deploy contínuo.
   - Chatbot de atendimento e envio automático de pesquisa de NPS.
   - Fluxo de engenharia: branch + pull request com code review, testes unitários, MySQL descartável para migrations, Playwright em 3 larguras de tela e 2 temas.
 - Stack: TypeScript, React 19, Node/Express, tRPC, MySQL + Drizzle, Tailwind, shadcn/Radix, Docker, AWS, Playwright, Vitest.
-- Resultado: virou o CRM oficial da empresa. TODO: número de usuários e de PRs.
+- Resultado: virou o CRM oficial da empresa. TODO: número de usuários. (~730 commits meus, ~70% do total, ago–dez de 2026; 6.252 testes.)
 - Código: privado (da empresa). Sem link de repositório.
-- Prints: TODO — só depois do OK da Cashmiles, sem nenhum dado de cliente.
+- Prints: liberados pela Cashmiles (12/12/2026). Estudo de caso com telas em /omnichat/ e /en/omnichat/ (dados fictícios; dois nomes reais borrados).
 
 ### Ray tracer em C++ — Concluída
 - Renderizador com BVH, multithread, materiais, texturas e modelos .obj; cenas descritas em Lua com sandbox; saída PNG.

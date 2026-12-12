@@ -2,6 +2,7 @@
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/pixelify-sans/wght.css';
 @import './secoes.css';
+@import './omnichat.css';
 
 /* "C", "G" e "c" redesenhados da Pixelify Sans (OFL): na original o C parece "0", o G parece "6" e o c parece "o".
    Só esses três caracteres (unicode-range); o resto do texto pixel continua na Pixelify. Ver scripts/fonte-cg.py. */
