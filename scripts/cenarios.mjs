@@ -5,7 +5,7 @@
 //
 //   Inventário → armaria (paredes de tijolo, suportes com armas, escudos, poções, baús)
 //   Grimório   → biblioteca do mago (estantes, velas, caveira, ampulheta, caldeirão; estrelas do lado de fora)
-//   Jornada    → estrada ao ar livre (trilhas na borda do conteúdo, barracas, fogueiras, placas)
+//   Jornada    → estrada ao ar livre (estrada contínua com curvas na borda do conteúdo, barracas, fogueiras, placas)
 //   Taverna    → taverna (paredes de pedra, mesas, barris, comida, lareira)
 //
 // Uso: node scripts/cenarios.mjs <caminho do colored-transparent_packed.png do 1-Bit Pack>
@@ -68,7 +68,9 @@ const P = {
   // ar livre
   grama: [[5, 0], [6, 0], [7, 0]],
   arvore: [[0, 1], [1, 1], [2, 1], [3, 1]],
-  trilha: [13, 1],
+  // Estrada de linha dupla: reta vertical e curva "┌" (direita + baixo); as outras saem por rotação.
+  estrada: [14, 4],
+  curva: [15, 4],
   barraca: [[18, 10], [19, 10]],
   fogueira: [14, 10],
   // taverna
@@ -86,10 +88,10 @@ const sorteio = (semente) => () => {
 
 function novaGrade(linhas) {
   const grade = Array.from({ length: linhas }, () => Array(COLUNAS).fill(null));
-  const colocar = (c, l, peca) => {
+  const colocar = (c, l, peca, rot = 0) => {
     if (!livre(c)) throw new Error(`Peça na coluna ${c} ficaria a menos de uma célula das caixas.`);
     if (l < 0 || l >= linhas) return;
-    grade[l][c] = peca;
+    grade[l][c] = { peca, rot };
   };
   return { grade, colocar };
 }
@@ -179,44 +181,57 @@ const CENARIOS = {
   jornada(linhas) {
     const rnd = sorteio(3);
     const { grade, colocar } = novaGrade(linhas);
-    // Duas trilhas pontilhadas que serpenteiam bem na borda do conteúdo (colunas 11–12 e 52–53, que já
-    // aparecem a partir de 1408 px). Mais para fora, árvores e grama, só em telas largas.
-    for (const [base, min, max] of [[11, 11, 12], [52, 52, 53]]) {
-      let c = base;
+    // Uma estrada contínua de cada lado, colada na borda do conteúdo (o que aparece a partir de 1408 px).
+    // Ela desce reta e, de tempos em tempos, desvia duas colunas para um lado e depois volta, com curvas
+    // que se encaixam: ┘ e ┌ para ir à esquerda, └ e ┐ para voltar (rotação de 90° em sentido horário).
+    for (const [perto, longe] of [[12, 10], [51, 53]]) {
+      const desvios = [6, 13, 21, 28, 34].map((l) => l + Math.floor(rnd() * 2));
+      let c = perto;
       for (let l = 0; l < linhas; l++) {
-        colocar(c, l, P.trilha);
-        if (rnd() < 0.15) c = c === min ? max : min;
+        if (desvios.includes(l)) {
+          const destino = c === perto ? longe : perto;
+          const paraEsquerda = destino < c;
+          const meio = (c + destino) / 2;
+          // Sai da coluna atual (vindo de cima) para o lado do destino.
+          colocar(c, l, P.curva, paraEsquerda ? 180 : 270);
+          colocar(meio, l, P.estrada, 90);
+          // Chega na coluna de destino e segue para baixo.
+          colocar(destino, l, P.curva, paraEsquerda ? 0 : 90);
+          c = destino;
+        } else {
+          colocar(c, l, P.estrada);
+        }
       }
     }
-    // Acampamentos, placas e bandeiras ao lado do caminho.
+    // Acampamentos, placas e bandeiras à beira da estrada (só em casas livres).
     const pontos = [
-      [13, 2, [P.placa]],
-      [9, 5, [P.barraca[0]]],
-      [10, 6, [P.fogueira]],
-      [51, 8, [P.bandeira]],
-      [54, 11, [P.barraca[1]]],
-      [54, 12, [P.fogueira]],
-      [13, 14, [P.cerca]],
-      [9, 18, [P.placa]],
-      [51, 20, [P.barril]],
-      [54, 23, [P.barraca[0]]],
-      [13, 25, [P.barraca[1]]],
-      [13, 26, [P.fogueira]],
-      [51, 29, [P.placa]],
-      [10, 31, [P.bandeira]],
-      [54, 34, [P.bau]],
-      [13, 37, [P.barril]],
+      [13, 2, P.placa],
+      [9, 9, P.barraca[0]],
+      [9, 10, P.fogueira],
+      [13, 16, P.cerca],
+      [9, 24, P.placa],
+      [13, 31, P.barraca[1]],
+      [13, 32, P.fogueira],
+      [9, 37, P.bandeira],
+      [54, 3, P.bandeira],
+      [52, 9, P.barraca[0]],
+      [52, 10, P.fogueira],
+      [54, 18, P.placa],
+      [52, 25, P.barril],
+      [54, 30, P.barraca[1]],
+      [54, 31, P.fogueira],
+      [52, 37, P.bau],
     ];
-    for (const [c, l, pecas] of pontos) pecas.forEach((p, k) => grade[l] && !grade[l][c + k] && colocar(c + k, l, p));
+    for (const [c, l, peca] of pontos) if (grade[l] && !grade[l][c]) colocar(c, l, peca);
+    // Árvores e grama: mais perto do conteúdo, mais ralas nas pontas (que só aparecem em telas largas).
     for (let l = 0; l < linhas; l++) {
       for (const [a, b] of [[0, 13], [51, 63]]) {
         for (let c = a; c <= b; c++) {
           if (grade[l][c]) continue;
-          // Mais denso perto do conteúdo (o que aparece a partir de 1408 px), mais ralo nas pontas.
-          const perto = (c >= 9 && c <= 13) || (c >= 51 && c <= 55);
+          const perto = (c >= 8 && c <= 13) || (c >= 51 && c <= 56);
           const r = rnd();
-          if (r < (perto ? 0.09 : 0.05)) colocar(c, l, escolher(rnd, P.arvore));
-          else if (r < (perto ? 0.2 : 0.1)) colocar(c, l, escolher(rnd, P.grama));
+          if (r < (perto ? 0.07 : 0.05)) colocar(c, l, escolher(rnd, P.arvore));
+          else if (r < (perto ? 0.16 : 0.1)) colocar(c, l, escolher(rnd, P.grama));
         }
       }
     }
@@ -261,8 +276,13 @@ for (const [nome, linhas] of Object.entries(ALTURAS)) {
       const ctx = cv.getContext('2d');
       ctx.imageSmoothingEnabled = false;
       grade.forEach((linha, l) =>
-        linha.forEach((peca, c) => {
-          if (peca) ctx.drawImage(img, peca[0] * 16, peca[1] * 16, 16, 16, c * LADO, l * LADO, LADO, LADO);
+        linha.forEach((cel, c) => {
+          if (!cel) return;
+          ctx.save();
+          ctx.translate(c * LADO + LADO / 2, l * LADO + LADO / 2);
+          ctx.rotate((cel.rot * Math.PI) / 180);
+          ctx.drawImage(img, cel.peca[0] * 16, cel.peca[1] * 16, 16, 16, -LADO / 2, -LADO / 2, LADO, LADO);
+          ctx.restore();
         }),
       );
       const { data } = ctx.getImageData(0, 0, cv.width, cv.height);
