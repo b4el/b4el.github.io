@@ -47,7 +47,7 @@ Desenvolvedor full stack com software em produção: codesenvolvi o Omnichat, o 
   - Chatbot de atendimento e envio automático de pesquisa de NPS.
   - Fluxo de engenharia: branch + pull request com code review, testes unitários, MySQL descartável para migrations, Playwright em 3 larguras de tela e 2 temas.
 - Stack: TypeScript, React 19, Node/Express, tRPC, MySQL + Drizzle, Tailwind, shadcn/Radix, Docker, AWS, Playwright, Vitest.
-- Resultado: virou o CRM oficial da empresa. TODO: número de usuários. (~730 commits meus, ~70% do total, ago–dez de 2026; 6.252 testes.)
+- Resultado: virou o CRM oficial da empresa. De ago a dez de 2026: ~730 commits meus (~70% do projeto), 6.252 testes automatizados e 4 integrações (Meta, Guru, Hotmart e ClickUp). TODO: número de usuários.
 - Código: privado (da empresa). Sem link de repositório.
 - Prints: liberados pela Cashmiles (12/12/2026). Estudo de caso com telas em /omnichat/ e /en/omnichat/ (dados fictícios; dois nomes reais borrados).
 
