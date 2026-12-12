@@ -48,6 +48,8 @@ export interface MissaoPrincipal {
   /** Pendências visíveis no site (marcador "TODO:"). */
   todos: string[];
   observacao: string;
+  /** Link para a página do estudo de caso (relativo ao início do idioma, ex.: 'omnichat/'). */
+  estudo: { caminho: string; rotulo: string };
 }
 
 export interface Missao {

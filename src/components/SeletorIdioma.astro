@@ -3,6 +3,11 @@
 // O idioma atual é marcado com aria-current="page" e com destaque visual que não depende só de cor.
 import { conteudoPara, IDIOMAS, idiomaDe } from '@/data';
 
+interface Props {
+  /** Página interna (ex.: 'omnichat/'): o link leva para a mesma página na outra língua. */
+  caminho?: string;
+}
+const { caminho = '' } = Astro.props;
 const atual = idiomaDe(Astro.currentLocale);
 const { ui } = conteudoPara(Astro.currentLocale);
 ---
@@ -14,7 +19,7 @@ const { ui } = conteudoPara(Astro.currentLocale);
         {indice > 0 && <span class="idiomas-separador" aria-hidden="true">|</span>}
         <a
           class="idioma-link"
-          href={i.href}
+          href={i.href + caminho}
           hreflang={i.lang}
           lang={i.lang}
           data-idioma={i.codigo}

@@ -161,7 +161,7 @@ export const en: Conteudo = {
       feitos: [
         'Together with another developer, I built the system that replaced ChatSac and ClickUp and became the company’s CRM: WhatsApp (Meta Cloud API and Evolution API), customers, tasks, sales and team gamification.',
         'I’m responsible for the Tasks, Sales, Integrations and Campaigns modules, the menu and the gamification (Cashmiles Quest, with a leaderboard and an 8-bit avatar).',
-        'Built the sales admin dashboard with automatic imports from Guru (Hotmart integration in progress).',
+        'Built the sales admin dashboard with automatic imports from Guru and Hotmart.',
         'I maintain the production VM on AWS (Docker Compose with the app, MySQL, Caddy and Evolution) and the continuous deployment pipeline.',
         'Built a customer service chatbot and automated NPS surveys.',
         'Engineering workflow: branch + pull request with code review, unit tests, a disposable MySQL database for testing migrations, Playwright across 3 screen widths and 2 themes.',
@@ -172,10 +172,10 @@ export const en: Conteudo = {
       ],
       resultado: 'It became the company’s official CRM.',
       todos: [
-        'number of Omnichat users and PRs',
-        'screenshots (only after Cashmiles approves, with no customer data)',
+        'number of Omnichat users',
       ],
-      observacao: 'The code is private (owned by the company), so there is no repository link.',
+      observacao: 'The code is private (owned by the company), so there is no repository link. The case study screens use fictional data.',
+      estudo: { caminho: 'omnichat/', rotulo: 'See the case study with screens' },
     },
     outrasTitulo: 'Other quests',
     outras: [

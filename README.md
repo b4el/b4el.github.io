@@ -45,6 +45,10 @@ PT | EN switcher keeps you on the same section.
 Items still missing are listed in the data file (`todos`). They show up as visible `TODO:` markers **only in
 `npm run dev`**; the production build hides the whole pending block, and a test fails if `TODO` ever reaches `dist/`.
 
+The Omnichat case study (`/omnichat/` and `/en/omnichat/`) has its own data file, **`src/data/omnichat.ts`** (both
+languages), and its screenshots in `public/omnichat/`. They come from the project's automated tests (fictional data),
+are shown with Cashmiles' permission, and the two real names that appeared in them are pixelated.
+
 To change the characters, edit `src/icons/personagem.ts`, then run `npm run personagem` (sprite sheet, innkeeper, amp,
 cursors) and `npm run og` (OG images and favicons, which use the avatar's head).
 
@@ -81,6 +85,7 @@ Layout, keyboard, a11y, typography and SEO tests run on both `/` and `/en/`.
 - **production** — no `TODO` in the built HTML/JS/CSS
 - **rpg** — status bar after the class line (no "Class" badge; "open to quests" has an icon, not color only); every inventory slot shows its rarity in text, same rarity in PT and EN, no "Common"; innkeeper's line is fully in the HTML, types only when the Tavern scrolls into view, Enter/click skips it, reduced motion shows it at once; CONTINUE? links; avatar strum on click and achievement frame; 8-bit cursor on links/buttons but text cursor on text and fields, hotspot at the tip of the PNG, "system cursor" toggle remembered, system cursor with `prefers-contrast: more` and on touch devices; the site's "C", "G" and "c" are open on the right (the original glyphs fail this test) and real words ("Ficha", "Stack", "currículo", "Conquistas") are drawn with them, desktop menu and mobile menu
 - **grimoire** — the workflow is an ordered list of 6 steps (icon, number, title, one line) in both languages, with the "I decide and review" line and no numbers about this portfolio; it sits between Inventory and Journey and the grid background alternates; the top menu has no "Home" item (the logo goes to the top), lists the Grimoire before Journey, fits one line at 1280 and 1440 and works by keyboard; Codex, Orca, Hermes Agent and Obsidian show the agreed rarity in both languages
+- **omnichat** — the case study page in both languages: title, numbers, every screenshot loads and has alt text; canonical and hreflang point to the case study, the language switcher goes to the same page in the other language and the menu goes back to the home sections; the main quest card links to it; no horizontal scroll at 1440 / 960 / 390 px and no axe violations in both themes; gallery "Next" button and arrow key; no real names and no `TODO` in the HTML
 - **seo** — meta / Open Graph tags, assets, content visible with JavaScript disabled, both published résumés (PT and EN) have no phone number and keep "C++", "C-pack" and the portfolio link in their copyable text; each language links to its own résumé
 
 ### Sound diagnostics on a real device

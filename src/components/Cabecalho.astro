@@ -6,11 +6,20 @@ import AlternarCursor from './AlternarCursor';
 import SeletorIdioma from './SeletorIdioma.astro';
 import { conteudoPara, IDIOMAS, idiomaDe } from '@/data';
 
+interface Props {
+  /** Página interna (ex.: 'omnichat/'): o menu e a marca apontam para as seções da página inicial do idioma,
+   *  e o seletor de idioma leva para a mesma página interna na outra língua. */
+  caminho?: string;
+}
+const { caminho = '' } = Astro.props;
+
 const conteudo = conteudoPara(Astro.currentLocale);
 
 const { secoes, ui, perfil } = conteudo;
 const idiomaAtual = idiomaDe(Astro.currentLocale);
-const idiomas = IDIOMAS.map((i) => ({ ...i, atual: i.codigo === idiomaAtual }));
+const idiomas = IDIOMAS.map((i) => ({ ...i, href: i.href + caminho, atual: i.codigo === idiomaAtual }));
+// Na página inicial as âncoras são locais; numa página interna, levam às seções da inicial do idioma.
+const inicio = caminho ? IDIOMAS.find((i) => i.codigo === idiomaAtual)!.href : '';
 const itens = [
   { href: '#missoes', rotulo: secoes.missoes.menu },
   { href: '#ficha', rotulo: secoes.ficha.menu },
@@ -18,12 +27,12 @@ const itens = [
   { href: '#grimorio', rotulo: secoes.grimorio.menu },
   { href: '#jornada', rotulo: secoes.jornada.menu },
   { href: '#taverna', rotulo: secoes.taverna.menu },
-];
+].map((i) => ({ ...i, href: inicio + i.href }));
 ---
 
 <header class="cabecalho">
   <div class="container-site cabecalho-linha">
-    <a href="#inicio" class="marca" aria-label={ui.marcaRotulo}>
+    <a href={`${inicio}#inicio`} class="marca" aria-label={ui.marcaRotulo}>
       <!-- Cabeça do personagem: recorte do quadro "parado" do mesmo sprite sheet do hero (um arquivo só). -->
       <span class="marca-cabeca" aria-hidden="true"></span>
       <span>{perfil.apelido}</span>
@@ -38,7 +47,7 @@ const itens = [
       idiomas={idiomas}
     />
     <div class="cabecalho-acoes">
-      <SeletorIdioma />
+      <SeletorIdioma caminho={caminho} />
       <AlternarSom client:idle rotulo={ui.som} rotuloIndisponivel={ui.somIndisponivel} />
       <AlternarCursor client:idle rotulo={ui.cursorSistema} />
       <AlternarTema client:idle rotuloParaClaro={ui.temaParaClaro} rotuloParaEscuro={ui.temaParaEscuro} />

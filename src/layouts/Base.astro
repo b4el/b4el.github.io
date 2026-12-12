@@ -4,17 +4,33 @@ import cssGlobal from '@/styles/global.css?raw';
 import { lerTokens } from '@/styles/tokens';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import pixelifyLatin from '@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2?url';
-import { conteudoPara, IDIOMAS } from '@/data';
+import { conteudoPara, IDIOMAS, idiomaDe } from '@/data';
+
+interface Props {
+  /** Página interna (ex.: 'omnichat/'): muda título, descrição, canonical e hreflang. Sem isso, é a página inicial. */
+  caminho?: string;
+  titulo?: string;
+  descricao?: string;
+}
+const { caminho = '', titulo, descricao } = Astro.props;
 
 const conteudo = conteudoPara(Astro.currentLocale);
+const idioma = idiomaDe(Astro.currentLocale);
 // Cor da barra do navegador = fundo de cada tema, lida dos tokens.
 const fundoEscuro = lerTokens(cssGlobal, 'escuro').fundo;
 const fundoClaro = lerTokens(cssGlobal, 'claro').fundo;
 
-const { meta, perfil } = conteudo;
+const { perfil } = conteudo;
+const prefixo = IDIOMAS.find((i) => i.codigo === idioma)!.href;
+const meta = {
+  ...conteudo.meta,
+  titulo: titulo ?? conteudo.meta.titulo,
+  descricao: descricao ?? conteudo.meta.descricao,
+  url: caminho ? new URL(prefixo + caminho, Astro.site).href : conteudo.meta.url,
+};
 const ogImagem = new URL(meta.ogImagem, Astro.site).href;
 // Versões alternativas (hreflang): cada idioma aponta para todos, inclusive ele mesmo.
-const alternativas = IDIOMAS.map((i) => ({ lang: i.lang, href: new URL(i.href, Astro.site).href }));
+const alternativas = IDIOMAS.map((i) => ({ lang: i.lang, href: new URL(i.href + caminho, Astro.site).href }));
 const outrosLocales = IDIOMAS.map((i) => conteudoPara(i.codigo).meta.ogLocale).filter((l) => l !== meta.ogLocale);
 
 // Dados estruturados (Person) para buscadores.
