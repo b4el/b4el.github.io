@@ -278,8 +278,9 @@ Decisões de implementação:
 - `scripts/cenarios.mjs` gera 4 máscaras de 1 bit no esquema do quarto (mesma grade de 64 colunas, peças só nas
   colunas 0–13 e 51–63, token `--quarto`, só a partir de 88rem): `cenario-inventario.png` (armaria: tijolos,
   armas, escudos, arcos, poções, baús), `cenario-grimorio.png` (biblioteca do mago: estantes, velas, caveira,
-  ampulheta, caldeirão; estrelas do lado de fora), `cenario-jornada.png` (trilhas pontilhadas nas colunas
-  11–12 e 52–53, árvores, barracas, fogueiras, placas) e `cenario-taverna.png` (mesas, barris, comida, garrafa,
+  ampulheta, caldeirão; estrelas do lado de fora), `cenario-jornada.png` (estrada contínua de linha dupla nas
+  colunas 10–12 e 51–53, com curvas por rotação — a 1ª versão, trilha pontilhada que pulava de coluna, ficou picotada —,
+  árvores, barracas, fogueiras, placas) e `cenario-taverna.png` (mesas, barris, comida, garrafa,
   lareira). 2–5 KB cada. Alturas pela medida das seções a 1408–1920 px (PT e EN), com folga.
 - CSS genérico `.secao-cenario` + `--cenario` por seção; com o cenário à mostra a grade quadriculada sai
   (Grimório e Taverna).
