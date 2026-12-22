@@ -170,7 +170,8 @@ export const pt: Conteudo = {
         'TypeScript', 'React 19', 'Node/Express', 'tRPC', 'MySQL + Drizzle', 'Tailwind',
         'shadcn/Radix', 'Docker', 'AWS', 'Playwright', 'Vitest',
       ],
-      resultado: 'Virou o CRM oficial da empresa.',
+      resultado:
+        'Virou o CRM oficial da empresa. De agosto a dezembro de 2026: ~730 commits meus (~70% do projeto), 6.252 testes automatizados e 4 integrações (Meta, Guru, Hotmart e ClickUp).',
       todos: [
         'número de usuários do Omnichat',
       ],

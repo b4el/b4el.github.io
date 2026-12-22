@@ -5,6 +5,17 @@ Personal portfolio of **Gabriel Leandro da Rosa** (`b4el`): Full Stack Developer
 
 **Live:** https://b4el.github.io (Portuguese) · https://b4el.github.io/en/ (English)
 
+## Featured: Omnichat case study
+
+**[b4el.github.io/omnichat](https://b4el.github.io/omnichat/)** ([English](https://b4el.github.io/en/omnichat/)) —
+the internal customer service system and CRM I co-built at Cashmiles (official and unofficial WhatsApp, conversation
+queue, customers, sales, tasks and team gamification), in production. Developed Aug–Dec 2026:
+
+- **~730 commits** of mine (~70% of the project) · **6,252** automated tests · **4 integrations** (Meta, Guru, Hotmart, ClickUp)
+- A gallery of real screens, what I built, how I work with AI as a pair programmer, the 8-bit avatars, the HR module
+  and what was hardest
+- Screens come from the project's automated tests (fictional data), shown with Cashmiles' permission; the code is private
+
 ## How I work with AI agents
 
 The site has a short "Grimoire" section with my real workflow. I make the decisions and review every step; the agents

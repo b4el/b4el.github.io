@@ -170,7 +170,8 @@ export const en: Conteudo = {
         'TypeScript', 'React 19', 'Node/Express', 'tRPC', 'MySQL + Drizzle', 'Tailwind',
         'shadcn/Radix', 'Docker', 'AWS', 'Playwright', 'Vitest',
       ],
-      resultado: 'It became the company’s official CRM.',
+      resultado:
+        'It became the company’s official CRM. From August to December 2026: ~730 commits of mine (~70% of the project), 6,252 automated tests and 4 integrations (Meta, Guru, Hotmart and ClickUp).',
       todos: [
         'number of Omnichat users',
       ],

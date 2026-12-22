@@ -308,6 +308,13 @@ Decisões de implementação:
 - Na Pixelify Sans o "~" parece traço ("-730"); nos números ele vai em Inter.
 - `tests/omnichat.spec.ts` (12). Suíte do CI: 189 passando; astro check limpo.
 
+## Rodada 16 — 2026-12-22 (números no card e currículos novos; branch feature/omnichat-numeros-cv)
+- Feita pelo Claude do app. Card da Missão principal: o "Resultado" ganhou os números do estudo de caso (~730 commits,
+  6.252 testes, 4 integrações, ago–dez de 2026), em PT e EN; `conteudo.md` igual.
+- `public/curriculo.pdf` e `public/curriculo-en.pdf` regerados com a Hotmart como pronta (sem telefone, conferido).
+- Entra também o commit do README "Featured: Omnichat case study", que foi enviado depois do merge do #16 e ficou fora do main.
+- Suíte do CI: 189 passando; astro check limpo.
+
 ## Próximos passos
 - PR #3 (revisão do português) aberto; depois do merge, conferir no ar.
 - Gabriel revisa o `en.ts`; depois PR da versão em inglês.
